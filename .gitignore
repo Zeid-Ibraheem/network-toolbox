@@ -1,0 +1,27 @@
+# Android Studio / Gradle
+.gradle/
+build/
+/app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+*.iml
+.idea/
+.kotlin/
+
+# Builds and signing (never commit these)
+*.apk
+*.aab
+*.jks
+*.keystore
+key.properties
+keystore.properties
+
+# Personal settings
+*.env
+!*.env.example
+
+# System
+.DS_Store
+*.log
