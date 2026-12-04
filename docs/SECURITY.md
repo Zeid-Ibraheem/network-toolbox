@@ -21,7 +21,8 @@ Optional API keys are typed in the app settings and stay on the phone.
 ## Data handled by the app
 
 - Results history and settings, stored only on the phone.
-- The phone's position, only while the 4G/5G tool is open, sent to no one except as search coordinates to the ANFR open data API.
+- The phone's position, only while the mobile cells tool is open. It is sent only to OpenCelliD, as the search area for nearby cells, and as measurements only if the user turns that option on (off by default).
+- API keys, stored in the app's private settings on the phone.
 
 ## Reporting a problem
 

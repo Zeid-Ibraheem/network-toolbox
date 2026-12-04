@@ -12,7 +12,7 @@ School project for SAÉ 3.02 "Developing communicating applications" (BUT R&T, 2
 | Data passed between screens with Intents | Home → tool, tool → result details, history → result details |
 | Layouts in ConstraintLayout | Every screen |
 | At least English and French | All text in `strings.xml`, with a `values-fr` copy, from day one |
-| Talks to a remote service over HTTPS | RIPEstat, DNS over HTTPS, ANFR open data |
+| Talks to a remote service over HTTPS | RIPEstat, DNS over HTTPS, OpenCelliD (see [apis.md](apis.md)) |
 | Data kept after the app is closed | Shared history and settings in `SharedPreferences` |
 | Delivered without personal keys or passwords | No key in the code; optional keys are typed in the settings |
 
@@ -37,12 +37,13 @@ A network or telecom technician on site: someone who needs a quick answer ("whic
 - Certificate expiry date, read from the HTTPS connection to the site.
 - Output: a score and one plain sentence for each missing or weak point.
 
-### 4G/5G cells
+### Mobile cells
 
-- Read from the phone: network type, operator, cell identifier, band, RSRP (received power), RSRQ and SINR (signal quality), shown with a colour gauge.
-- From the ANFR open data, using the phone's position: antenna sites nearby, with distance, operators, technologies, frequency bands and commissioning date.
+- Read from the phone: network type, operator, cell identifier, area code, band, RSRP (received power), RSRQ and SINR (signal quality), shown with a colour gauge.
+- From OpenCelliD (free key typed in the settings): estimated position and reach of the cell the phone is connected to, and the other known cells around.
 - Each measurement is saved with time and place.
-- Known limits: 5G in France is mostly non-standalone (anchored on 4G), so Android often reports 4G values; the ANFR data has no cell identifier, so the app can only suggest the most likely site (closest one with the same operator and band). Needs the location permission while the tool is open.
+- Known limits: 5G in France is mostly non-standalone (anchored on 4G), so Android often reports 4G values; OpenCelliD positions are estimates built from users' measurements, so a cell can be missing or a few hundred metres off. Needs the location permission while the tool is open.
+- The ANFR (French frequency agency) data was the first idea, but it only comes as a weekly ZIP with no query API. See [apis.md](apis.md).
 
 ### Later
 
@@ -63,4 +64,4 @@ The screens call the tools, the tools call `network/` and `storage/`. Nothing in
 
 ## Out of scope for the first version
 
-Accounts, a server of my own, background measurements, the three "later" tools.
+Accounts, a server of my own, background measurements, the three "later" tools, sending measurements to OpenCelliD.

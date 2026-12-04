@@ -1,0 +1,16 @@
+name: Feature
+description: A new tool or an improvement
+labels: ["feature"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to do
+      description: The situation and what you'd like the app to give you.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: How we'll know it works.
