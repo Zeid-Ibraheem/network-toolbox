@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#0A0A0A</color>
+    <color name="surface">#161616</color>
+    <color name="text_primary">#EDEDED</color>
+    <color name="text_secondary">#9E9E9E</color>
+    <color name="good">#66BB6A</color>
+    <color name="warning">#FFA726</color>
+    <color name="problem">#EF5350</color>
+</resources>

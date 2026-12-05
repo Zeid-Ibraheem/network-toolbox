@@ -4,7 +4,7 @@ A pocket toolbox for network and telecom techs, on Android.
 
 I'm building it in Java for my second-year networks & telecom degree (BUT R&T, IUT Nancy-Brabois). The idea is simple: the checks I keep doing on a laptop in lab sessions, I want them in my pocket, with a history of every result.
 
-> **Status: just started.** There is no code yet, only the plan. First release planned for the end of January 2027. Progress is tracked in the [issues](../../issues) and [milestones](../../milestones).
+> **Status: early code.** The app skeleton and the IP calculator are in; the other tools are still empty screens. Not released yet: first release planned for the end of January 2027. Progress is tracked in the [issues](../../issues) and [milestones](../../milestones).
 
 ## What it will do
 
@@ -46,6 +46,18 @@ Details, example answers and limits: [docs/apis.md](docs/apis.md).
 - One package per tool, plus a shared network layer and a shared storage layer, so adding a tool doesn't touch the others
 
 No account, no tracking. API keys are typed in the app settings and never stored in this repo.
+
+## Build it yourself
+
+You need JDK 17 or newer and the Android SDK (Android Studio installs both).
+
+```
+git clone https://github.com/Zeid-Ibraheem/network-toolbox.git
+cd network-toolbox
+./gradlew testDebugUnitTest assembleDebug
+```
+
+The APK lands in `app/build/outputs/apk/debug/`. Or open the folder in Android Studio and press Run.
 
 ## Docs
 

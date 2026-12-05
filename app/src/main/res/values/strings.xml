@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Network Toolbox</string>
+    <string name="home_subtitle">Pocket tools for network and telecom techs</string>
+    <string name="tool_ip">IP calculator</string>
+    <string name="tool_domain">Domain audit</string>
+    <string name="tool_cells">Mobile cells</string>
+    <string name="history">History</string>
+    <string name="result">Result</string>
+    <string name="settings">Settings</string>
+    <string name="coming_soon">This tool is on its way: it arrives in version 0.1.0.</string>
+    <string name="ip_hint" translatable="false">192.168.10.37/26</string>
+    <string name="ip_help">Address with a /prefix or a mask, e.g. 10.0.0.1 255.0.0.0</string>
+    <string name="my_ip">My IP</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved to history</string>
+    <string name="label_address">Address</string>
+    <string name="label_network">Network</string>
+    <string name="label_broadcast">Broadcast</string>
+    <string name="label_first">First host</string>
+    <string name="label_last">Last host</string>
+    <string name="label_hosts">Usable hosts</string>
+    <string name="label_mask">Mask</string>
+    <string name="label_wildcard">Wildcard</string>
+    <string name="label_kind">Type</string>
+    <string name="label_input">Input</string>
+    <string name="kind_private">Private (local network)</string>
+    <string name="kind_public">Public (Internet)</string>
+    <string name="kind_loopback">Loopback (this device)</string>
+    <string name="kind_link_local">Link-local (no DHCP answer)</string>
+    <string name="kind_shared">Shared (carrier-grade NAT)</string>
+    <string name="kind_multicast">Multicast</string>
+    <string name="kind_reserved">Reserved</string>
+    <string name="kind_this_network">This network (0.0.0.0/8)</string>
+    <string name="err_bad_address">Not a valid IPv4 address</string>
+    <string name="err_bad_prefix">The prefix must be between /0 and /32</string>
+    <string name="err_bad_mask">The mask must be continuous, like 255.255.255.0</string>
+    <string name="split_title">Split into subnets</string>
+    <string name="split_count_hint">How many subnets</string>
+    <string name="split_hosts_hint">Hosts in each</string>
+    <string name="split_button">Split</string>
+    <string name="split_bad_count">Between 1 and %d subnets</string>
+    <string name="split_bad_hosts">At least 1 host</string>
+    <string name="split_no_space">Doesn\'t fit: too many subnets or hosts for this network</string>
+    <string name="split_header">%1$d subnets of /%2$d, %3$s usable hosts each</string>
+    <string name="ip_summary">%1$s · %2$s hosts</string>
+    <string name="ipv6_not_supported">Your public address is IPv6 (%s). The calculator handles IPv4 only for now.</string>
+    <string name="fail_no_network">No connection.</string>
+    <string name="fail_timeout">The service took too long to answer.</string>
+    <string name="fail_http">The service answered with an error.</string>
+    <string name="fail_bad_answer">The service sent an unexpected answer.</string>
+    <string name="history_empty">Nothing saved yet.</string>
+    <string name="delete">Delete</string>
+    <string name="delete_confirm">Delete this result?</string>
+    <string name="cancel">Cancel</string>
+    <string name="share">Share</string>
+    <string name="result_missing">This result no longer exists.</string>
+    <string name="settings_keys">API keys</string>
+    <string name="opencellid_key_hint">OpenCelliD key</string>
+    <string name="opencellid_key_help">Free key from opencellid.org, used by the Mobile cells tool. It stays on this phone.</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">Same as the phone</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="language_fr" translatable="false">Français</string>
+    <string name="settings_data">Data</string>
+    <string name="clear_history">Clear history</string>
+    <string name="clear_history_confirm">Delete every saved result?</string>
+    <string name="history_cleared">History cleared</string>
+</resources>
