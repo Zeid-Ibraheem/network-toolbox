@@ -66,4 +66,10 @@
     <string name="clear_history">Clear history</string>
     <string name="clear_history_confirm">Delete every saved result?</string>
     <string name="history_cleared">History cleared</string>
+    <string name="owner">Owner</string>
+    <string name="label_block">Announced block</string>
+    <string name="label_asn">Network (AS)</string>
+    <string name="label_holder">Holder</string>
+    <string name="label_allocation">Allocation</string>
+    <string name="owner_not_announced">Not announced on the Internet</string>
 </resources>

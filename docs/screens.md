@@ -15,7 +15,7 @@ Screenshots will replace these descriptions as screens get built.
 - One field: address with `/prefix` or with a mask. Wrong input is flagged under the field as you type.
 - Results right below: network, broadcast, first and last host, number of hosts, mask, wildcard, private or public.
 - **Split** button: "how many subnets?" and "at least how many hosts each?", then the list of ranges.
-- For a public address: owner, AS number, country, announced block (RIPEstat).
+- For a public address, **Owner** button: announced block, network number (AS), holder, registry allocation (RIPEstat).
 - **My IP** button: fills the field with the phone's public address.
 - Every calculation can be saved to the history.
 

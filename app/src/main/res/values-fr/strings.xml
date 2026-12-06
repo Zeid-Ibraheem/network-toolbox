@@ -62,4 +62,10 @@
     <string name="clear_history">Vider l\'historique</string>
     <string name="clear_history_confirm">Supprimer tous les résultats enregistrés ?</string>
     <string name="history_cleared">Historique vidé</string>
+    <string name="owner">Propriétaire</string>
+    <string name="label_block">Bloc annoncé</string>
+    <string name="label_asn">Réseau (AS)</string>
+    <string name="label_holder">Détenteur</string>
+    <string name="label_allocation">Attribution</string>
+    <string name="owner_not_announced">Pas annoncée sur Internet</string>
 </resources>

@@ -27,7 +27,7 @@ A network or telecom technician on site: someone who needs a quick answer ("whic
 - Input: an IPv4 address with a prefix (`/26`) or a mask (`255.255.255.192`).
 - Computed locally: network address, broadcast address, first and last usable address, number of hosts, full mask and wildcard, private or public.
 - Subnet splitting: "N subnets of at least M hosts" gives the list of ranges.
-- For a public address, the RIPEstat API gives the owner, AS number, country and announced prefix.
+- For a public address, the RIPEstat API gives the announced prefix, the network number (AS), its holder and the registry allocation.
 - A "My IP" button shows the phone's public address and its provider.
 
 ### Domain audit

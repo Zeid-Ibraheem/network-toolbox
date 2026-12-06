@@ -50,9 +50,23 @@
                 android:layout_marginEnd="4dp"
                 android:text="@string/my_ip"
                 android:textAllCaps="false"
-                app:layout_constraintEnd_toStartOf="@id/ip_save"
+                app:layout_constraintEnd_toStartOf="@id/ip_owner"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/ip_message" />
+
+            <Button
+                android:id="@+id/ip_owner"
+                style="@style/Widget.AppCompat.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:enabled="false"
+                android:text="@string/owner"
+                android:textAllCaps="false"
+                app:layout_constraintEnd_toStartOf="@id/ip_save"
+                app:layout_constraintStart_toEndOf="@id/ip_my_ip"
+                app:layout_constraintTop_toTopOf="@id/ip_my_ip" />
 
             <Button
                 android:id="@+id/ip_save"
@@ -64,7 +78,7 @@
                 android:text="@string/save"
                 android:textAllCaps="false"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/ip_my_ip"
+                app:layout_constraintStart_toEndOf="@id/ip_owner"
                 app:layout_constraintTop_toTopOf="@id/ip_my_ip" />
 
             <TextView
@@ -78,6 +92,16 @@
                 app:layout_constraintTop_toBottomOf="@id/ip_my_ip" />
 
             <TextView
+                android:id="@+id/ip_owner_results"
+                style="@style/ResultText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ip_results" />
+
+            <TextView
                 android:id="@+id/ip_split_title"
                 style="@style/SectionTitle"
                 android:layout_width="0dp"
@@ -86,7 +110,7 @@
                 android:text="@string/split_title"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/ip_results" />
+                app:layout_constraintTop_toBottomOf="@id/ip_owner_results" />
 
             <EditText
                 android:id="@+id/ip_split_count"

@@ -21,17 +21,20 @@ import io.github.zeid_ibraheem.networktoolbox.network.HttpsClient;
 import io.github.zeid_ibraheem.networktoolbox.storage.History;
 import io.github.zeid_ibraheem.networktoolbox.storage.HistoryEntry;
 import io.github.zeid_ibraheem.networktoolbox.tools.ip.Ipv4Network;
+import io.github.zeid_ibraheem.networktoolbox.tools.ip.OwnerLookup;
 import io.github.zeid_ibraheem.networktoolbox.tools.ip.PublicIpLookup;
 import io.github.zeid_ibraheem.networktoolbox.ui.Messages;
 
-/** IP calculator: results update as you type, subnet splitting, "My IP" through RIPEstat. */
+/** IP calculator: results update as you type, subnet splitting, "My IP" and owner lookup through RIPEstat. */
 public class IpActivity extends AppCompatActivity {
 
     private EditText input;
     private TextView message;
     private TextView results;
     private Button myIp;
+    private Button owner;
     private Button save;
+    private TextView ownerResults;
     private EditText splitCount;
     private EditText splitHosts;
     private TextView splitResults;
@@ -39,6 +42,9 @@ public class IpActivity extends AppCompatActivity {
     /** The address being shown, or null when the input is empty or wrong. */
     private Ipv4Network current;
     private Map<String, String> currentRows = new LinkedHashMap<>();
+    /** Owner rows, and the address they belong to (they are dropped as soon as the address changes). */
+    private Map<String, String> ownerRows = new LinkedHashMap<>();
+    private String ownerFor = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,7 +56,9 @@ public class IpActivity extends AppCompatActivity {
         message = findViewById(R.id.ip_message);
         results = findViewById(R.id.ip_results);
         myIp = findViewById(R.id.ip_my_ip);
+        owner = findViewById(R.id.ip_owner);
         save = findViewById(R.id.ip_save);
+        ownerResults = findViewById(R.id.ip_owner_results);
         splitCount = findViewById(R.id.ip_split_count);
         splitHosts = findViewById(R.id.ip_split_hosts);
         splitResults = findViewById(R.id.ip_split_results);
@@ -70,6 +78,7 @@ public class IpActivity extends AppCompatActivity {
             }
         });
         myIp.setOnClickListener(v -> lookUpMyIp());
+        owner.setOnClickListener(v -> lookUpOwner());
         save.setOnClickListener(v -> saveCurrent());
         findViewById(R.id.ip_split_button).setOnClickListener(v -> split());
 
@@ -82,6 +91,7 @@ public class IpActivity extends AppCompatActivity {
         currentRows = new LinkedHashMap<>();
         results.setText("");
         save.setEnabled(false);
+        owner.setEnabled(false);
 
         if (text.trim().isEmpty()) {
             showHelp(getString(R.string.ip_help));
@@ -97,6 +107,51 @@ public class IpActivity extends AppCompatActivity {
         results.setText(table(currentRows));
         showHelp(getString(R.string.ip_help));
         save.setEnabled(true);
+        owner.setEnabled(current.kind() == Ipv4Network.Kind.PUBLIC);
+        if (!ownerFor.equals(Ipv4Network.format(current.address()))) clearOwner();
+    }
+
+    private void clearOwner() {
+        ownerRows = new LinkedHashMap<>();
+        ownerFor = "";
+        ownerResults.setText("");
+    }
+
+    private void lookUpOwner() {
+        if (current == null) return;
+        String address = Ipv4Network.format(current.address());
+        owner.setEnabled(false);
+        OwnerLookup.run(address, new OwnerLookup.Callback() {
+            @Override
+            public void onOwner(OwnerLookup.Owner found) {
+                if (isDestroyed()) return;
+                // The user may have typed another address in the meantime.
+                if (current == null || !address.equals(Ipv4Network.format(current.address()))) return;
+                owner.setEnabled(true);
+                Map<String, String> rows = new LinkedHashMap<>();
+                if (!found.announced) rows.put(getString(R.string.owner), getString(R.string.owner_not_announced));
+                putIfAny(rows, R.string.label_block, found.block);
+                putIfAny(rows, R.string.label_asn, found.asn.isEmpty() ? "" : "AS" + found.asn);
+                putIfAny(rows, R.string.label_holder, found.holder);
+                putIfAny(rows, R.string.label_allocation, found.allocation);
+                ownerRows = rows;
+                ownerFor = address;
+                ownerResults.setTextColor(ContextCompat.getColor(IpActivity.this, R.color.text_primary));
+                ownerResults.setText(table(rows));
+            }
+
+            @Override
+            public void onFailure(HttpsClient.Failure failure) {
+                if (isDestroyed()) return;
+                owner.setEnabled(current != null && current.kind() == Ipv4Network.Kind.PUBLIC);
+                ownerResults.setTextColor(ContextCompat.getColor(IpActivity.this, R.color.problem));
+                ownerResults.setText(getString(Messages.of(failure)));
+            }
+        });
+    }
+
+    private void putIfAny(Map<String, String> rows, int label, String value) {
+        if (value != null && !value.isEmpty()) rows.put(getString(label), value);
     }
 
     private Map<String, String> rows(Ipv4Network n) {
@@ -156,8 +211,10 @@ public class IpActivity extends AppCompatActivity {
     private void saveCurrent() {
         if (current == null) return;
         String summary = getString(R.string.ip_summary, current.networkOnly().toString(), count(current.hostCount()));
+        Map<String, String> saved = new LinkedHashMap<>(currentRows);
+        if (ownerFor.equals(Ipv4Network.format(current.address()))) saved.putAll(ownerRows);
         new History(this).add(HistoryEntry.create(HistoryEntry.TOOL_IP,
-                input.getText().toString().trim(), summary, currentRows));
+                input.getText().toString().trim(), summary, saved));
         Toast.makeText(this, R.string.saved, Toast.LENGTH_SHORT).show();
     }
 

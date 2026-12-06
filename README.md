@@ -12,7 +12,7 @@ I'm building it in Java for my second-year networks & telecom degree (BUT R&T, I
 
 | Tool | What you give it | What you get |
 |---|---|---|
-| **IP calculator** | an address like `192.168.10.37/26` | network and broadcast addresses, usable range, host count, subnet splitting. For a public IP: who owns it, its AS number and country. |
+| **IP calculator** | an address like `192.168.10.37/26` | network and broadcast addresses, usable range, host count, subnet splitting. For a public IP: who announces it, its network number (AS) and block. |
 | **Domain audit** | a domain like `example.com` | its IPv4/IPv6 addresses, mail servers, SPF, DMARC and DNSSEC status, certificate expiry, with a plain-English line for each missing point. |
 | **Mobile cells** | nothing, it reads your phone | network type, operator, signal strength and quality, where the cell you're connected to is, and the other cells around you. Every measurement is saved with time and place. |
 
