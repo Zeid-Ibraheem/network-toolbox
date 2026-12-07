@@ -1,19 +1,20 @@
-# Changelog
+# Journal des changements
 
-All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/).
+Tous les changements notables sont listés ici. Numéros de version : [Semantic Versioning](https://semver.org/lang/fr/).
 
-## [Unreleased]
+## [Pas encore publié]
 
-### Added
+### Ajouté
 
-- Android app skeleton (Java, minSdk 24): Home, History, Result and Settings screens, English and French, per-app language choice.
-- IP calculator: network, broadcast, host range and count, mask, wildcard, address type, subnet splitting, "My IP" and owner of a public address through RIPEstat, save to history.
-- Shared HTTPS client and history storage.
-- Unit tests for the IP maths, and a GitHub workflow that runs tests, lint and a debug build on every push.
-- Project start: README, specification, repository skeleton and publication checks. No code yet.
-- Docs: screens, architecture (with diagrams), APIs with real field names, week-by-week roadmap, contributing rules.
-- Issue and pull request templates; labels, milestones and one issue per roadmap step on GitHub.
+- Démarrage du projet : README, cahier des charges, squelette du dépôt et vérifications avant publication.
+- Docs : écrans, architecture avec schémas, API avec les vrais noms de champs, planning semaine par semaine, règles pour travailler à deux.
+- Modèles de tickets et de pull requests ; étiquettes, jalons et un ticket par étape du planning sur GitHub.
+- Squelette de l'appli Android (Java, minSdk 24) : écrans Accueil, Historique, Résultat et Réglages, textes en anglais et en français.
+- Calculateur IP : réseau, diffusion, plage et nombre de machines, masque, masque inverse, type d'adresse, découpage en sous-réseaux, « Mon IP » et propriétaire d'une adresse publique avec RIPEstat, enregistrement dans l'historique.
+- Tests unitaires du calcul IP, et un workflow GitHub qui lance tests, lint et construction à chaque envoi.
 
-### Changed
+### Modifié
 
-- Mobile cells tool now uses OpenCelliD instead of the ANFR data, which has no query API.
+- Outil Antennes mobiles : OpenCelliD au lieu des données de l'ANFR, qui n'ont pas d'API.
+- Tout le projet en français (code, commentaires, docs) et calqué sur le cours de la SAÉ : `HttpURLConnection` + `ExecutorService` + `runOnUiThread`, `RecyclerView` pour l'historique, `Bundle` pour la rotation de l'écran.
+- Choix de la langue dans l'appli retiré : Android choisit selon la langue du téléphone, comme dans le cours.

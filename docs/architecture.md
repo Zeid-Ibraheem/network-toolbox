@@ -1,103 +1,103 @@
 # Architecture
 
-## Layers
+## Les 4 dossiers du code
 
 ```mermaid
 flowchart TD
-    UI["ui/ — activities and layouts<br/>(one package per tool)"]
-    TOOLS["tools/ — the logic of each tool<br/>(no Android UI code)"]
-    NET["network/ — one HTTPS client<br/>(background thread, timeouts, errors)"]
-    STORE["storage/ — history and settings<br/>(SharedPreferences, JSON)"]
-    APIS[("Public APIs<br/>RIPEstat, DNS over HTTPS,<br/>OpenCelliD, NVD")]
+    E["ecrans/ — les activités<br/>(ce qu'on voit, les clics)"]
+    O["outils/ — les calculs de chaque outil<br/>(aucun code d'écran)"]
+    R["reseau/ — Reseau.telecharger<br/>(HttpURLConnection, HTTPS)"]
+    S["stockage/ — historique et réglages<br/>(SharedPreferences, JSON)"]
+    A[("Services publics HTTPS<br/>RIPEstat, DNS over HTTPS,<br/>OpenCelliD, NVD")]
 
-    UI --> TOOLS
-    TOOLS --> NET
-    TOOLS --> STORE
-    NET --> APIS
+    E --> O
+    E --> R
+    E --> S
+    R --> A
 ```
 
-Rules:
+Règles :
 
-- Arrows only go down. `network/` and `storage/` never know about screens.
-- A tool can be tested without a phone screen: give it an input, check the result.
-- Adding a tool means one new package in `ui/` and one in `tools/`. Nothing else changes.
+- Un écran ne construit pas d'adresse web et ne lit pas de JSON lui-même : c'est le rôle de `outils/`.
+- `reseau/` et `stockage/` ne connaissent aucun écran.
+- Le calcul IP (`AdresseIpv4`) est du Java pur : il se teste sur un PC, sans téléphone.
+- Ajouter un outil = un écran dans `ecrans/` + un dossier dans `outils/`.
 
-## Packages
+## Les fichiers
 
 ```
-app/src/main/java/<package>/
-├── ui/
-│   ├── HomeActivity            list of tools
-│   ├── HistoryActivity         all saved results
-│   ├── ResultActivity          one result in detail (shared by every tool)
-│   ├── SettingsActivity        API keys, language, opt-ins
-│   ├── ip/IpActivity
-│   ├── domain/DomainActivity
-│   └── cells/CellsActivity
-├── tools/
-│   ├── ip/                     subnet maths + RIPEstat lookups
-│   ├── domain/                 DNS checks + certificate expiry
-│   └── cells/                  reading CellInfo + OpenCelliD lookups
-├── network/
-│   └── HttpsClient             GET, JSON, errors
-└── storage/
-    ├── History                 add, list, delete results
-    └── Settings                keys and options
+app/src/main/java/io/github/zeid_ibraheem/networktoolbox/
+├── ecrans/
+│   ├── AccueilActivity        boutons vers les outils
+│   ├── CalculIpActivity       calculateur IP
+│   ├── DomaineActivity        audit de domaine (à faire)
+│   ├── AntennesActivity       antennes mobiles (à faire)
+│   ├── HistoriqueActivity     liste RecyclerView
+│   ├── ResultatAdapter        adaptateur de la liste
+│   ├── ResultatActivity       détail d'un résultat
+│   ├── ReglagesActivity       clés d'API, vider l'historique
+│   └── Textes                 erreur ou outil → texte à afficher
+├── outils/ip/
+│   ├── AdresseIpv4            calculs (masque, réseau, découpage…)
+│   └── RipeStat               adresses de RIPEstat + lecture du JSON
+├── reseau/
+│   └── Reseau                 GET en HTTPS → texte
+└── stockage/
+    ├── Resultat               un résultat
+    ├── Historique             liste des résultats
+    └── Reglages               clés d'API
 ```
 
-The Java package name is set once in `app/build.gradle` (`namespace`), when the Android Studio project is created.
-
-## How a request travels
+## Trajet d'une requête (cours p. 43-46)
 
 ```mermaid
 sequenceDiagram
-    participant S as Screen (main thread)
-    participant T as Tool
-    participant N as HttpsClient (background thread)
+    participant P as Activité (thread principal)
+    participant T as executor (thread d'arrière-plan)
     participant A as API
-    participant H as History
 
-    S->>T: run(input)
-    T->>N: get(url)
-    N->>A: HTTPS GET
-    A-->>N: JSON
-    N-->>T: parsed answer, or an error
-    T->>H: save result
-    T-->>S: result (back on the main thread)
-    S->>S: show it, or show the error message
+    P->>T: executor.execute(...)
+    T->>A: Reseau.telecharger(url) — HTTPS GET
+    A-->>T: texte JSON
+    T->>T: RipeStat.lire...(json) — org.json
+    T-->>P: runOnUiThread(...)
+    P->>P: isDestroyed() ? sinon on affiche
 ```
 
-Android refuses network calls on the main thread (`NetworkOnMainThreadException`), so `HttpsClient` runs them on an `ExecutorService` and the result comes back with `runOnUiThread`.
+- Pas de réseau dans le thread principal : Android lève `NetworkOnMainThreadException` (cours p. 43).
+- Seul le thread principal touche à l'écran : retour avec `runOnUiThread` (cours p. 45).
+- L'activité a pu disparaître entre-temps (rotation, retour) : on vérifie `isDestroyed()` (cours p. 45).
+- Pas de réseau, serveur lent, erreur du serveur, réponse bizarre : un message simple, jamais de plantage (cours p. 43).
 
-## Screen flow
+## Passage d'un écran à l'autre
 
 ```mermaid
 flowchart LR
-    Home --> Ip[IP calculator]
-    Home --> Domain[Domain audit]
-    Home --> Cells[Mobile cells]
-    Home --> History
-    Home --> Settings
-    Ip --> Result
-    Domain --> Result
-    Cells --> Result
-    History --> Result
+    Accueil --> IP[Calculateur IP]
+    Accueil --> Domaine[Audit de domaine]
+    Accueil --> Antennes[Antennes mobiles]
+    Accueil --> Historique
+    Accueil --> Reglages[Réglages]
+    Historique -->|id du résultat| Resultat[Résultat]
 ```
 
-Every arrow is an `Intent`. Going to `Result` carries the id of the saved result, never the whole result: the screen reads it from `History`, so it also works after the app was closed.
+Chaque flèche est un `Intent` (cours p. 36). Vers `Résultat`, on passe seulement l'id (cours p. 39) : l'écran relit le résultat dans l'historique, donc ça marche même après une fermeture de l'appli (cours p. 41).
 
-## Saved data
+## Données gardées (cours p. 47-48)
 
-One JSON list in `SharedPreferences`, one entry per result:
+Fichier `historique`, clé `resultats`, une liste JSON :
 
 ```json
-{
-  "id": "unique id",
-  "tool": "ip | domain | cells",
-  "time": "2027-01-10T14:32:00Z",
-  "input": "what the user typed or measured",
-  "result": { "tool-specific fields": "..." }
-}
+[
+  {
+    "id": "identifiant unique",
+    "outil": "ip",
+    "date": 1767700000000,
+    "saisie": "192.168.10.37/26",
+    "resume": "192.168.10.0/26 · 62 machines",
+    "lignes": [ { "nom": "Réseau", "valeur": "192.168.10.0/26" } ]
+  }
+]
 ```
 
-Written after every new result, read when a screen opens. If it ever gets too big for `SharedPreferences`, the switch to a database (Room) stays inside `storage/`.
+Réécrite à chaque modification. Limite : 500 résultats. Si un jour c'est trop pour `SharedPreferences`, le passage à une base (Room, hors du cours) reste dans `stockage/`.

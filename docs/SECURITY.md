@@ -1,29 +1,29 @@
-# Security
+# Sécurité
 
-## Level
+## Niveau
 
-This repository is public, so it follows level 2 of my common rules: the level 1 basics, plus checks that block personal data before it can be published, plus a signed APK once there is a release.
+Dépôt public : niveau 2 de mes règles communes. Les bases du niveau 1, plus des vérifications qui bloquent les données perso avant publication, plus un APK signé dès qu'il y a une version publiée.
 
-The app talks only to public HTTPS APIs. It does not accept incoming connections and does not control any machine.
+L'appli parle seulement à des API publiques en HTTPS. Elle n'accepte aucune connexion entrante et ne pilote aucune machine.
 
-## What never goes in this repository
+## Jamais dans ce dépôt
 
-- API keys, tokens, passwords, signing keys
-- IP addresses, machine names, MAC addresses, account names or paths from my own setup
+- clés d'API, jetons, mots de passe, clés de signature
+- adresses IP, noms de machines, adresses MAC, noms de compte ou chemins de mon installation
 
-Optional API keys are typed in the app settings and stay on the phone.
+Les clés d'API optionnelles se tapent dans les réglages de l'appli et restent sur le téléphone.
 
-## Checks
+## Vérifications
 
-- Git hooks (`.githooks/`, enabled by `scripts/install-hooks.sh`) scan every commit and push for secrets (gitleaks) and for the words in a personal blocklist kept outside the repo.
-- `.github/workflows/public-safety.yml` runs the same scan on GitHub for the whole history.
+- Hooks Git (`.githooks/`, activés par `scripts/install-hooks.sh`) : chaque commit et chaque envoi sont analysés (gitleaks + une liste noire perso gardée hors du dépôt).
+- `.github/workflows/public-safety.yml` : la même analyse sur GitHub, sur tout l'historique.
 
-## Data handled by the app
+## Données gérées par l'appli
 
-- Results history and settings, stored only on the phone.
-- The phone's position, only while the mobile cells tool is open. It is sent only to OpenCelliD, as the search area for nearby cells, and as measurements only if the user turns that option on (off by default).
-- API keys, stored in the app's private settings on the phone.
+- Historique et réglages : seulement sur le téléphone (`SharedPreferences`, espace privé de l'appli, cours p. 48).
+- Position du téléphone : seulement quand l'outil Antennes mobiles est ouvert. Envoyée seulement à OpenCelliD, comme zone de recherche, et comme mesure uniquement si l'option est activée (désactivée par défaut).
+- Clés d'API : dans les réglages privés de l'appli.
 
-## Reporting a problem
+## Signaler un problème
 
-Open an issue on GitHub. Don't paste keys or personal data in it.
+Ouvrir un ticket sur GitHub. Ne pas y coller de clé ni de donnée perso.

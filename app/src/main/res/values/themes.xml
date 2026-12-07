@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Thème sombre AppCompat -->
     <style name="Theme.NetworkToolbox" parent="Theme.AppCompat">
         <item name="colorPrimary">@color/surface</item>
-        <item name="colorPrimaryDark">@color/background</item>
-        <item name="colorAccent">@color/good</item>
-        <item name="android:windowBackground">@color/background</item>
-        <item name="android:textColorPrimary">@color/text_primary</item>
-        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="colorPrimaryDark">@color/fond</item>
+        <item name="colorAccent">@color/bon</item>
+        <item name="android:windowBackground">@color/fond</item>
+        <item name="android:textColorPrimary">@color/texte</item>
+        <item name="android:textColorSecondary">@color/texte_secondaire</item>
     </style>
 
-    <style name="ToolButton" parent="Widget.AppCompat.Button">
+    <!-- Gros bouton d'outil (accueil) -->
+    <style name="BoutonOutil" parent="Widget.AppCompat.Button">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">64dp</item>
@@ -17,16 +19,18 @@
         <item name="android:textAllCaps">false</item>
     </style>
 
-    <style name="SectionTitle">
+    <!-- Titre de partie -->
+    <style name="TitrePartie">
         <item name="android:textSize">13sp</item>
-        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textColor">@color/texte_secondaire</item>
         <item name="android:textAllCaps">true</item>
     </style>
 
-    <style name="ResultText">
+    <!-- Résultats : police à chasse fixe, valeurs alignées, texte copiable -->
+    <style name="TexteResultat">
         <item name="android:fontFamily">monospace</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColor">@color/texte</item>
         <item name="android:textIsSelectable">true</item>
     </style>
 </resources>

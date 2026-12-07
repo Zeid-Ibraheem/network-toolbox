@@ -1,26 +1,27 @@
-# Contributing
+# Travailler à deux
 
-Short rules so two people can work on this without stepping on each other.
+Quelques règles simples pour bosser en binôme sans se marcher dessus.
 
-## Setup
+## Installation
 
-1. Clone, then run `bash scripts/install-hooks.sh` once. It turns on the checks that stop secrets and personal data from being committed.
-2. Open the folder in Android Studio.
-3. API keys go in the app settings on your phone, never in the code.
+1. Cloner, puis lancer une fois `bash scripts/install-hooks.sh` : ça active les vérifications qui empêchent de commiter une clé ou une donnée perso.
+2. Ouvrir le dossier dans Android Studio.
+3. Les clés d'API se tapent dans les réglages de l'appli sur le téléphone, jamais dans le code.
 
-## Work
+## Organisation
 
-- One issue = one branch: `feature/ip-calculator`, `fix/history-crash`, `docs/report`.
-- Small commits, message in English, starting with a verb: `Add subnet splitting`, `Fix crash with empty domain`.
-- Open a pull request into `main` and link the issue (`Closes #12`). The other person reads it before merging.
-- Every new text goes in `strings.xml` **and** `values-fr/strings.xml` in the same commit.
+- Un ticket = une branche : `outil/calcul-ip`, `correction/plantage-historique`, `docs/rapport`.
+- Petits commits, message en français qui commence par un verbe : `Ajoute le découpage`, `Corrige le plantage sans réseau`.
+- Pull request vers `main`, avec le ticket lié (`Closes #12`). L'autre la relit avant de fusionner.
+- Tout nouveau texte : dans `values/strings.xml` **et** `values-fr/strings.xml`, dans le même commit (cours p. 24-25).
 
 ## Code
 
-- Standard Java and Android naming.
-- Screens in `ui/`, logic in `tools/`, network in `network/`, storage in `storage/`. A screen never builds a URL or parses JSON.
-- Network calls never on the main thread.
+- Rester dans ce que montre le cours de la SAÉ, sauf vraie raison.
+- Écrans dans `ecrans/`, calculs dans `outils/`, réseau dans `reseau/`, stockage dans `stockage/`. Un écran ne construit pas d'URL et ne lit pas de JSON.
+- Jamais de réseau dans le thread principal (cours p. 43-45).
+- Commentaires courts, en français, avec la page du cours quand c'est une notion du cours.
 
-## Release
+## Publication
 
-The version number lives in one place (`app/build.gradle`). Releases are built and signed by GitHub, never on a laptop.
+Le numéro de version est à un seul endroit (`app/build.gradle.kts`). Les versions publiées sont construites et signées par GitHub, jamais sur un PC.

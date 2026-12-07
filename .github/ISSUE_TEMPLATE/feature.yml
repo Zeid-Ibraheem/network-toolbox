@@ -1,16 +1,16 @@
-name: Feature
-description: A new tool or an improvement
+name: Fonctionnalité
+description: Un nouvel outil ou une amélioration
 labels: ["feature"]
 body:
   - type: textarea
-    id: need
+    id: besoin
     attributes:
-      label: What you want to do
-      description: The situation and what you'd like the app to give you.
+      label: Ce que tu veux faire
+      description: La situation et ce que l'appli devrait te donner.
     validations:
       required: true
   - type: textarea
-    id: done
+    id: fini
     attributes:
-      label: Done when
-      description: How we'll know it works.
+      label: Fini quand
+      description: Comment on saura que ça marche.

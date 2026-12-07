@@ -1,27 +1,27 @@
 name: Bug
-description: Something doesn't work as expected
+description: Quelque chose ne marche pas comme prévu
 labels: ["bug"]
 body:
   - type: textarea
-    id: what
+    id: quoi
     attributes:
-      label: What happened
-      description: What you did, what you expected, what you got.
+      label: Ce qui s'est passé
+      description: Ce que tu as fait, ce que tu attendais, ce que tu as eu.
     validations:
       required: true
   - type: textarea
-    id: steps
+    id: etapes
     attributes:
-      label: Steps to reproduce
+      label: Pour reproduire
       placeholder: |
-        1. Open ...
-        2. Type ...
-        3. See ...
+        1. Ouvrir ...
+        2. Taper ...
+        3. Voir ...
   - type: input
-    id: device
+    id: telephone
     attributes:
-      label: Phone and Android version
-      placeholder: e.g. Pixel 9a, Android 16
+      label: Téléphone et version d'Android
+      placeholder: ex. Pixel 9a, Android 16
   - type: markdown
     attributes:
-      value: "Don't paste API keys, IP addresses of your own network or other personal data."
+      value: "Ne colle pas de clé d'API, d'adresse IP de ton réseau ni de donnée perso."

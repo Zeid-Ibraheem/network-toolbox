@@ -1,4 +1,4 @@
-# Android Studio / Gradle
+# Android Studio / Gradle : fichiers générés
 .gradle/
 build/
 /app/build/
@@ -10,7 +10,7 @@ local.properties
 .idea/
 .kotlin/
 
-# Builds and signing (never commit these)
+# APK et clés de signature : jamais dans le dépôt
 *.apk
 *.aab
 *.jks
@@ -18,10 +18,10 @@ local.properties
 key.properties
 keystore.properties
 
-# Personal settings
+# Réglages perso
 *.env
 !*.env.example
 
-# System
+# Système
 .DS_Store
 *.log

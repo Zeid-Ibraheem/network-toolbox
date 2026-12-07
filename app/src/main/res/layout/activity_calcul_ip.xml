@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Calculateur IP : ScrollView pour les petits écrans, ConstraintLayout dedans (cours p. 29).
+     0dp = taille donnée par les contraintes (cours p. 32). -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <EditText
+                android:id="@+id/saisie_ip"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:hint="@string/indice_ip"
+                android:importantForAutofill="no"
+                android:inputType="textNoSuggestions|textUri"
+                android:maxLines="1"
+                android:fontFamily="monospace"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/message_ip"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/aide_ip"
+                android:textColor="@color/texte_secondaire"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/saisie_ip" />
+
+            <Button
+                android:id="@+id/bouton_mon_ip"
+                style="@style/Widget.AppCompat.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="4dp"
+                android:text="@string/mon_ip"
+                android:textAllCaps="false"
+                app:layout_constraintEnd_toStartOf="@id/bouton_proprietaire"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/message_ip" />
+
+            <Button
+                android:id="@+id/bouton_proprietaire"
+                style="@style/Widget.AppCompat.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:enabled="false"
+                android:text="@string/proprietaire"
+                android:textAllCaps="false"
+                app:layout_constraintEnd_toStartOf="@id/bouton_enregistrer"
+                app:layout_constraintStart_toEndOf="@id/bouton_mon_ip"
+                app:layout_constraintTop_toTopOf="@id/bouton_mon_ip" />
+
+            <Button
+                android:id="@+id/bouton_enregistrer"
+                style="@style/Widget.AppCompat.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:enabled="false"
+                android:text="@string/enregistrer"
+                android:textAllCaps="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/bouton_proprietaire"
+                app:layout_constraintTop_toTopOf="@id/bouton_mon_ip" />
+
+            <TextView
+                android:id="@+id/resultats_ip"
+                style="@style/TexteResultat"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bouton_mon_ip" />
+
+            <TextView
+                android:id="@+id/resultats_proprietaire"
+                style="@style/TexteResultat"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/resultats_ip" />
+
+            <TextView
+                android:id="@+id/titre_decoupage_ip"
+                style="@style/TitrePartie"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/titre_decoupage"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/resultats_proprietaire" />
+
+            <EditText
+                android:id="@+id/nombre_sous_reseaux"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:hint="@string/indice_nombre"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="3"
+                app:layout_constraintEnd_toStartOf="@id/machines_par_sous_reseau"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/titre_decoupage_ip" />
+
+            <EditText
+                android:id="@+id/machines_par_sous_reseau"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:hint="@string/indice_machines"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="10"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/nombre_sous_reseaux"
+                app:layout_constraintTop_toTopOf="@id/nombre_sous_reseaux" />
+
+            <Button
+                android:id="@+id/bouton_decouper"
+                style="@style/Widget.AppCompat.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/decouper"
+                android:textAllCaps="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/nombre_sous_reseaux" />
+
+            <TextView
+                android:id="@+id/resultats_decoupage"
+                style="@style/TexteResultat"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bouton_decouper" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

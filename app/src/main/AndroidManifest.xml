@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Manifeste (cours p. 11-12) : permissions + liste des activités. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Réseau : sans cette permission, rien ne passe (cours p. 43) -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -10,8 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.NetworkToolbox">
 
+        <!-- Activité de départ -->
         <activity
-            android:name=".ui.HomeActivity"
+            android:name=".ecrans.AccueilActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -19,40 +22,31 @@
             </intent-filter>
         </activity>
 
+        <!-- parentActivityName : flèche retour en haut de l'écran -->
         <activity
-            android:name=".ui.ip.IpActivity"
-            android:label="@string/tool_ip"
-            android:parentActivityName=".ui.HomeActivity"
+            android:name=".ecrans.CalculIpActivity"
+            android:label="@string/outil_ip"
+            android:parentActivityName=".ecrans.AccueilActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ui.domain.DomainActivity"
-            android:label="@string/tool_domain"
-            android:parentActivityName=".ui.HomeActivity" />
+            android:name=".ecrans.DomaineActivity"
+            android:label="@string/outil_domaine"
+            android:parentActivityName=".ecrans.AccueilActivity" />
         <activity
-            android:name=".ui.cells.CellsActivity"
-            android:label="@string/tool_cells"
-            android:parentActivityName=".ui.HomeActivity" />
+            android:name=".ecrans.AntennesActivity"
+            android:label="@string/outil_antennes"
+            android:parentActivityName=".ecrans.AccueilActivity" />
         <activity
-            android:name=".ui.HistoryActivity"
-            android:label="@string/history"
-            android:parentActivityName=".ui.HomeActivity" />
+            android:name=".ecrans.HistoriqueActivity"
+            android:label="@string/historique"
+            android:parentActivityName=".ecrans.AccueilActivity" />
         <activity
-            android:name=".ui.ResultActivity"
-            android:label="@string/result"
-            android:parentActivityName=".ui.HistoryActivity" />
+            android:name=".ecrans.ResultatActivity"
+            android:label="@string/resultat"
+            android:parentActivityName=".ecrans.HistoriqueActivity" />
         <activity
-            android:name=".ui.SettingsActivity"
-            android:label="@string/settings"
-            android:parentActivityName=".ui.HomeActivity" />
-
-        <!-- Keeps the language chosen in Settings on Android 12 and older. -->
-        <service
-            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
-            android:enabled="false"
-            android:exported="false">
-            <meta-data
-                android:name="autoStoreLocales"
-                android:value="true" />
-        </service>
+            android:name=".ecrans.ReglagesActivity"
+            android:label="@string/reglages"
+            android:parentActivityName=".ecrans.AccueilActivity" />
     </application>
 </manifest>

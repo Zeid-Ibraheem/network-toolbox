@@ -1,55 +1,54 @@
 # Network Toolbox
 
-A pocket toolbox for network and telecom techs, on Android.
+Une boîte à outils réseau et télécom dans la poche, sur Android.
 
-I'm building it in Java for my second-year networks & telecom degree (BUT R&T, IUT Nancy-Brabois). The idea is simple: the checks I keep doing on a laptop in lab sessions, I want them in my pocket, with a history of every result.
+C'est mon projet de **SAÉ 3.02 « Développer des applications communicantes »** (BUT Réseaux & Télécoms, 2e année, IUT Nancy-Brabois). L'idée : les vérifications que je fais en TP sur un PC, je les veux sur mon téléphone, avec un historique de chaque résultat.
 
-> **Status: early code.** The app skeleton and the IP calculator are in; the other tools are still empty screens. Not released yet: first release planned for the end of January 2027. Progress is tracked in the [issues](../../issues) and [milestones](../../milestones).
+> **État : en cours.** Le squelette de l'appli et le calculateur IP sont faits ; les autres outils sont encore des écrans vides. Rendu prévu fin janvier 2027. L'avancement est suivi dans les [tickets](../../issues) et les [jalons](../../milestones).
 
-## What it will do
+## Ce que fait l'appli
 
-**First version (January 2027)**
+**Version 0.1.0 (janvier 2027)**
 
-| Tool | What you give it | What you get |
+| Outil | On donne | On obtient |
 |---|---|---|
-| **IP calculator** | an address like `192.168.10.37/26` | network and broadcast addresses, usable range, host count, subnet splitting. For a public IP: who announces it, its network number (AS) and block. |
-| **Domain audit** | a domain like `example.com` | its IPv4/IPv6 addresses, mail servers, SPF, DMARC and DNSSEC status, certificate expiry, with a plain-English line for each missing point. |
-| **Mobile cells** | nothing, it reads your phone | network type, operator, signal strength and quality, where the cell you're connected to is, and the other cells around you. Every measurement is saved with time and place. |
+| **Calculateur IP** | une adresse, ex. `192.168.10.37/26` | réseau, diffusion, plage de machines, nombre de machines, masque, découpage en sous-réseaux. Pour une IP publique : qui l'annonce, son numéro de réseau (AS) et son bloc. |
+| **Audit de domaine** | un nom, ex. `example.com` | adresses IPv4/IPv6, serveurs mail, SPF, DMARC, DNSSEC, expiration du certificat, avec une phrase simple pour chaque point manquant. |
+| **Antennes mobiles** | rien, l'appli lit le téléphone | type de réseau, opérateur, force et qualité du signal, position de l'antenne et des antennes autour. Chaque mesure est gardée avec l'heure et le lieu. |
 
-**Later**
+**Plus tard** : failles connues d'un équipement (CVE), test de débit, scanner du réseau local.
 
-- **Known flaws (CVE)**: type a device model, get its known vulnerabilities, and see new ones since your last visit.
-- **Speed test**: download and upload speed, latency and jitter, tagged Wi-Fi or mobile.
-- **Network scanner**: who answers on the local network and which common ports are open.
+Chaque outil enregistre dans le même historique, pour comparer dans le temps ou entre deux endroits.
 
-Every tool writes to one shared history, so you can compare results over time or between places.
+## D'où viennent les données
 
-## Where the data comes from
+Uniquement des services publics en HTTPS, pas de serveur à moi :
 
-All public HTTPS APIs, no server of mine:
-
-| Tool | Service | Key |
+| Outil | Service | Clé |
 |---|---|---|
-| IP calculator | [RIPEstat](https://stat.ripe.net/docs/data-api) | none |
-| Domain audit | [Google Public DNS over HTTPS](https://developers.google.com/speed/public-dns/docs/doh/json) | none |
-| Mobile cells | [OpenCelliD](https://wiki.opencellid.org/wiki/API) | free, typed in the app settings |
-| CVE lookup | [NVD](https://nvd.nist.gov/developers/vulnerabilities) | optional |
+| Calculateur IP | [RIPEstat](https://stat.ripe.net/docs/data-api) | aucune |
+| Audit de domaine | [DNS over HTTPS de Google](https://developers.google.com/speed/public-dns/docs/doh/json) | aucune |
+| Antennes mobiles | [OpenCelliD](https://wiki.opencellid.org/wiki/API) | gratuite, à taper dans les réglages |
+| Failles (CVE) | [NVD](https://nvd.nist.gov/developers/vulnerabilities) | optionnelle |
 
-Details, example answers and limits: [docs/apis.md](docs/apis.md).
+Détails, exemples de réponses et limites : [docs/api.md](docs/api.md).
 
-## How it's built
+## Comment c'est fait
 
-- Java, Android Studio, Android 7.0 and up (minSdk 24)
-- Network calls with `HttpURLConnection` on a background thread, JSON with `org.json`
-- Local storage with `SharedPreferences`
-- English and French interface
-- One package per tool, plus a shared network layer and a shared storage layer, so adding a tool doesn't touch the others
+Tout suit le cours de la SAÉ :
 
-No account, no tracking. API keys are typed in the app settings and never stored in this repo.
+- Java, Android Studio, Android 7.0 minimum (minSdk 24)
+- réseau : `HttpURLConnection` dans un thread d'arrière-plan (`ExecutorService` + `runOnUiThread`), JSON lu avec `org.json`
+- données gardées : `SharedPreferences`
+- liste de l'historique : `RecyclerView`
+- textes en anglais et en français (`values/` et `values-fr/`)
+- code rangé en 4 dossiers : `ecrans/`, `outils/`, `reseau/`, `stockage/`
 
-## Build it yourself
+Pas de compte, pas de pistage. Les clés d'API se tapent dans l'appli, jamais dans ce dépôt.
 
-You need JDK 17 or newer and the Android SDK (Android Studio installs both).
+## Le construire soi-même
+
+Il faut le JDK 17 ou plus et le SDK Android (Android Studio installe les deux).
 
 ```
 git clone https://github.com/Zeid-Ibraheem/network-toolbox.git
@@ -57,17 +56,17 @@ cd network-toolbox
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
-The APK lands in `app/build/outputs/apk/debug/`. Or open the folder in Android Studio and press Run.
+L'APK arrive dans `app/build/outputs/apk/debug/`. Ou bien : ouvrir le dossier dans Android Studio et cliquer sur Run.
 
-## Docs
+## Documentation
 
-- [Specification](docs/specification.md): what the app must do and how it meets the school brief
-- [Screens](docs/screens.md): every screen and how you move between them
-- [Architecture](docs/architecture.md): layers, packages, how a request travels
-- [APIs](docs/apis.md): each service, what we ask, what comes back
-- [Roadmap](docs/roadmap.md): week by week until the first release
-- [Security](docs/SECURITY.md) and [Contributing](CONTRIBUTING.md)
+- [Cahier des charges](docs/cahier-des-charges.md) : ce que l'appli doit faire, et comment elle respecte le sujet
+- [Écrans](docs/ecrans.md) : chaque écran et comment on passe de l'un à l'autre
+- [Architecture](docs/architecture.md) : les dossiers du code, le trajet d'une requête
+- [API](docs/api.md) : chaque service, ce qu'on demande, ce qui revient
+- [Planning](docs/planning.md) : semaine par semaine jusqu'au rendu
+- [Sécurité](docs/SECURITY.md) et [Travailler à deux](CONTRIBUTING.md)
 
-## License
+## Licence
 
-MIT, see [LICENSE](LICENSE).
+MIT, voir [LICENSE](LICENSE).

@@ -1,9 +1,9 @@
-## What this changes
+## Ce que ça change
 
 Closes #
 
-## Checked
+## Vérifié
 
-- [ ] Builds and runs on a phone
-- [ ] New texts in English and French
-- [ ] No key, password or personal address added
+- [ ] Construit et marche sur un téléphone
+- [ ] Nouveaux textes en anglais et en français
+- [ ] Aucune clé, mot de passe ni adresse perso ajoutée
