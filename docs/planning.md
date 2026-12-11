@@ -9,6 +9,7 @@ Chaque étape = un ticket dans le jalon correspondant. Dates = objectifs. Rendu 
 | 7 déc. 2026 | Projet Android, dossiers du code, textes fr/en, écrans Accueil, Réglages, Historique, Résultat | l'appli s'ouvre, tous les écrans sont accessibles |
 | 14 déc. 2026 | `Reseau` et stockage (historique, réglages) | un appel à RIPEstat s'affiche et survit à un redémarrage |
 | 21 déc. 2026 | Calculateur IP : calculs, découpage, RIPEstat | les exemples du cahier des charges donnent les bonnes réponses |
+| 11 déc. 2026 | Conversions et calculs (R3.05, R3.06, R3.07) | les tests des formules passent, les exemples donnent les valeurs des TD |
 | 4 janv. 2027 | Audit de domaine : 6 vérifications et note | testé sur 5 vrais domaines, mêmes réponses que `dig` sur un PC |
 | 11 janv. 2027 | Antennes mobiles : `CellInfo`, jauges, OpenCelliD | mesuré chez moi et à l'IUT, enregistré, visible dans l'historique |
 | 18 janv. 2027 | Erreurs et cas limites : pas de réseau, mauvaise saisie, pas de clé, rotation | rien ne plante dans la liste ci-dessous |

@@ -37,6 +37,15 @@ app/src/main/java/io/github/zeid_ibraheem/networktoolbox/
 │   ├── ResultatActivity       détail d'un résultat
 │   ├── ReglagesActivity       clés d'API, vider l'historique
 │   └── Textes                 erreur ou outil → texte à afficher
+├── ecrans/calculs/
+│   ├── CalculsActivity        liste des calculateurs
+│   ├── CalculateurAdapter     adaptateur de la liste
+│   ├── CalculActivity         écran commun (champs, Calculer, Enregistrer)
+│   ├── Calculateurs           LA liste des calculateurs (un seul endroit)
+│   ├── Calculateur, Champ     un calculateur, un champ
+│   └── Nombres                lire "3,5", écrire avec k/M/G
+├── outils/calculs/
+│   └── Formules               formules R3.05, R3.06, R3.07 (Java pur, testé)
 ├── outils/ip/
 │   ├── AdresseIpv4            calculs (masque, réseau, découpage…)
 │   └── RipeStat               adresses de RIPEstat + lecture du JSON
@@ -76,6 +85,8 @@ flowchart LR
     Accueil --> IP[Calculateur IP]
     Accueil --> Domaine[Audit de domaine]
     Accueil --> Antennes[Antennes mobiles]
+    Accueil --> Calculs[Conversions et calculs]
+    Calculs -->|id du calculateur| Calcul[Un calculateur]
     Accueil --> Historique
     Accueil --> Reglages[Réglages]
     Historique -->|id du résultat| Resultat[Résultat]

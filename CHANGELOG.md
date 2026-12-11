@@ -11,7 +11,8 @@ Tous les changements notables sont listés ici. Numéros de version : [Semantic 
 - Modèles de tickets et de pull requests ; étiquettes, jalons et un ticket par étape du planning sur GitHub.
 - Squelette de l'appli Android (Java, minSdk 24) : écrans Accueil, Historique, Résultat et Réglages, textes en anglais et en français.
 - Calculateur IP : réseau, diffusion, plage et nombre de machines, masque, masque inverse, type d'adresse, découpage en sous-réseaux, « Mon IP » et propriétaire d'une adresse publique avec RIPEstat, enregistrement dans l'historique.
-- Tests unitaires du calcul IP, et un workflow GitHub qui lance tests, lint et construction à chaque envoi.
+- Conversions et calculs : 12 calculateurs tirés des cours R3.05, R3.06 et R3.07 (dB, dBm, longueur d'onde, temps de transfert, Shannon, valence et Nyquist, entropie, FSPL, bilan de liaison radio, Fresnel, parabole, bilan optique FTTH), avec enregistrement dans l'historique.
+- Tests unitaires du calcul IP et des formules, et un workflow GitHub qui lance tests, lint et construction à chaque envoi.
 
 ### Modifié
 

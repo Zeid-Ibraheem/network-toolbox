@@ -23,6 +23,8 @@ public final class Textes {
                 return R.string.outil_domaine;
             case Resultat.OUTIL_ANTENNES:
                 return R.string.outil_antennes;
+            case Resultat.OUTIL_CALCULS:
+                return R.string.outil_calculs;
             default:
                 return R.string.resultat;
         }

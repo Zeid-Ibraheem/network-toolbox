@@ -10,6 +10,7 @@ public final class Resultat {
     public static final String OUTIL_IP = "ip";
     public static final String OUTIL_DOMAINE = "domaine";
     public static final String OUTIL_ANTENNES = "antennes";
+    public static final String OUTIL_CALCULS = "calculs";
 
     public final String id;
     public final String outil;

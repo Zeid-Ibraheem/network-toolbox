@@ -8,8 +8,8 @@ SAÉ 3.02 « Développer des applications communicantes » (BUT R&T 2e année, I
 
 | Contrainte | Comment l'appli la respecte | Cours |
 |---|---|---|
-| Au moins 3 activités | 7 activités : Accueil, un écran par outil, Historique, Résultat, Réglages | p. 13, 21 |
-| Passer des infos entre écrans par Intent | Historique → Résultat avec l'id du résultat (`putExtra`) | p. 36, 39, 41 |
+| Au moins 3 activités | 9 activités : Accueil, un écran par outil, liste des calculs, écran de calcul, Historique, Résultat, Réglages | p. 13, 21 |
+| Passer des infos entre écrans par Intent | Historique → Résultat avec l'id du résultat, liste des calculs → calculateur avec son id (`putExtra`) | p. 36, 39, 41 |
 | ConstraintLayout | Tous les écrans | p. 29 |
 | Au moins anglais et français | Tous les textes dans `values/strings.xml` et `values-fr/strings.xml` | p. 24-25 |
 | Échanges avec un service distant en HTTPS | RIPEstat, DNS over HTTPS, OpenCelliD (voir [api.md](api.md)) | p. 43-46 |
@@ -44,6 +44,27 @@ Un technicien réseau ou télécom sur le terrain qui veut une réponse rapide (
 - Chaque mesure gardée avec l'heure et le lieu.
 - Limites : en France la 5G est surtout « NSA » (elle s'appuie sur la 4G), Android remonte souvent des valeurs 4G ; les positions d'OpenCelliD sont des estimations. Il faut la permission de localisation.
 - Idée de départ : les données de l'ANFR. Abandonnée : seulement un ZIP par semaine, pas d'API (voir [api.md](api.md)).
+
+### Conversions et calculs
+
+Les formules des cours de télécoms du S3, pour vérifier un TD ou dimensionner une liaison sur le terrain. Chaque calculateur a des valeurs d'exemple qu'on peut changer, et le résultat peut être enregistré.
+
+| Calculateur | Entrées | Sorties | Cours |
+|---|---|---|---|
+| dB ↔ rapport | dB ou rapport | les deux | R3.06 |
+| dBm ↔ puissance | dBm ou mW | dBm, dBW, mW, W | R3.06 |
+| Fréquence ↔ λ | f ou λ, indice n | f, λ, période | R3.06 |
+| Temps de transfert | taille, débit, part utile | bits, débit utile, temps | R3.07 |
+| Shannon | B, SNR (dB) | SNR linéaire, C, efficacité spectrale | R3.07, R3.05 |
+| Débit et valence | M, R (ou vide), B | bits/symbole, D, R max de Nyquist, efficacité | R3.05 |
+| Entropie | probabilités | H, H max, redondance, code fixe, efficacité | R3.05 |
+| Espace libre | f, d | λ, FSPL | R3.06, R3.07 |
+| Liaison radio | Pe, Ge, pertes, Gr, pertes, f, d, sensibilité | PIRE, FSPL, Pr, marge, verdict, portée max | R3.06 |
+| Fresnel | f, d1, d2 | λ, rayon, 60 % à dégager | R3.06 |
+| Parabole | D, f, η | λ, gain, ouverture | R3.06 |
+| Bilan optique | Ptx, Srx, L, α, connecteurs, soudures, splitter, marge | budget, pertes détaillées, reste, verdict, longueur max | R3.07 |
+
+Les valeurs par défaut sont des exemples courants (ex. α = 0,35 dB/km à 1310 nm, 0,5 dB par connecteur, 0,1 dB par soudure) : prendre celles du sujet.
 
 ### Plus tard
 

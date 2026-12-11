@@ -45,6 +45,15 @@
         app:layout_constraintTop_toBottomOf="@id/bouton_domaine" />
 
     <Button
+        android:id="@+id/bouton_calculs"
+        style="@style/BoutonOutil"
+        android:layout_marginTop="12dp"
+        android:text="@string/outil_calculs"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/bouton_antennes" />
+
+    <Button
         android:id="@+id/bouton_historique"
         style="@style/Widget.AppCompat.Button.Borderless"
         android:layout_width="0dp"

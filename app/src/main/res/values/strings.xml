@@ -69,4 +69,119 @@
     <string name="vider_historique">Clear history</string>
     <string name="confirmer_vidage">Delete every saved result?</string>
     <string name="historique_vide_ok">History cleared</string>
+
+    <!-- Conversions et calculs -->
+    <string name="outil_calculs">Conversions and calculators</string>
+    <string name="calculer">Calculate</string>
+    <string name="calc_champ_vide">A field is empty.</string>
+    <string name="calc_pas_un_nombre">A field is not a number.</string>
+    <string name="calc_hors_domaine">Impossible value (zero, negative or out of range).</string>
+    <string name="calc_r_ou_b">Give the symbol rate or the bandwidth.</string>
+    <string name="calc_db">dB ↔ linear ratio</string>
+    <string name="desc_db">Fill in one of the two fields. Ratio = 10^(dB/10). R3.06</string>
+    <string name="calc_dbm">dBm ↔ mW ↔ W</string>
+    <string name="desc_dbm">Fill in one of the two fields. P(dBm) = 10·log(P in mW), 0 dBm = 1 mW. R3.06</string>
+    <string name="calc_onde">Frequency ↔ wavelength</string>
+    <string name="desc_onde">Fill in f or λ. λ = c / (n·f), n = 1 in air, about 1.47 in a fibre. R3.06</string>
+    <string name="calc_transfert">Transfer time</string>
+    <string name="desc_transfert">Time to send a file at a given speed. 1 MB = 10^6 bytes = 8·10^6 bits. R3.07</string>
+    <string name="calc_shannon">Shannon capacity</string>
+    <string name="desc_shannon">Maximum theoretical speed of a channel: C = B·log2(1 + SNR). Example: ADSL2+, 2.2 MHz. R3.07, R3.05</string>
+    <string name="calc_valence">Bit rate and valence</string>
+    <string name="desc_valence">D = R·log2(M). Leave the symbol rate empty to use Nyquist\'s maximum R = 2B. R3.05</string>
+    <string name="calc_entropie">Entropy of a source</string>
+    <string name="desc_entropie">Probabilities separated by spaces, total 1. H = −Σ p·log2(p). R3.05</string>
+    <string name="calc_fspl">Free-space path loss</string>
+    <string name="desc_fspl">FSPL = 20·log(4πd/λ): grows with distance and frequency. R3.06, R3.07</string>
+    <string name="calc_liaison">Radio link budget</string>
+    <string name="desc_liaison">EIRP = Pe + Ge − losses. Pr = EIRP − FSPL + Gr − losses. The link works if Pr ≥ sensitivity. R3.06</string>
+    <string name="calc_fresnel">Fresnel zone</string>
+    <string name="desc_fresnel" formatted="false">Radius of the 1st zone at the obstacle: r = √(λ·d1·d2 / (d1 + d2)). Keep at least 60 % clear. R3.06</string>
+    <string name="calc_parabole">Dish antenna</string>
+    <string name="desc_parabole">Gain G = 10·log(η·(πD/λ)²), beamwidth θ ≈ 70·λ/D. R3.06</string>
+    <string name="calc_optique">Optical budget (FTTH)</string>
+    <string name="desc_optique">Budget = Ptx − Srx. Losses = α·L + connectors + splices + splitter 10·log(N). Example values: use those of your exercise. R3.07</string>
+    <string name="ch_valeur_db">Value</string>
+    <string name="ch_rapport">Linear ratio</string>
+    <string name="ch_puissance_dbm">Power</string>
+    <string name="ch_puissance_mw">Power</string>
+    <string name="ch_frequence">Frequency f</string>
+    <string name="ch_frequence_ghz">Frequency f</string>
+    <string name="ch_longueur_onde">Wavelength λ</string>
+    <string name="ch_indice">Refractive index n</string>
+    <string name="ch_taille">File size</string>
+    <string name="ch_vitesse_ligne">Link speed</string>
+    <string name="ch_efficacite">Useful share (protocols)</string>
+    <string name="ch_bande">Bandwidth B</string>
+    <string name="ch_bande_khz">Bandwidth B</string>
+    <string name="ch_snr">Signal-to-noise ratio</string>
+    <string name="ch_valence">Valence M (symbols)</string>
+    <string name="ch_rapidite">Symbol rate R</string>
+    <string name="ch_probabilites">Probabilities</string>
+    <string name="ch_distance">Distance d</string>
+    <string name="ch_puissance_emise">Transmit power Pe</string>
+    <string name="ch_gain_emission">Transmit antenna gain Ge</string>
+    <string name="ch_pertes_emission">Transmit cable losses</string>
+    <string name="ch_gain_reception">Receive antenna gain Gr</string>
+    <string name="ch_pertes_reception">Receive cable losses</string>
+    <string name="ch_sensibilite">Receiver sensitivity</string>
+    <string name="ch_d1">Distance transmitter → obstacle d1</string>
+    <string name="ch_d2">Distance obstacle → receiver d2</string>
+    <string name="ch_diametre">Dish diameter D</string>
+    <string name="ch_rendement">Efficiency η (0 to 1)</string>
+    <string name="ch_ptx">Transmit power Ptx</string>
+    <string name="ch_srx">Receiver sensitivity Srx</string>
+    <string name="ch_longueur">Fibre length L</string>
+    <string name="ch_alpha">Fibre attenuation α</string>
+    <string name="ch_nb_connecteurs">Number of connectors</string>
+    <string name="ch_perte_connecteur">Loss per connector</string>
+    <string name="ch_nb_soudures">Number of splices</string>
+    <string name="ch_perte_soudure">Loss per splice</string>
+    <string name="ch_splitter">Splitter</string>
+    <string name="ch_marge">Safety margin</string>
+    <string name="res_db">Value</string>
+    <string name="res_rapport">Ratio</string>
+    <string name="res_dbm">dBm</string>
+    <string name="res_dbw">dBW</string>
+    <string name="res_mw">mW</string>
+    <string name="res_w">W</string>
+    <string name="res_frequence">Frequency</string>
+    <string name="res_longueur_onde">Wavelength</string>
+    <string name="res_periode">Period</string>
+    <string name="res_bits">Size in bits</string>
+    <string name="res_vitesse_utile">Useful speed</string>
+    <string name="res_temps">Time</string>
+    <string name="res_snr_lineaire">SNR (linear)</string>
+    <string name="res_capacite">Capacity C</string>
+    <string name="res_efficacite_spectrale">Spectral efficiency</string>
+    <string name="res_bits_symbole">Bits per symbol</string>
+    <string name="res_rapidite">Symbol rate R</string>
+    <string name="res_vitesse_binaire">Bit rate D</string>
+    <string name="res_nyquist">Nyquist max R</string>
+    <string name="res_symboles">Symbols</string>
+    <string name="res_entropie">Entropy H</string>
+    <string name="res_entropie_max">Max entropy</string>
+    <string name="res_redondance">Redundancy</string>
+    <string name="res_code_fixe">Fixed-length code</string>
+    <string name="res_efficacite_code">Code efficiency</string>
+    <string name="res_fspl">Free-space loss</string>
+    <string name="res_pire">EIRP</string>
+    <string name="res_puissance_recue">Received power</string>
+    <string name="res_marge">Margin</string>
+    <string name="res_verdict">Verdict</string>
+    <string name="res_ok">The link works</string>
+    <string name="res_ko">The link does not work</string>
+    <string name="res_portee_max">Max range</string>
+    <string name="res_rayon_fresnel">Zone radius</string>
+    <string name="res_degagement" formatted="false">60 % to keep clear</string>
+    <string name="res_gain">Gain</string>
+    <string name="res_ouverture">Beamwidth (−3 dB)</string>
+    <string name="res_budget">Optical budget</string>
+    <string name="res_pertes_fibre">Fibre</string>
+    <string name="res_pertes_connecteurs">Connectors</string>
+    <string name="res_pertes_soudures">Splices</string>
+    <string name="res_pertes_splitter">Splitter</string>
+    <string name="res_pertes_totales">Total losses</string>
+    <string name="res_reste">Left after margin</string>
+    <string name="res_longueur_max">Max length</string>
 </resources>

@@ -6,8 +6,9 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 
 import io.github.zeid_ibraheem.networktoolbox.R;
+import io.github.zeid_ibraheem.networktoolbox.ecrans.calculs.CalculsActivity;
 
-/** Écran d'accueil : un bouton par outil + historique + réglages. */
+/** Écran d'accueil : un bouton par outil + calculs + historique + réglages. */
 public class AccueilActivity extends AppCompatActivity {
 
     @Override
@@ -18,6 +19,7 @@ public class AccueilActivity extends AppCompatActivity {
         ouvrir(R.id.bouton_ip, CalculIpActivity.class);
         ouvrir(R.id.bouton_domaine, DomaineActivity.class);
         ouvrir(R.id.bouton_antennes, AntennesActivity.class);
+        ouvrir(R.id.bouton_calculs, CalculsActivity.class);
         ouvrir(R.id.bouton_historique, HistoriqueActivity.class);
         ouvrir(R.id.bouton_reglages, ReglagesActivity.class);
     }

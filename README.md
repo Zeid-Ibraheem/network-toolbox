@@ -4,7 +4,7 @@ Une boîte à outils réseau et télécom dans la poche, sur Android.
 
 C'est mon projet de **SAÉ 3.02 « Développer des applications communicantes »** (BUT Réseaux & Télécoms, 2e année, IUT Nancy-Brabois). L'idée : les vérifications que je fais en TP sur un PC, je les veux sur mon téléphone, avec un historique de chaque résultat.
 
-> **État : en cours.** Le squelette de l'appli et le calculateur IP sont faits ; les autres outils sont encore des écrans vides. Rendu prévu fin janvier 2027. L'avancement est suivi dans les [tickets](../../issues) et les [jalons](../../milestones).
+> **État : en cours.** Le squelette, le calculateur IP et les conversions et calculs sont faits ; l'audit de domaine et les antennes sont encore des écrans vides. Rendu prévu fin janvier 2027. L'avancement est suivi dans les [tickets](../../issues) et les [jalons](../../milestones).
 
 ## Ce que fait l'appli
 
@@ -15,6 +15,22 @@ C'est mon projet de **SAÉ 3.02 « Développer des applications communicantes »
 | **Calculateur IP** | une adresse, ex. `192.168.10.37/26` | réseau, diffusion, plage de machines, nombre de machines, masque, découpage en sous-réseaux. Pour une IP publique : qui l'annonce, son numéro de réseau (AS) et son bloc. |
 | **Audit de domaine** | un nom, ex. `example.com` | adresses IPv4/IPv6, serveurs mail, SPF, DMARC, DNSSEC, expiration du certificat, avec une phrase simple pour chaque point manquant. |
 | **Antennes mobiles** | rien, l'appli lit le téléphone | type de réseau, opérateur, force et qualité du signal, position de l'antenne et des antennes autour. Chaque mesure est gardée avec l'heure et le lieu. |
+
+**Conversions et calculs** (formules des cours de télécoms du S3), avec des valeurs d'exemple modifiables :
+
+| Calculateur | Cours |
+|---|---|
+| dB ↔ rapport linéaire, dBm ↔ mW ↔ W | R3.06 |
+| Fréquence ↔ longueur d'onde (avec l'indice du milieu) | R3.06 |
+| Temps de transfert d'un fichier | R3.07 |
+| Capacité de Shannon | R3.07, R3.05 |
+| Débit et valence (D = R·log2 M, Nyquist) | R3.05 |
+| Entropie d'une source | R3.05 |
+| Perte en espace libre (FSPL) | R3.06, R3.07 |
+| Bilan de liaison radio : PIRE, puissance reçue, marge, portée max | R3.06 |
+| Zone de Fresnel | R3.06 |
+| Antenne parabolique : gain et ouverture | R3.06 |
+| Bilan optique FTTH : fibre, connecteurs, soudures, splitter, marge, longueur max | R3.07 |
 
 **Plus tard** : failles connues d'un équipement (CVE), test de débit, scanner du réseau local.
 
@@ -43,6 +59,7 @@ Tout suit le cours de la SAÉ :
 - liste de l'historique : `RecyclerView`
 - textes en anglais et en français (`values/` et `values-fr/`)
 - code rangé en 4 dossiers : `ecrans/`, `outils/`, `reseau/`, `stockage/`
+- formules en Java pur dans `outils/calculs/Formules`, testées sur PC (`./gradlew testDebugUnitTest`)
 
 Pas de compte, pas de pistage. Les clés d'API se tapent dans l'appli, jamais dans ce dépôt.
 

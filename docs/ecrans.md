@@ -38,6 +38,14 @@ Les captures d'écran remplaceront ces descriptions au fur et à mesure.
 - **Enregistrer** : garde la mesure avec l'heure et le lieu.
 - Sans clé OpenCelliD : la partie « Maintenant » marche, la partie « Où » renvoie aux réglages.
 
+## Conversions et calculs
+
+- Liste (`RecyclerView`) des 12 calculateurs, avec une phrase et la ressource du cours.
+- Un écran commun pour tous : il reçoit l'id du calculateur dans l'Intent (cours p. 39), affiche ses champs (jusqu'à 10) et cache les autres.
+- Champs pré-remplis avec des valeurs d'exemple ; virgule ou point acceptés.
+- **Calculer** : résultats alignés, ou un message clair (champ vide, pas un nombre, valeur impossible).
+- **Enregistrer** : saisie et résultats dans l'historique.
+
 ## Historique
 
 - `RecyclerView` (cours p. 31-35) : chaque résultat, du plus récent au plus ancien, avec l'outil, le résumé et la date.
