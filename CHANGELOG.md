@@ -16,6 +16,7 @@ Tous les changements notables sont listés ici. Numéros de version : [Semantic 
 - Antennes mobiles : 4G/5G, RSRP, RSRQ, SINR, niveau du signal, position de l'antenne avec OpenCelliD, ouverture sur une carte.
 - Failles connues (CVE) : les 20 plus récentes d'un équipement, avec leur gravité (NVD).
 - Test de débit : temps de réponse, gigue, vitesse de téléchargement, Wi-Fi ou mobile.
+- Publication par GitHub : APK signé (toujours la même clé) dans les Releases, installable et mis à jour avec Obtainium ; `tools/release.sh` pour publier une version.
 - Rapport de la SAÉ 3.02 : PDF et source Markdown dans `docs/rapport/`.
 - Tests unitaires du calcul IP et des formules, et un workflow GitHub qui lance tests, lint et construction à chaque envoi.
 

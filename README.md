@@ -38,6 +38,19 @@ C'est mon projet de **SAÉ 3.02 « Développer des applications communicantes »
 
 Chaque outil enregistre dans le même historique, pour comparer dans le temps ou entre deux endroits.
 
+## L'installer
+
+Avec [Obtainium](https://github.com/ImranR98/Obtainium), qui installe et met à jour les applis directement depuis GitHub :
+
+1. Dans Obtainium : **Ajouter une appli**, coller `https://github.com/Zeid-Ibraheem/network-toolbox`, valider.
+2. **Installer**. Obtainium propose ensuite chaque nouvelle version tout seul.
+
+Si une version de test (installée par câble depuis Android Studio) est déjà sur le téléphone, la désinstaller d'abord : elle est signée avec une autre clé, Android refuse de mettre l'une par-dessus l'autre.
+
+Ou à la main : télécharger le fichier `.apk` de la dernière [version publiée](https://github.com/Zeid-Ibraheem/network-toolbox/releases/latest).
+
+Chaque version est construite et signée par GitHub, toujours avec la même clé : les mises à jour s'installent par-dessus sans perdre l'historique. Le fichier `SHA256SUMS.txt` de chaque version permet de vérifier l'APK.
+
 ## D'où viennent les données
 
 Uniquement des services publics en HTTPS, pas de serveur à moi :
@@ -66,6 +79,15 @@ Tout suit le cours de la SAÉ :
 - formules en Java pur dans `outils/calculs/Formules`, testées sur PC (`./gradlew testDebugUnitTest`)
 
 Pas de compte, pas de pistage. Les clés d'API se tapent dans l'appli, jamais dans ce dépôt.
+
+## Publier une version
+
+```
+tools/release.sh patch       # 0.0.1 → 0.0.2 (minor : 0.0.1 → 0.1.0, major : → 1.0.0)
+git push origin main v0.0.2  # la commande exacte est affichée par le script
+```
+
+GitHub lance alors `.github/workflows/release.yml` : tests, APK signé, vérification de la signature, puis publication dans les Releases (avec les notes du CHANGELOG).
 
 ## Le construire soi-même
 

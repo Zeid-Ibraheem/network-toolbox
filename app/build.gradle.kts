@@ -2,6 +2,9 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+// Version de l'appli : ici et nulle part ailleurs. Changée par tools/release.sh, jamais à la main.
+val versionApp = "0.0.0"
+
 android {
     namespace = "io.github.zeid_ibraheem.networktoolbox"
     compileSdk = 36
@@ -10,13 +13,14 @@ android {
         applicationId = "io.github.zeid_ibraheem.networktoolbox"
         minSdk = 24          // Android 7, valeur du cours (p. 8)
         targetSdk = 36
-        // Version de l'appli : ici et nulle part ailleurs.
-        versionCode = 1
-        versionName = "0.1.0-dev"
+        versionName = versionApp
+        // numéro pour Android : 1.2.3 → 10203 (doit toujours augmenter)
+        versionCode = versionApp.split(".").let { it[0].toInt() * 10000 + it[1].toInt() * 100 + it[2].toInt() }.coerceAtLeast(1)
     }
 
     // Clé de signature : variables d'environnement (secrets GitHub), jamais dans le dépôt.
-    // Sans KEYSTORE_PATH : clé de débogage locale.
+    // Toujours la même clé : Android n'installe une mise à jour que si elle est signée pareil.
+    // Sans KEYSTORE_PATH (sur un PC) : clé de débogage locale.
     signingConfigs {
         create("release") {
             val chemin = System.getenv("KEYSTORE_PATH")
