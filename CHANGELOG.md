@@ -4,6 +4,8 @@ Tous les changements notables sont listés ici. Numéros de version : [Semantic 
 
 ## [Pas encore publié]
 
+## [0.0.1] - 2026-12-14
+
 ### Ajouté
 
 - Démarrage du projet : README, cahier des charges, squelette du dépôt et vérifications avant publication.
