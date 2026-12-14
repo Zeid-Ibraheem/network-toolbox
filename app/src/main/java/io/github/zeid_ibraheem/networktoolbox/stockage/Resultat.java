@@ -11,6 +11,8 @@ public final class Resultat {
     public static final String OUTIL_DOMAINE = "domaine";
     public static final String OUTIL_ANTENNES = "antennes";
     public static final String OUTIL_CALCULS = "calculs";
+    public static final String OUTIL_FAILLES = "failles";
+    public static final String OUTIL_VITESSE = "vitesse";
 
     public final String id;
     public final String outil;

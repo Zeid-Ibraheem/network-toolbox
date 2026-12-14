@@ -21,7 +21,7 @@ Les clés d'API optionnelles se tapent dans les réglages de l'appli et restent 
 ## Données gérées par l'appli
 
 - Historique et réglages : seulement sur le téléphone (`SharedPreferences`, espace privé de l'appli, cours p. 48).
-- Position du téléphone : seulement quand l'outil Antennes mobiles est ouvert. Envoyée seulement à OpenCelliD, comme zone de recherche, et comme mesure uniquement si l'option est activée (désactivée par défaut).
+- Localisation : la permission sert seulement à lire l'antenne utilisée (Android l'exige). L'appli ne lit pas la position GPS ; elle envoie à OpenCelliD les identifiants de l'antenne (pays, opérateur, zone, cellule), jamais la position du téléphone.
 - Clés d'API : dans les réglages privés de l'appli.
 
 ## Signaler un problème

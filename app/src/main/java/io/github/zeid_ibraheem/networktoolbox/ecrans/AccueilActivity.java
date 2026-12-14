@@ -19,6 +19,8 @@ public class AccueilActivity extends AppCompatActivity {
         ouvrir(R.id.bouton_ip, CalculIpActivity.class);
         ouvrir(R.id.bouton_domaine, DomaineActivity.class);
         ouvrir(R.id.bouton_antennes, AntennesActivity.class);
+        ouvrir(R.id.bouton_failles, FaillesActivity.class);
+        ouvrir(R.id.bouton_vitesse, VitesseActivity.class);
         ouvrir(R.id.bouton_calculs, CalculsActivity.class);
         ouvrir(R.id.bouton_historique, HistoriqueActivity.class);
         ouvrir(R.id.bouton_reglages, ReglagesActivity.class);

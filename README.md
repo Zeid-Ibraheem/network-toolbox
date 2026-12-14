@@ -4,17 +4,19 @@ Une boîte à outils réseau et télécom dans la poche, sur Android.
 
 C'est mon projet de **SAÉ 3.02 « Développer des applications communicantes »** (BUT Réseaux & Télécoms, 2e année, IUT Nancy-Brabois). L'idée : les vérifications que je fais en TP sur un PC, je les veux sur mon téléphone, avec un historique de chaque résultat.
 
-> **État : en cours.** Le squelette, le calculateur IP et les conversions et calculs sont faits ; l'audit de domaine et les antennes sont encore des écrans vides. Rendu prévu fin janvier 2027. L'avancement est suivi dans les [tickets](../../issues) et les [jalons](../../milestones).
+> **État : tous les outils sont développés**, pas encore testés sur beaucoup de téléphones. Rendu de la SAÉ fin janvier 2027. L'avancement est suivi dans les [tickets](../../issues) et les [jalons](../../milestones).
 
 ## Ce que fait l'appli
 
-**Version 0.1.0 (janvier 2027)**
+**Les outils**
 
 | Outil | On donne | On obtient |
 |---|---|---|
 | **Calculateur IP** | une adresse, ex. `192.168.10.37/26` | réseau, diffusion, plage de machines, nombre de machines, masque, découpage en sous-réseaux. Pour une IP publique : qui l'annonce, son numéro de réseau (AS) et son bloc. |
 | **Audit de domaine** | un nom, ex. `example.com` | adresses IPv4/IPv6, serveurs mail, SPF, DMARC, DNSSEC, expiration du certificat, avec une phrase simple pour chaque point manquant. |
-| **Antennes mobiles** | rien, l'appli lit le téléphone | type de réseau, opérateur, force et qualité du signal, position de l'antenne et des antennes autour. Chaque mesure est gardée avec l'heure et le lieu. |
+| **Antennes mobiles** | rien, l'appli lit le téléphone | 4G ou 5G, opérateur, RSRP, RSRQ, SINR avec un niveau (excellent à faible), identifiants de l'antenne, et sa position avec OpenCelliD (bouton pour l'ouvrir sur une carte). |
+| **Failles connues (CVE)** | un équipement, ex. `Cisco IOS XE` | les 20 failles les plus récentes avec leur note de gravité (0 à 10) et leur date. |
+| **Test de débit** | une taille de fichier (Mo) | Wi-Fi ou mobile, temps de réponse, gigue, vitesse de téléchargement. |
 
 **Conversions et calculs** (formules des cours de télécoms du S3), avec des valeurs d'exemple modifiables :
 
@@ -32,7 +34,7 @@ C'est mon projet de **SAÉ 3.02 « Développer des applications communicantes »
 | Antenne parabolique : gain et ouverture | R3.06 |
 | Bilan optique FTTH : fibre, connecteurs, soudures, splitter, marge, longueur max | R3.07 |
 
-**Plus tard** : failles connues d'un équipement (CVE), test de débit, scanner du réseau local.
+**Pas fait exprès** : un scanner du réseau local. Depuis Android 10, une appli ne peut plus lire les adresses MAC des autres appareils, et beaucoup de réseaux (résidences, entreprises) isolent les appareils entre eux : l'outil ne marcherait presque nulle part.
 
 Chaque outil enregistre dans le même historique, pour comparer dans le temps ou entre deux endroits.
 
@@ -45,7 +47,8 @@ Uniquement des services publics en HTTPS, pas de serveur à moi :
 | Calculateur IP | [RIPEstat](https://stat.ripe.net/docs/data-api) | aucune |
 | Audit de domaine | [DNS over HTTPS de Google](https://developers.google.com/speed/public-dns/docs/doh/json) | aucune |
 | Antennes mobiles | [OpenCelliD](https://wiki.opencellid.org/wiki/API) | gratuite, à taper dans les réglages |
-| Failles (CVE) | [NVD](https://nvd.nist.gov/developers/vulnerabilities) | optionnelle |
+| Failles (CVE) | [NVD](https://nvd.nist.gov/developers/vulnerabilities) | aucune |
+| Test de débit | serveur de test de Cloudflare (`speed.cloudflare.com`) | aucune |
 
 Détails, exemples de réponses et limites : [docs/api.md](docs/api.md).
 
@@ -56,7 +59,8 @@ Tout suit le cours de la SAÉ :
 - Java, Android Studio, Android 7.0 minimum (minSdk 24)
 - réseau : `HttpURLConnection` dans un thread d'arrière-plan (`ExecutorService` + `runOnUiThread`), JSON lu avec `org.json`
 - données gardées : `SharedPreferences`
-- liste de l'historique : `RecyclerView`
+- listes (historique, calculs) : `RecyclerView`
+- permission de localisation demandée à l'utilisateur pour lire l'antenne (Android l'exige)
 - textes en anglais et en français (`values/` et `values-fr/`)
 - code rangé en 4 dossiers : `ecrans/`, `outils/`, `reseau/`, `stockage/`
 - formules en Java pur dans `outils/calculs/Formules`, testées sur PC (`./gradlew testDebugUnitTest`)
@@ -77,6 +81,7 @@ L'APK arrive dans `app/build/outputs/apk/debug/`. Ou bien : ouvrir le dossier da
 
 ## Documentation
 
+- **[Rapport de la SAÉ 3.02](docs/rapport/rapport-sae302.pdf)** (PDF, 11 pages) — source : [rapport.md](docs/rapport/rapport.md), à reconstruire avec `bash docs/rapport/construire.sh`
 - [Cahier des charges](docs/cahier-des-charges.md) : ce que l'appli doit faire, et comment elle respecte le sujet
 - [Écrans](docs/ecrans.md) : chaque écran et comment on passe de l'un à l'autre
 - [Architecture](docs/architecture.md) : les dossiers du code, le trajet d'une requête

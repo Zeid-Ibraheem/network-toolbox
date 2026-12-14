@@ -2,10 +2,15 @@ package io.github.zeid_ibraheem.networktoolbox.reseau;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.security.cert.Certificate;
+import java.security.cert.X509Certificate;
+
+import javax.net.ssl.HttpsURLConnection;
 
 import io.github.zeid_ibraheem.networktoolbox.BuildConfig;
 
@@ -54,6 +59,44 @@ public final class Reseau {
                 }
                 return texte.toString();
             }
+        } finally {
+            c.disconnect();
+        }
+    }
+
+    /**
+     * Date de fin du certificat HTTPS d'un site (en ms). Si le certificat est expiré ou faux,
+     * Android refuse la connexion : on reçoit alors une IOException (SSLHandshakeException).
+     */
+    public static long finCertificat(String domaine) throws IOException {
+        HttpsURLConnection c = (HttpsURLConnection) new URL("https://" + domaine).openConnection();
+        c.setConnectTimeout(DELAI_MS);
+        c.setReadTimeout(DELAI_MS);
+        try {
+            c.connect();
+            Certificate[] chaine = c.getServerCertificates();   // [0] = certificat du site
+            if (chaine.length == 0 || !(chaine[0] instanceof X509Certificate)) throw new IOException("pas de certificat");
+            return ((X509Certificate) chaine[0]).getNotAfter().getTime();
+        } finally {
+            c.disconnect();
+        }
+    }
+
+    /** Télécharge sans garder les données, et renvoie le nombre d'octets reçus (test de débit). */
+    public static long compterOctets(String adresse) throws IOException {
+        if (!adresse.startsWith("https://")) throw new IOException("HTTPS obligatoire");
+        HttpURLConnection c = (HttpURLConnection) new URL(adresse).openConnection();
+        c.setConnectTimeout(DELAI_MS);
+        c.setReadTimeout(DELAI_MS * 4);   // gros fichier : on laisse plus de temps
+        try {
+            if (c.getResponseCode() != HttpURLConnection.HTTP_OK) throw new ErreurServeur(c.getResponseCode());
+            long total = 0;
+            byte[] tampon = new byte[16 * 1024];
+            try (InputStream in = c.getInputStream()) {
+                int n;
+                while ((n = in.read(tampon)) != -1) total += n;
+            }
+            return total;
         } finally {
             c.disconnect();
         }

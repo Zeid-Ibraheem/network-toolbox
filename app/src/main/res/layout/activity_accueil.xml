@@ -1,78 +1,112 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Accueil : ConstraintLayout (cours p. 29), chaque élément accroché à un autre. -->
+<!-- Accueil : un bouton par outil, puis historique et réglages.
+     ScrollView pour les petits écrans, ConstraintLayout dedans (cours p. 29). -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="16dp">
+    android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/sous_titre_accueil"
+    <ScrollView
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="@string/sous_titre"
-        android:textColor="@color/texte_secondaire"
-        android:textSize="15sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <Button
-        android:id="@+id/bouton_ip"
-        style="@style/BoutonOutil"
-        android:layout_marginTop="24dp"
-        android:text="@string/outil_ip"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/sous_titre_accueil" />
-
-    <Button
-        android:id="@+id/bouton_domaine"
-        style="@style/BoutonOutil"
-        android:layout_marginTop="12dp"
-        android:text="@string/outil_domaine"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/bouton_ip" />
-
-    <Button
-        android:id="@+id/bouton_antennes"
-        style="@style/BoutonOutil"
-        android:layout_marginTop="12dp"
-        android:text="@string/outil_antennes"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/bouton_domaine" />
-
-    <Button
-        android:id="@+id/bouton_calculs"
-        style="@style/BoutonOutil"
-        android:layout_marginTop="12dp"
-        android:text="@string/outil_calculs"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/bouton_antennes" />
-
-    <Button
-        android:id="@+id/bouton_historique"
-        style="@style/Widget.AppCompat.Button.Borderless"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="@string/historique"
-        android:textAllCaps="false"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/bouton_reglages"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <Button
-        android:id="@+id/bouton_reglages"
-        style="@style/Widget.AppCompat.Button.Borderless"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="@string/reglages"
-        android:textAllCaps="false"
+        android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/bouton_historique" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/sous_titre_accueil"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/sous_titre"
+                android:textColor="@color/texte_secondaire"
+                android:textSize="15sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <Button
+                android:id="@+id/bouton_ip"
+                style="@style/BoutonOutil"
+                android:layout_marginTop="24dp"
+                android:text="@string/outil_ip"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/sous_titre_accueil" />
+
+            <Button
+                android:id="@+id/bouton_domaine"
+                style="@style/BoutonOutil"
+                android:layout_marginTop="12dp"
+                android:text="@string/outil_domaine"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bouton_ip" />
+
+            <Button
+                android:id="@+id/bouton_antennes"
+                style="@style/BoutonOutil"
+                android:layout_marginTop="12dp"
+                android:text="@string/outil_antennes"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bouton_domaine" />
+
+            <Button
+                android:id="@+id/bouton_failles"
+                style="@style/BoutonOutil"
+                android:layout_marginTop="12dp"
+                android:text="@string/outil_failles"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bouton_antennes" />
+
+            <Button
+                android:id="@+id/bouton_vitesse"
+                style="@style/BoutonOutil"
+                android:layout_marginTop="12dp"
+                android:text="@string/outil_vitesse"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bouton_failles" />
+
+            <Button
+                android:id="@+id/bouton_calculs"
+                style="@style/BoutonOutil"
+                android:layout_marginTop="12dp"
+                android:text="@string/outil_calculs"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bouton_vitesse" />
+
+            <Button
+                android:id="@+id/bouton_historique"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/historique"
+                android:textAllCaps="false"
+                app:layout_constraintEnd_toStartOf="@id/bouton_reglages"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/bouton_calculs" />
+
+            <Button
+                android:id="@+id/bouton_reglages"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/reglages"
+                android:textAllCaps="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/bouton_historique"
+                app:layout_constraintTop_toTopOf="@id/bouton_historique" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

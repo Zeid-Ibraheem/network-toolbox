@@ -9,7 +9,6 @@
     <string name="historique">History</string>
     <string name="resultat">Result</string>
     <string name="reglages">Settings</string>
-    <string name="bientot">This tool is on its way: it arrives in version 0.1.0.</string>
     <string name="indice_ip" translatable="false">192.168.10.37/26</string>
     <string name="aide_ip">Address with a /prefix or a mask, e.g. 10.0.0.1 255.0.0.0</string>
     <string name="mon_ip">My IP</string>
@@ -184,4 +183,84 @@
     <string name="res_pertes_totales">Total losses</string>
     <string name="res_reste">Left after margin</string>
     <string name="res_longueur_max">Max length</string>
+
+    <!-- Domaine, antennes, failles, test de débit -->
+    <string name="outil_failles">Known vulnerabilities (CVE)</string>
+    <string name="outil_vitesse">Speed test</string>
+    <string name="en_cours">In progress…</string>
+    <string name="aide_domaine">Checks the DNS of a domain: addresses, mail servers, SPF, DMARC, DNSSEC and HTTPS certificate. Uses DNS over HTTPS.</string>
+    <string name="indice_domaine">example.com</string>
+    <string name="verifier">Check</string>
+    <string name="domaine_invalide">Not a domain name (example: univ-lorraine.fr).</string>
+    <string name="domaine_inexistant">The domain %s does not exist.</string>
+    <string name="verif_note">%1$s: score %2$d/6</string>
+    <string name="verif_adresses">Addresses (A, AAAA)</string>
+    <string name="verif_aucune_adresse">No address: no website on this name.</string>
+    <string name="verif_mx">Mail servers (MX)</string>
+    <string name="verif_pas_de_mx">No mail server: this domain does not receive mail.</string>
+    <string name="verif_spf" translatable="false">SPF</string>
+    <string name="verif_pas_de_spf">No SPF: anyone can send mail in the name of this domain.</string>
+    <string name="verif_dmarc" translatable="false">DMARC</string>
+    <string name="verif_pas_de_dmarc">No DMARC: fake mail from this domain is not blocked.</string>
+    <string name="verif_dmarc_bon">Rule %s: fake mail is blocked.</string>
+    <string name="verif_dmarc_none">Rule none: fake mail is only reported, not blocked.</string>
+    <string name="verif_dnssec" translatable="false">DNSSEC</string>
+    <string name="verif_dnssec_oui">DNS answers are signed: they cannot be faked.</string>
+    <string name="verif_dnssec_non">DNS answers are not signed.</string>
+    <string name="verif_certificat">HTTPS certificate</string>
+    <string name="verif_certificat_jours">Expires in %d days.</string>
+    <string name="verif_certificat_refuse">Refused or unreadable (expired, invalid, or no HTTPS site).</string>
+    <string name="resume_domaine">%1$s · %2$d/6</string>
+    <string name="aide_antennes">Reads the antenna your phone is using (4G/5G signal). Android asks for the location permission. With an OpenCelliD key (Settings), also shows where the antenna is.</string>
+    <string name="mesurer">Measure</string>
+    <string name="voir_carte">See on a map</string>
+    <string name="antennes_aucune">No antenna found: airplane mode, no SIM card, or location turned off.</string>
+    <string name="antennes_permission_refusee">Location permission refused: Android does not give the antenna without it.</string>
+    <string name="antennes_pas_de_cle">Add an OpenCelliD key in Settings.</string>
+    <string name="antennes_inconnue">This antenna is not in the OpenCelliD database.</string>
+    <string name="antennes_portee">about %1$d m (%2$d measurements)</string>
+    <string name="antennes_pas_de_carte">No map app installed.</string>
+    <string name="ant_reseau">Network</string>
+    <string name="ant_rsrp">RSRP (received power)</string>
+    <string name="ant_force">Signal strength</string>
+    <string name="ant_rsrq">RSRQ (quality)</string>
+    <string name="ant_sinr">SINR (signal / noise)</string>
+    <string name="ant_mcc_mnc">Country / operator (MCC / MNC)</string>
+    <string name="ant_zone">Area (TAC)</string>
+    <string name="ant_cellule">Cell ID</string>
+    <string name="ant_canal">Channel (ARFCN)</string>
+    <string name="ant_position">Antenna position</string>
+    <string name="ant_portee">Estimated range</string>
+    <string name="niveau_excellent">excellent</string>
+    <string name="niveau_bon">good</string>
+    <string name="niveau_moyen">average</string>
+    <string name="niveau_faible">weak</string>
+    <string name="aide_failles">Known vulnerabilities of a device or software, from the NVD database. Example: Cisco IOS XE, TP-Link Archer C7.</string>
+    <string name="indice_failles" translatable="false">Cisco IOS XE</string>
+    <string name="chercher">Search</string>
+    <string name="failles_trop_court">Type at least 3 characters.</string>
+    <string name="failles_aucune">No known vulnerability for %s.</string>
+    <string name="failles_entete">%1$d known vulnerabilities, the %2$d most recent:</string>
+    <string name="resume_failles">%1$s · %2$d vulnerabilities</string>
+    <string name="gravite_inconnue">unknown</string>
+    <string name="gravite_aucune">none</string>
+    <string name="gravite_faible">low</string>
+    <string name="gravite_moyenne">medium</string>
+    <string name="gravite_haute">high</string>
+    <string name="gravite_critique">critical</string>
+    <string name="aide_vitesse">Measures the response time (5 tries), the jitter, then the download speed with a test file from Cloudflare. On mobile data, the file uses your data plan.</string>
+    <string name="taille_test">Test file size (MB, 1 to 100)</string>
+    <string name="indice_taille" translatable="false">10</string>
+    <string name="lancer">Start</string>
+    <string name="vitesse_taille_invalide">Size between 1 and 100 MB.</string>
+    <string name="vit_connexion">Connection</string>
+    <string name="vit_reponse_min">Best response time</string>
+    <string name="vit_reponse_moyenne">Average response time</string>
+    <string name="vit_gigue">Jitter</string>
+    <string name="vit_descendant">Download speed</string>
+    <string name="vit_donnees">Data used</string>
+    <string name="vit_wifi" translatable="false">Wi-Fi</string>
+    <string name="vit_mobile">Mobile data</string>
+    <string name="vit_autre">Other</string>
+    <string name="vit_aucune">None</string>
 </resources>

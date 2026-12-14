@@ -4,6 +4,11 @@
 
     <!-- Réseau : sans cette permission, rien ne passe (cours p. 43) -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Wi-Fi ou données mobiles ? (test de débit) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Lire l'antenne utilisée : Android l'exige, et la demande à l'utilisateur -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:allowBackup="true"
@@ -31,10 +36,20 @@
         <activity
             android:name=".ecrans.DomaineActivity"
             android:label="@string/outil_domaine"
-            android:parentActivityName=".ecrans.AccueilActivity" />
+            android:parentActivityName=".ecrans.AccueilActivity"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ecrans.AntennesActivity"
             android:label="@string/outil_antennes"
+            android:parentActivityName=".ecrans.AccueilActivity" />
+        <activity
+            android:name=".ecrans.FaillesActivity"
+            android:label="@string/outil_failles"
+            android:parentActivityName=".ecrans.AccueilActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ecrans.VitesseActivity"
+            android:label="@string/outil_vitesse"
             android:parentActivityName=".ecrans.AccueilActivity" />
         <activity
             android:name=".ecrans.calculs.CalculsActivity"

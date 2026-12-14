@@ -8,11 +8,11 @@ SAÉ 3.02 « Développer des applications communicantes » (BUT R&T 2e année, I
 
 | Contrainte | Comment l'appli la respecte | Cours |
 |---|---|---|
-| Au moins 3 activités | 9 activités : Accueil, un écran par outil, liste des calculs, écran de calcul, Historique, Résultat, Réglages | p. 13, 21 |
+| Au moins 3 activités | 11 activités : Accueil, un écran par outil (5), liste des calculs, écran de calcul, Historique, Résultat, Réglages | p. 13, 21 |
 | Passer des infos entre écrans par Intent | Historique → Résultat avec l'id du résultat, liste des calculs → calculateur avec son id (`putExtra`) | p. 36, 39, 41 |
 | ConstraintLayout | Tous les écrans | p. 29 |
 | Au moins anglais et français | Tous les textes dans `values/strings.xml` et `values-fr/strings.xml` | p. 24-25 |
-| Échanges avec un service distant en HTTPS | RIPEstat, DNS over HTTPS, OpenCelliD (voir [api.md](api.md)) | p. 43-46 |
+| Échanges avec un service distant en HTTPS | RIPEstat, DNS over HTTPS, OpenCelliD, NVD, Cloudflare (voir [api.md](api.md)) | p. 43-46 |
 | Données gardées après fermeture | Historique et réglages en `SharedPreferences` | p. 47-48 |
 | Rendu sans clé ni mot de passe | Clés tapées dans l'appli ; vérification automatique avant chaque commit | — |
 
@@ -39,9 +39,9 @@ Un technicien réseau ou télécom sur le terrain qui veut une réponse rapide (
 
 ### Antennes mobiles
 
-- Lu sur le téléphone : type de réseau, opérateur, identifiant d'antenne, zone, bande, RSRP (puissance reçue), RSRQ et SINR (qualité du signal), avec une jauge de couleur.
-- OpenCelliD (clé gratuite dans les réglages) : position estimée de l'antenne utilisée, et antennes connues autour.
-- Chaque mesure gardée avec l'heure et le lieu.
+- Lu sur le téléphone : 2G, 3G, 4G ou 5G, opérateur, pays et opérateur (MCC/MNC), zone (TAC), identifiant de cellule, canal, RSRP (puissance reçue), RSRQ et SINR (qualité du signal), avec un niveau : excellent (≥ −80 dBm), bon, moyen, faible (< −100 dBm).
+- OpenCelliD (clé gratuite dans les réglages) : position estimée de l'antenne utilisée et sa portée ; bouton pour l'ouvrir dans l'appli de cartes (intent implicite `geo:`).
+- Chaque mesure peut être enregistrée dans l'historique.
 - Limites : en France la 5G est surtout « NSA » (elle s'appuie sur la 4G), Android remonte souvent des valeurs 4G ; les positions d'OpenCelliD sont des estimations. Il faut la permission de localisation.
 - Idée de départ : les données de l'ANFR. Abandonnée : seulement un ZIP par semaine, pas d'API (voir [api.md](api.md)).
 
@@ -66,10 +66,23 @@ Les formules des cours de télécoms du S3, pour vérifier un TD ou dimensionner
 
 Les valeurs par défaut sont des exemples courants (ex. α = 0,35 dB/km à 1310 nm, 0,5 dB par connecteur, 0,1 dB par soudure) : prendre celles du sujet.
 
-### Plus tard
+### Failles connues (CVE)
 
-Failles connues (NVD), test de débit, scanner du réseau local (limité depuis Android 10, et inutile sur un réseau qui isole les appareils, comme celui d'une résidence).
+- On tape un équipement ou un logiciel (ex. `Cisco IOS XE`).
+- Base NVD : 1re requête pour connaître le nombre de failles, 2e pour lire seulement les 20 plus récentes (la NVD les rend de la plus ancienne à la plus récente).
+- Pour chaque faille : identifiant, note CVSS de 0 à 10, gravité (faible < 4, moyenne < 7, haute < 9, critique), date, description (en anglais).
+
+### Test de débit
+
+- Type de connexion (Wi-Fi ou mobile).
+- Temps de réponse : 5 petites requêtes chronométrées → meilleur temps, moyenne, gigue (écart moyen entre deux mesures).
+- Vitesse : téléchargement d'un fichier de test de taille connue (1 à 100 Mo, 10 par défaut), chronométré. Vitesse = taille × 8 / durée.
+- Limite : c'est la vitesse entre le téléphone et ce serveur, pas « Internet » en général ; pas de mesure de l'envoi (montant).
+
+### Pas fait exprès
+
+Scanner du réseau local : depuis Android 10, une appli ne peut plus lire les adresses MAC des autres appareils, et les réseaux de résidence ou d'entreprise isolent souvent les appareils entre eux.
 
 ## Hors du premier rendu
 
-Comptes, serveur à moi, mesures en arrière-plan, les trois outils « plus tard », envoi de mesures à OpenCelliD.
+Comptes, serveur à moi, mesures en arrière-plan, scanner du réseau local, envoi de mesures à OpenCelliD.

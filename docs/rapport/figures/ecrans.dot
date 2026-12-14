@@ -1,0 +1,10 @@
+digraph G {
+  rankdir=LR; nodesep=0.3; ranksep=0.6;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#555555", fillcolor="#F2F2F2"];
+  edge [color="#555555", arrowsize=0.7, fontname="Helvetica", fontsize=9];
+  home [label="Accueil", fillcolor="#E8F1FB"];
+  ip [label="Calculateur IP"]; dom [label="Audit de domaine"]; cells [label="Antennes mobiles"];
+  hist [label="Historique"]; res [label="Résultat"]; set [label="Réglages"];
+  home -> ip; home -> dom; home -> cells; home -> hist; home -> set;
+  hist -> res [label="Intent + id du résultat"];
+}

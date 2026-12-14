@@ -12,6 +12,11 @@ Tous les changements notables sont listés ici. Numéros de version : [Semantic 
 - Squelette de l'appli Android (Java, minSdk 24) : écrans Accueil, Historique, Résultat et Réglages, textes en anglais et en français.
 - Calculateur IP : réseau, diffusion, plage et nombre de machines, masque, masque inverse, type d'adresse, découpage en sous-réseaux, « Mon IP » et propriétaire d'une adresse publique avec RIPEstat, enregistrement dans l'historique.
 - Conversions et calculs : 12 calculateurs tirés des cours R3.05, R3.06 et R3.07 (dB, dBm, longueur d'onde, temps de transfert, Shannon, valence et Nyquist, entropie, FSPL, bilan de liaison radio, Fresnel, parabole, bilan optique FTTH), avec enregistrement dans l'historique.
+- Audit de domaine : adresses, MX, SPF, DMARC, DNSSEC, certificat HTTPS, note sur 6 (DNS over HTTPS).
+- Antennes mobiles : 4G/5G, RSRP, RSRQ, SINR, niveau du signal, position de l'antenne avec OpenCelliD, ouverture sur une carte.
+- Failles connues (CVE) : les 20 plus récentes d'un équipement, avec leur gravité (NVD).
+- Test de débit : temps de réponse, gigue, vitesse de téléchargement, Wi-Fi ou mobile.
+- Rapport de la SAÉ 3.02 : PDF et source Markdown dans `docs/rapport/`.
 - Tests unitaires du calcul IP et des formules, et un workflow GitHub qui lance tests, lint et construction à chaque envoi.
 
 ### Modifié

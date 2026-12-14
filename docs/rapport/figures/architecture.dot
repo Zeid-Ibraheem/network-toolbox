@@ -1,0 +1,12 @@
+digraph G {
+  rankdir=TB; bgcolor="white"; nodesep=0.45; ranksep=0.5;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#555555", fillcolor="#F2F2F2", margin="0.25,0.12"];
+  edge [color="#555555", arrowsize=0.7];
+  ecrans   [label="ecrans/\nles activités\n(ce qu'on voit, les clics)", fillcolor="#E8F1FB"];
+  outils   [label="outils/\ncalculs de chaque outil\n(lecture du JSON)", fillcolor="#EAF6EA"];
+  reseau   [label="reseau/\nReseau.telecharger\n(HttpURLConnection, HTTPS)", fillcolor="#FFF4E5"];
+  stockage [label="stockage/\nhistorique et réglages\n(SharedPreferences, JSON)", fillcolor="#FFF4E5"];
+  apis     [label="Services publics en HTTPS\nRIPEstat · DNS over HTTPS · OpenCelliD", shape=cylinder, fillcolor="#FFFFFF"];
+  ecrans -> outils; ecrans -> reseau; ecrans -> stockage; reseau -> apis;
+  {rank=same; outils; reseau; stockage}
+}

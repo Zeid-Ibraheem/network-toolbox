@@ -25,6 +25,10 @@ public final class Textes {
                 return R.string.outil_antennes;
             case Resultat.OUTIL_CALCULS:
                 return R.string.outil_calculs;
+            case Resultat.OUTIL_FAILLES:
+                return R.string.outil_failles;
+            case Resultat.OUTIL_VITESSE:
+                return R.string.outil_vitesse;
             default:
                 return R.string.resultat;
         }

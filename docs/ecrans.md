@@ -20,23 +20,32 @@ Les captures d'écran remplaceront ces descriptions au fur et à mesure.
 
 ## Audit de domaine
 
-- Un champ : nom de domaine.
-- Une liste de vérifications, chacune avec une pastille de couleur et une phrase :
-  - adresses (IPv4, IPv6)
+- Un champ : nom de domaine (on peut coller une adresse web, elle est nettoyée).
+- **Vérifier** : une note sur 6, puis 6 lignes, chacune avec ✓ (bon), ! (à vérifier) ou ✗ (problème) et une phrase simple :
+  - adresses (A, AAAA)
   - serveurs mail (MX)
   - SPF : qui a le droit d'envoyer du mail pour ce domaine
   - DMARC : que faire des faux mails (`none`, `quarantine`, `reject`)
   - DNSSEC : les réponses sont-elles signées
-  - certificat : jours avant expiration
-- Une note sur 6 en haut.
+  - certificat HTTPS : jours avant expiration
+- **Enregistrer** : dans l'historique.
 
 ## Antennes mobiles
 
-- Demande la permission de localisation la première fois, en expliquant pourquoi.
-- **Maintenant** : type de réseau, opérateur, antenne, bande, RSRP, RSRQ, SINR, avec jauges.
-- **Où** : position estimée de l'antenne et distance (OpenCelliD), antennes autour.
-- **Enregistrer** : garde la mesure avec l'heure et le lieu.
-- Sans clé OpenCelliD : la partie « Maintenant » marche, la partie « Où » renvoie aux réglages.
+- **Mesurer** : la première fois, Android demande la permission de localisation (obligatoire pour lire l'antenne).
+- Résultat : réseau (4G/5G) et opérateur, RSRP avec un niveau, RSRQ, SINR, MCC/MNC, zone, cellule, canal.
+- Avec une clé OpenCelliD : position de l'antenne et portée estimée ; **Voir sur une carte** ouvre l'appli de cartes.
+- Sans clé : le signal s'affiche, la position renvoie aux réglages.
+
+## Failles connues (CVE)
+
+- Un champ : équipement ou logiciel. **Chercher** : nombre total de failles, puis les 20 plus récentes (identifiant, note, gravité, date, description).
+- **Enregistrer** : dans l'historique.
+
+## Test de débit
+
+- Un champ : taille du fichier de test (Mo). **Lancer** : connexion, temps de réponse (meilleur et moyen), gigue, vitesse de téléchargement, données utilisées.
+- En 4G, le fichier compte dans le forfait : c'est écrit sur l'écran.
 
 ## Conversions et calculs
 

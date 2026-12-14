@@ -30,7 +30,7 @@ GET https://stat.ripe.net/data/whats-my-ip/data.json
 
 Champ lu : `data.ip` (peut être en IPv6, fréquent en 4G).
 
-## DNS over HTTPS de Google (audit de domaine, à faire)
+## DNS over HTTPS de Google (audit de domaine)
 
 Pas de clé. Une question DNS envoyée comme une requête HTTPS normale, réponse en JSON.
 
@@ -49,7 +49,7 @@ Questions pour un domaine : `A`, `AAAA`, `MX`, `TXT` (cherche `v=spf1`), `TXT` s
 
 Secours si Google ne répond pas : Cloudflare (`https://cloudflare-dns.com/dns-query`, en-tête `accept: application/dns-json`), même format.
 
-## OpenCelliD (antennes mobiles, à faire)
+## OpenCelliD (antennes mobiles)
 
 Clé gratuite, tapée dans les réglages. La plus grande base ouverte de positions d'antennes, remplie par ses utilisateurs.
 
@@ -77,7 +77,7 @@ Limites et conditions :
 
 Pourquoi pas les données de l'ANFR : ouvertes et très complètes, mais publiées seulement en ZIP d'environ 20 Mo par semaine, sans API. Il faudrait télécharger et indexer ce fichier sur le téléphone. Gardé comme idée pour plus tard.
 
-## NVD (failles, plus tard)
+## NVD (failles connues)
 
 Clé optionnelle. Base des failles du NIST (organisme de normalisation américain).
 
@@ -94,3 +94,16 @@ GET https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=Cisco%20IOS%2
 | `vulnerabilities[].cve.metrics` | note de gravité : `cvssMetricV2` pour les vieilles failles, `cvssMetricV31` pour les récentes |
 
 Sans clé, environ 5 requêtes par 30 secondes ; une clé gratuite augmente la limite.
+
+Pour avoir les plus récentes : une 1re requête avec `resultsPerPage=1` donne `totalResults`, puis la 2e demande `startIndex = total − 20` (la NVD rend les failles de la plus ancienne à la plus récente). Sans clé, la NVD accepte environ 5 requêtes par 30 secondes : une recherche en fait 2.
+
+## Cloudflare (test de débit)
+
+Pas de clé. Serveur de test public utilisé par speed.cloudflare.com (adresse non documentée officiellement, elle peut changer).
+
+```
+GET https://speed.cloudflare.com/__down?bytes=0          temps de réponse (5 fois)
+GET https://speed.cloudflare.com/__down?bytes=10000000   fichier de 10 Mo, chronométré
+```
+
+Vitesse = octets reçus × 8 / durée. Les données ne sont pas gardées : `Reseau.compterOctets` les lit et les jette.

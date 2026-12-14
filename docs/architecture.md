@@ -30,8 +30,10 @@ app/src/main/java/io/github/zeid_ibraheem/networktoolbox/
 ├── ecrans/
 │   ├── AccueilActivity        boutons vers les outils
 │   ├── CalculIpActivity       calculateur IP
-│   ├── DomaineActivity        audit de domaine (à faire)
-│   ├── AntennesActivity       antennes mobiles (à faire)
+│   ├── DomaineActivity        audit de domaine
+│   ├── AntennesActivity       antennes mobiles (permission de localisation)
+│   ├── FaillesActivity        failles connues (CVE)
+│   ├── VitesseActivity        test de débit
 │   ├── HistoriqueActivity     liste RecyclerView
 │   ├── ResultatAdapter        adaptateur de la liste
 │   ├── ResultatActivity       détail d'un résultat
@@ -46,11 +48,22 @@ app/src/main/java/io/github/zeid_ibraheem/networktoolbox/
 │   └── Nombres                lire "3,5", écrire avec k/M/G
 ├── outils/calculs/
 │   └── Formules               formules R3.05, R3.06, R3.07 (Java pur, testé)
+├── outils/domaine/
+│   ├── AnalyseDns             règles : nom valide, SPF, DMARC, certificat (testé)
+│   └── DnsHttps               adresse de la requête + lecture du JSON
+├── outils/antennes/
+│   ├── LecteurCellule         lit l'antenne utilisée (TelephonyManager)
+│   ├── QualiteSignal          niveau selon le RSRP (testé)
+│   └── OpenCellId             adresse de la requête + lecture du JSON
+├── outils/cve/
+│   └── Nvd                    requêtes NVD, lecture du JSON, gravité (testé)
+├── outils/vitesse/
+│   └── Mesures                vitesse, moyenne, gigue (testé)
 ├── outils/ip/
 │   ├── AdresseIpv4            calculs (masque, réseau, découpage…)
 │   └── RipeStat               adresses de RIPEstat + lecture du JSON
 ├── reseau/
-│   └── Reseau                 GET en HTTPS → texte
+│   └── Reseau                 GET en HTTPS → texte ; date du certificat ; compter les octets
 └── stockage/
     ├── Resultat               un résultat
     ├── Historique             liste des résultats
@@ -85,6 +98,8 @@ flowchart LR
     Accueil --> IP[Calculateur IP]
     Accueil --> Domaine[Audit de domaine]
     Accueil --> Antennes[Antennes mobiles]
+    Accueil --> Failles[Failles CVE]
+    Accueil --> Vitesse[Test de débit]
     Accueil --> Calculs[Conversions et calculs]
     Calculs -->|id du calculateur| Calcul[Un calculateur]
     Accueil --> Historique
