@@ -4,6 +4,8 @@ Tous les changements notables sont listés ici. Numéros de version : [Semantic 
 
 ## [Pas encore publié]
 
+## [0.0.4] - 2026-12-15
+
 ### Modifié
 
 - Résultats dans des blocs : l'info principale en gros et en couleur (réseau, note du domaine, signal, débit, nombre de failles), les valeurs en gras, ✓ ! ✗ en vert, orange, rouge.
