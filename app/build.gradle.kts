@@ -3,7 +3,7 @@ plugins {
 }
 
 // Version de l'appli : ici et nulle part ailleurs. Changée par tools/release.sh, jamais à la main.
-val versionApp = "0.0.2"
+val versionApp = "0.0.3"
 
 android {
     namespace = "io.github.zeid_ibraheem.networktoolbox"
