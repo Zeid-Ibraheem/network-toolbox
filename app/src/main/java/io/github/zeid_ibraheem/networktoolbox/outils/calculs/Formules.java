@@ -137,6 +137,34 @@ public final class Formules {
         return 10 * Math.log10(sorties) + excesDb;
     }
 
+    // ---------- Bases (binaire, hexadécimal) ----------
+
+    /** Texte en base 2, 10 ou 16 → nombre (espaces et préfixes 0b / 0x acceptés). Nombre positif, 63 bits max. */
+    public static long lireBase(String texte, int base) {
+        String t = texte.replaceAll("[\\s_]", "").toLowerCase();
+        if (base == 16 && t.startsWith("0x")) t = t.substring(2);
+        if (base == 2 && t.startsWith("0b")) t = t.substring(2);
+        if (t.isEmpty() || t.startsWith("-") || t.startsWith("+")) throw new IllegalArgumentException("vide ou signe");
+        return Long.parseLong(t, base);   // NumberFormatException (= IllegalArgumentException) si chiffre faux ou trop grand
+    }
+
+    /** Binaire groupé par 8 bits : 1010 0000 0001 → "00001010 00000001". */
+    public static String binaireGroupe(long v) {
+        String b = Long.toBinaryString(v);
+        while (b.length() % 8 != 0) b = "0" + b;
+        StringBuilder t = new StringBuilder();
+        for (int i = 0; i < b.length(); i += 8) {
+            if (i > 0) t.append(' ');
+            t.append(b, i, i + 8);
+        }
+        return t.toString();
+    }
+
+    /** Nombre de bits utiles (au moins 1). */
+    public static int bits(long v) {
+        return Math.max(1, 64 - Long.numberOfLeadingZeros(v));
+    }
+
     private static double log2(double x) {
         return Math.log(x) / Math.log(2);
     }

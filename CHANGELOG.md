@@ -4,6 +4,14 @@ Tous les changements notables sont listés ici. Numéros de version : [Semantic 
 
 ## [Pas encore publié]
 
+### Ajouté
+
+- Wi-Fi : signal avec un niveau, nom du réseau, borne, bande et canal, norme (Wi-Fi 4 à 7), débit du lien, IP, passerelle, DNS.
+- Ping et ports : temps de réponse par connexion TCP (moyen, meilleur, pire, gigue, perte) et test de ports (ouvert, fermé, filtré), 50 ports au maximum.
+- Calculateur IP en IPv6 : réseau, première et dernière adresse, nombre d'adresses, réseaux /64, formes courte et complète, type ; « Mon IP » accepte l'IPv6.
+- Calculateur décimal, binaire, hexadécimal.
+- Fiches hors ligne : ports, masques, OSI, codes HTTP, bandes 4G/5G en France, Wi-Fi.
+
 ## [0.0.4] - 2026-12-15
 
 ### Modifié

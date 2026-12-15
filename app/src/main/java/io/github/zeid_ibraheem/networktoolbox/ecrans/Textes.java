@@ -29,6 +29,10 @@ public final class Textes {
                 return R.string.outil_failles;
             case Resultat.OUTIL_VITESSE:
                 return R.string.outil_vitesse;
+            case Resultat.OUTIL_WIFI:
+                return R.string.outil_wifi;
+            case Resultat.OUTIL_PING:
+                return R.string.outil_ping;
             default:
                 return R.string.resultat;
         }

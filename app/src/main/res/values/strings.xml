@@ -10,7 +10,7 @@
     <string name="resultat">Result</string>
     <string name="reglages">Settings</string>
     <string name="indice_ip" translatable="false">192.168.10.37/26</string>
-    <string name="aide_ip">Address with a /prefix or a mask, e.g. 10.0.0.1 255.0.0.0</string>
+    <string name="aide_ip">Address with a /prefix or a mask, e.g. 10.0.0.1 255.0.0.0, or IPv6, e.g. 2001:db8::1/64</string>
     <string name="mon_ip">My IP</string>
     <string name="proprietaire">Owner</string>
     <string name="enregistrer">Save</string>
@@ -49,7 +49,6 @@
     <string name="decoupage_machines">At least 1 host</string>
     <string name="decoupage_pas_la_place">Doesn\'t fit: too many subnets or hosts for this network</string>
     <string name="resume_ip">%1$s · %2$s hosts</string>
-    <string name="ipv6_pas_gere">Your public address is IPv6 (%s). The calculator handles IPv4 only for now.</string>
     <string name="erreur_connexion">No connection.</string>
     <string name="erreur_lent">The service took too long to answer.</string>
     <string name="erreur_serveur">The service answered with an error.</string>
@@ -146,7 +145,7 @@
     <string name="res_frequence">Frequency</string>
     <string name="res_longueur_onde">Wavelength</string>
     <string name="res_periode">Period</string>
-    <string name="res_bits">Size in bits</string>
+    <string name="res_bits">Bits needed</string>
     <string name="res_vitesse_utile">Useful speed</string>
     <string name="res_temps">Time</string>
     <string name="res_snr_lineaire">SNR (linear)</string>
@@ -262,7 +261,7 @@
     <string name="vit_aucune">None</string>
 
     <!-- Accueil : description sous chaque outil -->
-    <string name="desc_ip">Network, mask, hosts, subnetting</string>
+    <string name="desc_ip">IPv4 and IPv6, mask, hosts, subnetting</string>
     <string name="desc_domaine">DNS, mail, DNSSEC, certificate</string>
     <string name="desc_antennes">Signal and cell position</string>
     <string name="desc_failles">Latest CVEs for a device</string>
@@ -280,4 +279,161 @@
     <string name="langue_appli">App language</string>
     <string name="aide_langue">The app follows the phone language. Choose French here to always have it in French.</string>
     <string name="langue_indisponible">Language settings are not available on this phone.</string>
+
+    <!-- Wi-Fi, ping et ports, fiches, bases, IPv6 -->
+    <string name="outil_wifi">Wi-Fi</string>
+    <string name="outil_ping">Ping and ports</string>
+    <string name="outil_fiches">Cheat sheets</string>
+    <string name="desc_wifi">Signal, channel, IP, gateway</string>
+    <string name="desc_ping">Response time, open ports</string>
+    <string name="desc_fiches">Ports, masks, OSI, HTTP codes, 4G/5G bands, Wi-Fi: offline</string>
+    <string name="aide_wifi">Reads the Wi-Fi network your phone is connected to. No Internet needed. Android asks for the location permission to give the network name.</string>
+    <string name="wifi_pas_connecte">The phone is not connected to a Wi-Fi network.</string>
+    <string name="wifi_signal">Signal</string>
+    <string name="wifi_reseau">Network (SSID)</string>
+    <string name="wifi_nom_cache">hidden (location permission needed)</string>
+    <string name="wifi_borne">Access point (BSSID)</string>
+    <string name="wifi_bande">Band and channel</string>
+    <string name="wifi_bande_valeur">%1$s GHz · channel %2$s (%3$d MHz)</string>
+    <string name="wifi_norme">Standard</string>
+    <string name="wifi_vitesse_lien">Link speed</string>
+    <string name="wifi_ipv4">IPv4 address</string>
+    <string name="wifi_ipv6">IPv6 addresses</string>
+    <string name="wifi_passerelle">Gateway</string>
+    <string name="wifi_dns">DNS servers</string>
+    <string name="inconnu">unknown</string>
+    <string name="aide_ping">Times a TCP connection to a machine (the real ping needs rights an app does not have), and checks which ports answer. Only test your own machines or with permission.</string>
+    <string name="ping_hote">Machine</string>
+    <string name="indice_hote">example.com or 192.0.2.10</string>
+    <string name="ping_port">Port for the ping</string>
+    <string name="indice_port">443</string>
+    <string name="lancer_ping">Ping (5 tries)</string>
+    <string name="ports_a_tester">Ports to test (e.g. 22, 80, 8000-8010)</string>
+    <string name="indice_ports">22, 80, 443</string>
+    <string name="tester_ports">Test the ports</string>
+    <string name="ping_hote_vide">Type a machine name or address.</string>
+    <string name="ping_port_faux">Port between 1 and 65535.</string>
+    <string name="ping_inconnu">%1$s: name not found (DNS).</string>
+    <string name="ping_aucune_reponse">%1$s does not answer on port %2$d (closed, filtered or offline).</string>
+    <string name="ping_moyenne">Average time</string>
+    <string name="ping_adresse">Address</string>
+    <string name="ping_min">Best</string>
+    <string name="ping_max">Worst</string>
+    <string name="ping_gigue">Jitter</string>
+    <string name="ping_perte">Loss</string>
+    <string name="ping_dns">DNS lookup</string>
+    <string name="ports_liste_fausse">Ports between 1 and 65535, separated by commas, %1$d at most.</string>
+    <string name="ports_ouverts">Open ports</string>
+    <string name="ports_total">%1$d / %2$d</string>
+    <string name="port_ouvert">open</string>
+    <string name="port_ferme">closed</string>
+    <string name="port_filtre">filtered (no answer)</string>
+    <string name="aide_fiches">Reference sheets, available without Internet.</string>
+    <string name="fiche_ports">Common ports</string>
+    <string name="fiche_masques">Masks /8 to /32</string>
+    <string name="fiche_osi">OSI model</string>
+    <string name="fiche_http">HTTP codes</string>
+    <string name="fiche_bandes">4G/5G bands in France</string>
+    <string name="fiche_wifi">Wi-Fi standards and bands</string>
+    <string name="fiche_machines">%1$d hosts</string>
+    <string name="calc_bases">Decimal, binary, hex</string>
+    <string name="desc_bases">Fill in only one field. Spaces, 0b and 0x are accepted.</string>
+    <string name="ch_decimal">Decimal</string>
+    <string name="ch_binaire">Binary</string>
+    <string name="ch_hexadecimal">Hexadecimal</string>
+    <string name="calc_base_fausse">Wrong digit for this base, or number too large.</string>
+    <string name="res_binaire">Binary</string>
+    <string name="res_decimal">Decimal</string>
+    <string name="res_hexadecimal">Hexadecimal</string>
+    <string name="res_octal">Octal</string>
+    <string name="ligne_premiere_adresse">First address</string>
+    <string name="ligne_derniere_adresse">Last address</string>
+    <string name="ligne_nb_adresses">Addresses</string>
+    <string name="ligne_reseaux_64">/64 networks inside</string>
+    <string name="ligne_forme_complete">Full form</string>
+    <string name="type6_globale">Global (public)</string>
+    <string name="type6_locale_unique">Unique local (private)</string>
+    <string name="type6_non_specifiee">Unspecified</string>
+    <string name="type6_documentation">Documentation (examples)</string>
+    <string name="type6_ipv4_mappee">IPv4-mapped</string>
+    <string name="decoupage_ipv4_seulement">Subnetting is for IPv4. In IPv6, a local network is a /64.</string>
+    <string-array name="fiche_ports">
+        <item>20, 21/tcp|FTP — file transfer (not encrypted)</item>
+        <item>22/tcp|SSH, SFTP — encrypted remote access</item>
+        <item>23/tcp|Telnet — remote access (not encrypted)</item>
+        <item>25/tcp|SMTP — mail between servers</item>
+        <item>53/udp, tcp|DNS — names to addresses</item>
+        <item>67, 68/udp|DHCP — automatic addressing</item>
+        <item>69/udp|TFTP — simple transfer (switch, router configs)</item>
+        <item>80/tcp|HTTP — web</item>
+        <item>110/tcp|POP3 — mail retrieval</item>
+        <item>123/udp|NTP — time</item>
+        <item>143/tcp|IMAP — mail</item>
+        <item>161, 162/udp|SNMP — supervision</item>
+        <item>389/tcp|LDAP — directory</item>
+        <item>443/tcp|HTTPS — encrypted web</item>
+        <item>445/tcp|SMB — Windows file sharing</item>
+        <item>465, 587/tcp|SMTP — sending mail</item>
+        <item>514/udp|Syslog — logs</item>
+        <item>636/tcp|LDAPS — encrypted directory</item>
+        <item>993/tcp|IMAPS — encrypted mail</item>
+        <item>1194/udp|OpenVPN</item>
+        <item>1812, 1813/udp|RADIUS — authentication (Wi-Fi, VPN)</item>
+        <item>3306/tcp|MySQL / MariaDB</item>
+        <item>3389/tcp|RDP — Windows remote desktop</item>
+        <item>5060, 5061|SIP — VoIP signaling</item>
+        <item>5432/tcp|PostgreSQL</item>
+        <item>8080/tcp|HTTP alternative (proxy, tests)</item>
+        <item>51820/udp|WireGuard — VPN</item>
+    </string-array>
+    <string-array name="fiche_osi">
+        <item>7 · Application|HTTP, DNS, SMTP, SSH — data</item>
+        <item>6 · Presentation|encoding, compression, encryption (TLS)</item>
+        <item>5 · Session|opening and closing exchanges</item>
+        <item>4 · Transport|TCP, UDP — segment / datagram, ports</item>
+        <item>3 · Network|IP, ICMP — packet, IP address, router</item>
+        <item>2 · Data link|Ethernet, Wi-Fi, ARP — frame, MAC address, switch</item>
+        <item>1 · Physical|bits on cable, fiber, radio — hub, repeater</item>
+        <item>TCP/IP model|Application (7-6-5) · Transport (4) · Internet (3) · Access (2-1)</item>
+    </string-array>
+    <string-array name="fiche_http">
+        <item>200 OK|request succeeded</item>
+        <item>201 Created|resource created</item>
+        <item>204 No Content|succeeded, nothing to send back</item>
+        <item>301 Moved Permanently|permanent redirect</item>
+        <item>302 Found|temporary redirect</item>
+        <item>304 Not Modified|use the cached copy</item>
+        <item>400 Bad Request|malformed request</item>
+        <item>401 Unauthorized|login needed</item>
+        <item>403 Forbidden|logged in or not, access refused</item>
+        <item>404 Not Found|nothing at this address</item>
+        <item>405 Method Not Allowed|wrong method (GET, POST…)</item>
+        <item>408 Request Timeout|client too slow</item>
+        <item>429 Too Many Requests|rate limit reached</item>
+        <item>500 Internal Server Error|bug on the server</item>
+        <item>502 Bad Gateway|proxy got a bad answer from the server behind</item>
+        <item>503 Service Unavailable|overloaded or under maintenance</item>
+        <item>504 Gateway Timeout|server behind the proxy too slow</item>
+    </string-array>
+    <string-array name="fiche_bandes">
+        <item>B28 · 700 MHz|4G — coverage: long range, indoors, countryside</item>
+        <item>B20 · 800 MHz|4G — coverage</item>
+        <item>B8 · 900 MHz|2G, 3G, 4G — coverage</item>
+        <item>B3 · 1800 MHz|4G — main band, good range/capacity balance</item>
+        <item>B1 · 2100 MHz|3G, 4G, 5G (shared with 4G)</item>
+        <item>B7 · 2600 MHz|4G — capacity in cities, short range</item>
+        <item>n28 · 700 MHz|5G on low frequency: coverage, speed close to 4G</item>
+        <item>n78 · 3.4–3.8 GHz|“real” 5G: high speed, short range, all four operators</item>
+        <item>Rule of thumb|the lower the frequency, the further it goes and the better it gets indoors; the higher, the more speed</item>
+    </string-array>
+    <string-array name="fiche_wifi">
+        <item>Wi-Fi 4 · 802.11n|2.4 and 5 GHz — up to 600 Mbit/s</item>
+        <item>Wi-Fi 5 · 802.11ac|5 GHz — up to ~3.5 Gbit/s</item>
+        <item>Wi-Fi 6 · 802.11ax|2.4 and 5 GHz — more devices at once (OFDMA)</item>
+        <item>Wi-Fi 6E|Wi-Fi 6 + the 6 GHz band (5945–6425 MHz in Europe)</item>
+        <item>Wi-Fi 7 · 802.11be|2.4, 5, 6 GHz — 320 MHz channels, several bands at once (MLO)</item>
+        <item>2.4 GHz|channels 1–13 in Europe; 1, 5, 9, 13 or 1, 6, 11 do not overlap; goes further, more interference</item>
+        <item>5 GHz|channels 36–64 and 100–140 (radar detection, DFS); faster, shorter range</item>
+        <item>Signal (RSSI)|−50 dBm excellent · −60 good · −70 average · below, weak</item>
+    </string-array>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Accueil : barre du haut, puis une carte par outil sur deux colonnes, puis historique et réglages.
+<!-- Accueil : barre du haut, une carte par outil sur deux colonnes, la carte des fiches, puis historique et réglages.
      ScrollView pour les petits écrans, ConstraintLayout dedans (cours p. 29).
-     Les cartes ont les mêmes id qu'avant (bouton_…) : AccueilActivity met un listener dessus. -->
+     Les cartes ont des id bouton_… : AccueilActivity met un listener dessus. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -66,7 +66,7 @@
                     android:textColor="@color/outil_ip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="/24"
+                    android:text="IPv4·v6"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -135,12 +135,54 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/bouton_antennes"
+                android:id="@+id/bouton_wifi"
                 style="@style/Carte"
                 android:layout_marginTop="12dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/milieu"
                 android:layout_marginEnd="6dp"
+                app:layout_constraintTop_toBottomOf="@id/ligne_1">
+
+                <TextView
+                    android:id="@+id/etiquette_wifi"
+                    style="@style/CarteEtiquette"
+                    android:backgroundTint="@color/outil_wifi_fond"
+                    android:textColor="@color/outil_wifi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Wi-Fi"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/titre_wifi"
+                    style="@style/CarteTitre"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/outil_wifi"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etiquette_wifi" />
+
+                <TextView
+                    style="@style/CarteDescription"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/desc_wifi"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/titre_wifi" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/bouton_antennes"
+                style="@style/Carte"
+                android:layout_marginTop="12dp"
+                app:layout_constraintStart_toEndOf="@id/milieu"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginStart="6dp"
                 app:layout_constraintTop_toBottomOf="@id/ligne_1">
 
                 <TextView
@@ -177,54 +219,54 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/bouton_failles"
+                android:id="@+id/bouton_ping"
                 style="@style/Carte"
                 android:layout_marginTop="12dp"
-                app:layout_constraintStart_toEndOf="@id/milieu"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:layout_marginStart="6dp"
-                app:layout_constraintTop_toBottomOf="@id/ligne_1">
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/milieu"
+                android:layout_marginEnd="6dp"
+                app:layout_constraintTop_toBottomOf="@id/ligne_2">
 
                 <TextView
-                    android:id="@+id/etiquette_failles"
+                    android:id="@+id/etiquette_ping"
                     style="@style/CarteEtiquette"
-                    android:backgroundTint="@color/outil_failles_fond"
-                    android:textColor="@color/outil_failles"
+                    android:backgroundTint="@color/outil_ping_fond"
+                    android:textColor="@color/outil_ping"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="CVE"
+                    android:text="TCP"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/titre_failles"
+                    android:id="@+id/titre_ping"
                     style="@style/CarteTitre"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    android:text="@string/outil_failles"
+                    android:text="@string/outil_ping"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/etiquette_failles" />
+                    app:layout_constraintTop_toBottomOf="@id/etiquette_ping" />
 
                 <TextView
                     style="@style/CarteDescription"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="@string/desc_failles"
+                    android:text="@string/desc_ping"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/titre_failles" />
+                    app:layout_constraintTop_toBottomOf="@id/titre_ping" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/bouton_vitesse"
                 style="@style/Carte"
                 android:layout_marginTop="12dp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/milieu"
-                android:layout_marginEnd="6dp"
+                app:layout_constraintStart_toEndOf="@id/milieu"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginStart="6dp"
                 app:layout_constraintTop_toBottomOf="@id/ligne_2">
 
                 <TextView
@@ -261,13 +303,55 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/bouton_failles"
+                style="@style/Carte"
+                android:layout_marginTop="12dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/milieu"
+                android:layout_marginEnd="6dp"
+                app:layout_constraintTop_toBottomOf="@id/ligne_3">
+
+                <TextView
+                    android:id="@+id/etiquette_failles"
+                    style="@style/CarteEtiquette"
+                    android:backgroundTint="@color/outil_failles_fond"
+                    android:textColor="@color/outil_failles"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CVE"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/titre_failles"
+                    style="@style/CarteTitre"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/outil_failles"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etiquette_failles" />
+
+                <TextView
+                    style="@style/CarteDescription"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/desc_failles"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/titre_failles" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/bouton_calculs"
                 style="@style/Carte"
                 android:layout_marginTop="12dp"
                 app:layout_constraintStart_toEndOf="@id/milieu"
                 app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginStart="6dp"
-                app:layout_constraintTop_toBottomOf="@id/ligne_2">
+                app:layout_constraintTop_toBottomOf="@id/ligne_3">
 
                 <TextView
                     android:id="@+id/etiquette_calculs"
@@ -316,7 +400,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:barrierDirection="bottom"
-                app:constraint_referenced_ids="bouton_antennes,bouton_failles" />
+                app:constraint_referenced_ids="bouton_wifi,bouton_antennes" />
 
             <!-- bas de la ligne 3 : le plus bas des deux cartes (Barrier) -->
             <androidx.constraintlayout.widget.Barrier
@@ -324,7 +408,56 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:barrierDirection="bottom"
-                app:constraint_referenced_ids="bouton_vitesse,bouton_calculs" />
+                app:constraint_referenced_ids="bouton_ping,bouton_vitesse" />
+
+            <!-- bas de la ligne 4 : le plus bas des deux cartes (Barrier) -->
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/ligne_4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="bouton_failles,bouton_calculs" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/bouton_fiches"
+                style="@style/CarteLarge"
+                android:layout_marginTop="12dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ligne_4">
+
+                <TextView
+                    android:id="@+id/etiquette_fiches"
+                    style="@style/CarteEtiquette"
+                    android:backgroundTint="@color/outil_fiches_fond"
+                    android:textColor="@color/outil_fiches"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="OSI"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/titre_fiches"
+                    style="@style/CarteTitre"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/outil_fiches"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etiquette_fiches" />
+
+                <TextView
+                    style="@style/CarteDescription"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/desc_fiches"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/titre_fiches" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <Button
                 android:id="@+id/bouton_historique"
@@ -335,7 +468,7 @@
                 android:text="@string/historique"
                 app:layout_constraintEnd_toStartOf="@id/milieu"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/ligne_3" />
+                app:layout_constraintTop_toBottomOf="@id/bouton_fiches" />
 
             <Button
                 android:id="@+id/bouton_reglages"

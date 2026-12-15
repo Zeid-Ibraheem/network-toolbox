@@ -22,6 +22,7 @@ import java.util.concurrent.Executors;
 
 import io.github.zeid_ibraheem.networktoolbox.R;
 import io.github.zeid_ibraheem.networktoolbox.outils.ip.AdresseIpv4;
+import io.github.zeid_ibraheem.networktoolbox.outils.ip.AdresseIpv6;
 import io.github.zeid_ibraheem.networktoolbox.outils.ip.RipeStat;
 import io.github.zeid_ibraheem.networktoolbox.reseau.Reseau;
 import io.github.zeid_ibraheem.networktoolbox.stockage.Historique;
@@ -52,8 +53,9 @@ public class CalculIpActivity extends AppCompatActivity {
     private Button boutonProprietaire;
     private Button boutonEnregistrer;
 
-    /** Adresse affichée, ou null si saisie vide / fausse. */
+    /** Adresse affichée (IPv4 ou IPv6, une seule des deux), ou null si saisie vide / fausse. */
     private AdresseIpv4 adresse;
+    private AdresseIpv6 adresseV6;
     private Map<String, String> lignes = new LinkedHashMap<>();
     /** Lignes du propriétaire + l'adresse à laquelle elles correspondent. */
     private Map<String, String> lignesProprietaire = new LinkedHashMap<>();
@@ -119,6 +121,7 @@ public class CalculIpActivity extends AppCompatActivity {
 
     private void calculer() {
         adresse = null;
+        adresseV6 = null;
         lignes = new LinkedHashMap<>();
         resultats.setText("");
         boutonEnregistrer.setEnabled(false);
@@ -127,6 +130,10 @@ public class CalculIpActivity extends AppCompatActivity {
         String texte = saisie.getText().toString();
         if (texte.trim().isEmpty()) {
             afficherAide(getString(R.string.aide_ip));
+            return;
+        }
+        if (texte.contains(":")) {   // un « : » → IPv6
+            calculerV6(texte);
             return;
         }
         try {
@@ -144,7 +151,47 @@ public class CalculIpActivity extends AppCompatActivity {
         boutonEnregistrer.setEnabled(true);
         // propriétaire : seulement pour une adresse publique
         boutonProprietaire.setEnabled(adresse.type() == AdresseIpv4.Type.PUBLIQUE);
-        if (!proprietaireDe.equals(AdresseIpv4.texte(adresse.adresse()))) effacerProprietaire();
+        if (!proprietaireDe.equals(ipCourante())) effacerProprietaire();
+    }
+
+    /** Même chose en IPv6 (pas de découpage : en IPv6, on donne des /64). */
+    private void calculerV6(String texte) {
+        try {
+            adresseV6 = AdresseIpv6.lire(texte);
+        } catch (AdresseIpv4.SaisieException e) {
+            afficherErreur(getString(texteErreur(e.erreur)));
+            return;
+        }
+        AdresseIpv6 a = adresseV6;
+        lignes = new LinkedHashMap<>();
+        lignes.put(getString(R.string.ligne_adresse), a.toString());
+        lignes.put(getString(R.string.ligne_reseau), AdresseIpv6.courte(a.reseau()) + "/" + a.prefixe());
+        lignes.put(getString(R.string.ligne_premiere_adresse), AdresseIpv6.courte(a.reseau()));
+        lignes.put(getString(R.string.ligne_derniere_adresse), AdresseIpv6.courte(a.derniere()));
+        lignes.put(getString(R.string.ligne_nb_adresses), "2^" + a.bitsHote());
+        if (a.nbReseaux64().signum() > 0) lignes.put(getString(R.string.ligne_reseaux_64), a.nbReseaux64().toString());
+        lignes.put(getString(R.string.ligne_forme_complete), AdresseIpv6.complete(a.adresse()));
+        lignes.put(getString(R.string.ligne_type), getString(texteTypeV6(a.type())));
+        Map<String, String> reste = new LinkedHashMap<>(lignes);
+        String reseau = reste.remove(getString(R.string.ligne_reseau));
+        resultats.setText(Bloc.resultat(this, getString(R.string.ligne_reseau), reseau, R.color.accent, reste));
+        afficherAide(getString(R.string.aide_ip));
+        boutonEnregistrer.setEnabled(true);
+        boutonProprietaire.setEnabled(a.type() == AdresseIpv6.Type.GLOBALE);
+        if (!proprietaireDe.equals(ipCourante())) effacerProprietaire();
+    }
+
+    /** L'adresse affichée en texte (sans préfixe), ou "" s'il n'y en a pas. */
+    private String ipCourante() {
+        if (adresse != null) return AdresseIpv4.texte(adresse.adresse());
+        if (adresseV6 != null) return AdresseIpv6.courte(adresseV6.adresse());
+        return "";
+    }
+
+    /** Propriétaire possible seulement pour une adresse publique. */
+    private boolean publique() {
+        return (adresse != null && adresse.type() == AdresseIpv4.Type.PUBLIQUE)
+                || (adresseV6 != null && adresseV6.type() == AdresseIpv6.Type.GLOBALE);
     }
 
     private Map<String, String> lignesDe(AdresseIpv4 a) {
@@ -172,12 +219,8 @@ public class CalculIpActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     if (isDestroyed()) return;   // l'activité a pu disparaître (rotation, retour)
                     boutonMonIp.setEnabled(true);
-                    if (AdresseIpv4.estUneAdresse(ip)) {
-                        saisie.setText(ip);
-                        saisie.setSelection(saisie.length());
-                    } else {
-                        afficherAide(getString(R.string.ipv6_pas_gere, ip));   // opérateur en IPv6
-                    }
+                    saisie.setText(ip);   // IPv4 ou IPv6 (fréquent en 4G)
+                    saisie.setSelection(saisie.length());
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
@@ -190,8 +233,8 @@ public class CalculIpActivity extends AppCompatActivity {
     }
 
     private void chercherProprietaire() {
-        if (adresse == null) return;
-        String ip = AdresseIpv4.texte(adresse.adresse());
+        String ip = ipCourante();
+        if (ip.isEmpty()) return;
         boutonProprietaire.setEnabled(false);
         executor.execute(() -> {
             try {
@@ -201,13 +244,13 @@ public class CalculIpActivity extends AppCompatActivity {
                     if (isDestroyed()) return;
                     boutonProprietaire.setEnabled(true);
                     // l'utilisateur a pu taper une autre adresse entre-temps
-                    if (adresse == null || !ip.equals(AdresseIpv4.texte(adresse.adresse()))) return;
+                    if (!ip.equals(ipCourante())) return;
                     afficherProprietaire(ip, p);
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
                     if (isDestroyed()) return;
-                    boutonProprietaire.setEnabled(adresse != null && adresse.type() == AdresseIpv4.Type.PUBLIQUE);
+                    boutonProprietaire.setEnabled(publique());
                     resultatsProprietaire.setText(Bloc.erreur(this, getString(Textes.erreur(e))));
                 });
             }
@@ -239,10 +282,12 @@ public class CalculIpActivity extends AppCompatActivity {
     // ---------- Enregistrer (historique, cours p. 47) ----------
 
     private void enregistrer() {
-        if (adresse == null) return;
+        if (adresse == null && adresseV6 == null) return;
         Map<String, String> tout = new LinkedHashMap<>(lignes);
-        if (proprietaireDe.equals(AdresseIpv4.texte(adresse.adresse()))) tout.putAll(lignesProprietaire);
-        String resume = getString(R.string.resume_ip, adresse.seulementReseau().toString(), nombre(adresse.nbMachines()));
+        if (proprietaireDe.equals(ipCourante())) tout.putAll(lignesProprietaire);
+        String resume = adresse != null
+                ? getString(R.string.resume_ip, adresse.seulementReseau().toString(), nombre(adresse.nbMachines()))
+                : AdresseIpv6.courte(adresseV6.reseau()) + "/" + adresseV6.prefixe();
         new Historique(this).ajouter(Resultat.nouveau(Resultat.OUTIL_IP, saisie.getText().toString().trim(), resume, tout));
         Toast.makeText(this, R.string.enregistre, Toast.LENGTH_SHORT).show();   // message bref (cours p. 49)
     }
@@ -250,6 +295,10 @@ public class CalculIpActivity extends AppCompatActivity {
     // ---------- Découpage ----------
 
     private void decouper() {
+        if (adresseV6 != null) {
+            erreurDecoupage(getString(R.string.decoupage_ipv4_seulement));
+            return;
+        }
         if (adresse == null) {
             erreurDecoupage(getString(R.string.aide_ip));
             return;
@@ -342,6 +391,27 @@ public class CalculIpActivity extends AppCompatActivity {
                 return R.string.type_ce_reseau;
             default:
                 return R.string.type_publique;
+        }
+    }
+
+    private static int texteTypeV6(AdresseIpv6.Type t) {
+        switch (t) {
+            case LOCALE_UNIQUE:
+                return R.string.type6_locale_unique;
+            case LIEN_LOCAL:
+                return R.string.type_lien_local;
+            case MULTIDIFFUSION:
+                return R.string.type_multidiffusion;
+            case BOUCLAGE:
+                return R.string.type_bouclage;
+            case NON_SPECIFIEE:
+                return R.string.type6_non_specifiee;
+            case DOCUMENTATION:
+                return R.string.type6_documentation;
+            case IPV4_MAPPEE:
+                return R.string.type6_ipv4_mappee;
+            default:
+                return R.string.type6_globale;
         }
     }
 }

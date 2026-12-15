@@ -48,13 +48,17 @@ Le code est sur GitHub : <https://github.com/Zeid-Ibraheem/network-toolbox>.
 | Écran | À quoi il sert |
 |---|---|
 | Accueil | Accès aux outils, à l'historique et aux réglages |
-| Calculateur IP | Calculs sur une adresse IPv4, découpage, RIPEstat |
+| Calculateur IP | Calculs sur une adresse IPv4 ou IPv6, découpage, RIPEstat |
 | Audit de domaine | Vérifications DNS d'un nom de domaine |
+| Wi-Fi | Le Wi-Fi actuel : signal, canal, norme, IP, passerelle, DNS |
 | Antennes mobiles | Signal 4G/5G et position de l'antenne |
+| Ping et ports | Temps de réponse (TCP) et ports ouverts d'une machine |
 | Failles connues | Failles (CVE) d'un équipement, base NVD |
 | Test de débit | Temps de réponse, gigue, vitesse |
-| Conversions et calculs | Liste des 12 calculateurs (R3.05, R3.06, R3.07) |
-| Calculateur | Écran commun aux 12 calculateurs |
+| Conversions et calculs | Liste des 13 calculateurs (R3.05, R3.06, R3.07, bases) |
+| Calculateur | Écran commun aux 13 calculateurs |
+| Fiches | Liste des fiches de révision hors ligne |
+| Fiche | Une fiche : ports, masques, OSI, codes HTTP, bandes 4G/5G, Wi-Fi |
 | Historique | Les résultats enregistrés |
 | Résultat | Un résultat en détail, à partager ou supprimer |
 | Réglages | Clé OpenCelliD, effacer l'historique |
@@ -81,6 +85,8 @@ Il y a aussi le découpage en sous-réseaux, comme dans les exercices : on donne
 
 Deux boutons utilisent RIPEstat, le service du registre européen des adresses IP. « Mon IP » remplit le champ avec l'adresse publique du téléphone. En 4G l'opérateur donne souvent de l'IPv6 : dans ce cas l'appli le dit au lieu d'afficher une erreur. « Propriétaire » affiche le bloc, le numéro d'AS et à qui il appartient. Par exemple 193.50.0.1 est dans 193.48.0.0/14, AS2200, c'est-à-dire Renater.
 
+Depuis la version 0.0.4, le calculateur accepte aussi l'IPv6 (dès qu'il y a un « : » dans la saisie). Une adresse IPv6 fait 128 bits, trop pour un `long` Java (64 bits), donc la classe `AdresseIpv6` utilise un `BigInteger`. Elle donne le réseau, la première et la dernière adresse, le nombre d'adresses (2^64 pour un /64), combien de /64 tiennent dans le préfixe, la forme complète et la forme courte (la plus longue suite de zéros devient « :: »). Il n'y a pas de découpage en IPv6 : un réseau local y est toujours un /64. « Mon IP » remplit maintenant le champ aussi quand l'opérateur donne de l'IPv6.
+
 ## Audit de domaine
 
 On tape un nom de domaine (si on colle une adresse web entière comme `https://Exemple.fr/page`, l'appli garde juste `exemple.fr`). L'appli fait cinq requêtes DNS en HTTPS avec le service DNS over HTTPS de Google, regarde le certificat du site, puis donne une note sur 6 :
@@ -105,6 +111,14 @@ On affiche la génération (2G/3G, 4G ou 5G), l'opérateur, le MCC/MNC, le TAC, 
 Si on met une clé OpenCelliD dans les réglages, l'appli demande la position estimée de l'antenne. Le bouton « Voir sur une carte » ouvre Google Maps dans le navigateur avec un intent implicite (cours p. 37-38). Au début on utilisait une adresse `geo:`, qui ouvre l'appli de cartes du téléphone, mais on préférait Google Maps dans le navigateur, qui marche pareil sur tous les téléphones. On envoie seulement les identifiants de l'antenne, jamais la position du téléphone.
 
 Une limite qu'on a découverte en cherchant : en France la 5G est surtout « non autonome », elle s'appuie sur la 4G. Du coup Android remonte souvent des valeurs 4G même quand le téléphone affiche 5G.
+
+## Wi-Fi
+
+Cet outil lit le Wi-Fi auquel le téléphone est connecté, sans Internet : le signal (RSSI) en gros et en couleur, le nom du réseau, la borne (BSSID), la bande et le canal, la norme (Wi-Fi 4 à 7), le débit du lien, les adresses IPv4 et IPv6, la passerelle et les serveurs DNS. Tout vient d'Android (`WifiManager` et `ConnectivityManager`, hors cours). Le canal est calculé à partir de la fréquence (2437 MHz donne le canal 6) dans une classe Java à part, testée. Comme pour les antennes, Android ne donne le nom du réseau qu'avec la permission de localisation ; sans elle, on affiche le reste.
+
+## Ping et ports
+
+Le vrai ping (ICMP) demande des droits qu'une appli n'a pas. On chronomètre donc l'ouverture d'une connexion TCP (la poignée de main SYN, SYN-ACK), cinq fois, avec la classe `Socket` de Java : on obtient le temps moyen, le meilleur, le pire, la gigue et la perte. Le test de ports essaie une liste de ports (12 courants par défaut, 50 au maximum) : connexion acceptée = ouvert, refusée = fermé, pas de réponse = filtré par un pare-feu. L'écran rappelle de ne tester que ses propres machines.
 
 ## Failles connues
 
@@ -138,6 +152,12 @@ Au début on pensait faire un écran par calculateur, mais ça faisait douze act
 
 Les formules sont dans une classe à part, `Formules`, et on les a vérifiées avec des valeurs calculées à la main. Par exemple 2,4 GHz à 1 km donne bien 100,05 dB de perte en espace libre. Pour le bilan optique avec les valeurs par défaut (3 dBm, −28 dBm, 10 km à 0,35 dB/km, 4 connecteurs à 0,5 dB, 6 soudures à 0,1 dB, coupleur 1:32, marge 3 dB), on trouve 31 dB de budget pour 21,15 dB de pertes : il reste 6,85 dB après la marge, et la longueur max est d'environ 29,6 km.
 
+Le premier calculateur de la liste convertit entre décimal, binaire (groupé par 8 bits) et hexadécimal, ce qui sert tout le temps en réseau.
+
+## Fiches
+
+Six fiches de révision marchent sans Internet : ports courants, masques de /8 à /32, modèle OSI, codes HTTP, bandes 4G/5G utilisées en France et normes Wi-Fi. Le contenu est dans `strings.xml` sous forme de tableaux (`string-array`), donc traduit comme le reste. La fiche des masques n'est pas écrite à la main : elle est calculée avec la classe `AdresseIpv4`.
+
 ## Historique et réglages
 
 Tous les outils ont un bouton pour enregistrer le résultat. L'historique est une `RecyclerView` (cours p. 31-35), du plus récent au plus ancien. Un appui ouvre le détail, un appui long propose de supprimer. Depuis le détail, on peut partager le résultat en texte (mail, messagerie, notes) avec un intent implicite `ACTION_SEND` (cours p. 37-38).
@@ -148,7 +168,7 @@ Dans les réglages il y a la clé OpenCelliD et un bouton pour tout effacer, ave
 
 | Demandé dans le sujet | Ce qu'on a fait | Où |
 |---|---|---|
-| Au moins 3 activités (cours p. 13) | 11 activités | `ecrans/`, `ecrans/calculs/` |
+| Au moins 3 activités (cours p. 13) | 15 activités | `ecrans/`, `ecrans/calculs/` |
 | Passer des données par Intent (p. 36-41) | L'historique ouvre un résultat, la liste ouvre un calculateur, avec `putExtra` | `HistoriqueActivity`, `ResultatActivity`, `CalculsActivity`, `CalculActivity` |
 | ConstraintLayout (p. 29) | Sur tous les écrans | `res/layout/` |
 | Au moins français et anglais (p. 24-25) | Tous les textes dans les deux langues | `res/values/`, `res/values-fr/` |
@@ -225,7 +245,7 @@ Tous les textes sont dans `res/values/strings.xml` (anglais, par défaut) et `re
 
 # Tests
 
-On a écrit 24 tests JUnit. Le calcul IP en a 9 (cas normaux, /31, /32, /0, masque écrit en entier, limites des plages, saisies fausses, découpages possibles ou non). Les formules en ont 6, avec des valeurs faites à la main et des valeurs impossibles qui doivent être refusées. Les 9 autres testent l'audit de domaine, le niveau du signal, la gravité des failles et les calculs du test de débit.
+On a écrit 33 tests JUnit. Le calcul IPv4 en a 9 (cas normaux, /31, /32, /0, masque écrit en entier, limites des plages, saisies fausses, découpages possibles ou non). Les formules en ont 6, avec des valeurs faites à la main et des valeurs impossibles qui doivent être refusées. Les autres testent l'IPv6 (formes courte et complète, types, saisies fausses), les canaux Wi-Fi, la lecture d'une liste de ports, les conversions de bases, l'audit de domaine, le niveau du signal, la gravité des failles et les calculs du test de débit.
 
 À chaque envoi sur GitHub, les tests, Android Lint et la construction de l'appli se lancent tout seuls (GitHub Actions).
 
@@ -244,6 +264,8 @@ Tests à faire sur téléphone avant le rendu :
 | Audit de univ-lorraine.fr | Comme `dig` sur un PC |
 | Antennes : refuser puis accepter la localisation | Message, puis la mesure |
 | Test de débit Wi-Fi puis 4G | Valeurs cohérentes |
+| Wi-Fi : comparer avec les réglages Wi-Fi du téléphone | Même réseau, même canal |
+| Ping vers un site, puis test des ports 22, 80, 443 | Temps cohérent ; 80 et 443 ouverts |
 
 # Organisation du travail
 

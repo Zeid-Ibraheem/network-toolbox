@@ -26,4 +26,10 @@
     <color name="outil_vitesse_fond">#26FFB74D</color>
     <color name="outil_calculs">#4DD0E1</color>
     <color name="outil_calculs_fond">#264DD0E1</color>
+    <color name="outil_wifi">#F06292</color>
+    <color name="outil_wifi_fond">#26F06292</color>
+    <color name="outil_ping">#AED581</color>
+    <color name="outil_ping_fond">#26AED581</color>
+    <color name="outil_fiches">#E0E0E0</color>
+    <color name="outil_fiches_fond">#26E0E0E0</color>
 </resources>

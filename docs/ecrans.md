@@ -57,6 +57,21 @@ Tous les écrans ont la même barre du haut (titre, flèche retour). Depuis Andr
 - **Calculer** : résultats alignés, ou un message clair (champ vide, pas un nombre, valeur impossible).
 - **Enregistrer** : saisie et résultats dans l'historique.
 
+## Wi-Fi
+
+- Bouton **Mesurer** (demande la localisation la première fois, pour le nom du réseau).
+- Signal en gros et en couleur, puis réseau, borne, bande et canal, norme, débit du lien, IPv4, IPv6, passerelle, DNS. **Enregistrer**.
+
+## Ping et ports
+
+- Champs : machine, port du ping (443), liste de ports (12 courants par défaut).
+- **Ping (5 essais)** : temps moyen en gros, puis meilleur, pire, gigue, perte, résolution DNS.
+- **Tester les ports** : nombre de ports ouverts en gros, puis chaque port ✓ ouvert, ✗ fermé, ! filtré. **Enregistrer**.
+
+## Fiches
+
+- Un bouton par fiche : ports, masques, OSI, codes HTTP, bandes 4G/5G, Wi-Fi. La fiche s'ouvre dans un bloc.
+
 ## Historique
 
 - `RecyclerView` (cours p. 31-35) : chaque résultat, du plus récent au plus ancien, avec l'outil, le résumé et la date.

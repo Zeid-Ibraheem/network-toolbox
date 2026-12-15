@@ -65,6 +65,20 @@ public class FormulesTest {
         doitRefuser(() -> Formules.perteSplitter(0, 0));
     }
 
+    @Test
+    public void bases() {
+        assertEquals(255, Formules.lireBase("1111 1111", 2));
+        assertEquals(255, Formules.lireBase("0xFF", 16));
+        assertEquals(192, Formules.lireBase("192", 10));
+        assertEquals("11000000 10101000", Formules.binaireGroupe(0xC0A8));
+        assertEquals("00000001", Formules.binaireGroupe(1));
+        assertEquals(8, Formules.bits(255));
+        assertEquals(1, Formules.bits(0));
+        doitRefuser(() -> Formules.lireBase("102", 2));
+        doitRefuser(() -> Formules.lireBase("-5", 10));
+        doitRefuser(() -> Formules.lireBase("", 16));
+    }
+
     private static void doitRefuser(Runnable r) {
         try {
             r.run();

@@ -12,7 +12,9 @@ C'est mon projet de **SAÉ 3.02 « Développer des applications communicantes »
 
 | Outil | On donne | On obtient |
 |---|---|---|
-| **Calculateur IP** | une adresse, ex. `192.168.10.37/26` | réseau, diffusion, plage de machines, nombre de machines, masque, découpage en sous-réseaux. Pour une IP publique : qui l'annonce, son numéro de réseau (AS) et son bloc. |
+| **Calculateur IP** | une adresse, ex. `192.168.10.37/26` | réseau, diffusion, plage de machines, nombre de machines, masque, découpage en sous-réseaux. Aussi en IPv6 (ex. `2001:db8::1/64`) : réseau, première et dernière adresse, formes courte et complète, type. Pour une IP publique : qui l'annonce, son numéro de réseau (AS) et son bloc. |
+| **Wi-Fi** | rien, l'appli lit le téléphone | signal (dBm) avec un niveau, nom du réseau, borne, bande et canal, norme (Wi-Fi 4 à 7), débit du lien, IP, passerelle, DNS. |
+| **Ping et ports** | une machine, ex. `example.com` | temps de réponse (connexion TCP : moyen, meilleur, pire, gigue, perte) et ports ouverts, fermés ou filtrés. |
 | **Audit de domaine** | un nom, ex. `example.com` | adresses IPv4/IPv6, serveurs mail, SPF, DMARC, DNSSEC, expiration du certificat, avec une phrase simple pour chaque point manquant. |
 | **Antennes mobiles** | rien, l'appli lit le téléphone | 4G ou 5G, opérateur, RSRP, RSRQ, SINR avec un niveau (excellent à faible), identifiants de l'antenne, et sa position avec OpenCelliD (bouton pour l'ouvrir sur une carte). |
 | **Failles connues (CVE)** | un équipement, ex. `Cisco IOS XE` | les 20 failles les plus récentes avec leur note de gravité (0 à 10) et leur date. |
@@ -22,6 +24,7 @@ C'est mon projet de **SAÉ 3.02 « Développer des applications communicantes »
 
 | Calculateur | Cours |
 |---|---|
+| Décimal ↔ binaire ↔ hexadécimal | réseau |
 | dB ↔ rapport linéaire, dBm ↔ mW ↔ W | R3.06 |
 | Fréquence ↔ longueur d'onde (avec l'indice du milieu) | R3.06 |
 | Temps de transfert d'un fichier | R3.07 |
@@ -33,6 +36,8 @@ C'est mon projet de **SAÉ 3.02 « Développer des applications communicantes »
 | Zone de Fresnel | R3.06 |
 | Antenne parabolique : gain et ouverture | R3.06 |
 | Bilan optique FTTH : fibre, connecteurs, soudures, splitter, marge, longueur max | R3.07 |
+
+**Fiches hors ligne** : ports courants, masques /8 à /32, modèle OSI, codes HTTP, bandes 4G/5G en France, normes et bandes Wi-Fi.
 
 **Pas fait exprès** : un scanner du réseau local. Depuis Android 10, une appli ne peut plus lire les adresses MAC des autres appareils, et beaucoup de réseaux (résidences, entreprises) isolent les appareils entre eux : l'outil ne marcherait presque nulle part.
 
@@ -103,7 +108,7 @@ L'APK arrive dans `app/build/outputs/apk/debug/`. Ou bien : ouvrir le dossier da
 
 ## Documentation
 
-- **[Rapport de la SAÉ 3.02](docs/rapport/rapport-sae302.pdf)** (PDF, 11 pages) — source : [rapport.md](docs/rapport/rapport.md), à reconstruire avec `bash docs/rapport/construire.sh`
+- **[Rapport de la SAÉ 3.02](docs/rapport/rapport-sae302.pdf)** (PDF) — source : [rapport.md](docs/rapport/rapport.md), à reconstruire avec `bash docs/rapport/construire.sh`
 - [Cahier des charges](docs/cahier-des-charges.md) : ce que l'appli doit faire, et comment elle respecte le sujet
 - [Écrans](docs/ecrans.md) : chaque écran et comment on passe de l'un à l'autre
 - [Architecture](docs/architecture.md) : les dossiers du code, le trajet d'une requête

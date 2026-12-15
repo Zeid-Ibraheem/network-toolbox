@@ -51,6 +51,11 @@
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
     </style>
+    <!-- Carte sur toute la largeur (fiches) : moins haute -->
+    <style name="CarteLarge" parent="Carte">
+        <item name="android:minHeight">0dp</item>
+    </style>
+
     <style name="CarteEtiquette">
         <item name="android:fontFamily">monospace</item>
         <item name="android:textSize">12sp</item>

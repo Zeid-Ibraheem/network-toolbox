@@ -22,7 +22,7 @@ public final class Calculateurs {
 
     /** Ordre d'affichage dans la liste. */
     public static final List<Calculateur> TOUS = Arrays.asList(
-            decibels(), puissance(), onde(), transfert(),
+            bases(), decibels(), puissance(), onde(), transfert(),
             shannon(), valence(), entropie(),
             espaceLibre(), liaisonRadio(), fresnel(), parabole(),
             bilanOptique());
@@ -36,6 +36,31 @@ public final class Calculateurs {
     }
 
     // ---------- Conversions ----------
+
+    /** Décimal ↔ binaire ↔ hexadécimal. Remplir un seul des trois champs. */
+    private static Calculateur bases() {
+        return new Calculateur("bases", R.string.calc_bases, R.string.desc_bases, new Champ[]{
+                Champ.texte(R.string.ch_decimal, "192"),
+                Champ.texte(R.string.ch_binaire, ""),
+                Champ.texte(R.string.ch_hexadecimal, "")},
+                (c, s) -> {
+                    long v;
+                    try {
+                        if (!Nombres.vide(s[0])) v = Formules.lireBase(s[0], 10);
+                        else if (!Nombres.vide(s[1])) v = Formules.lireBase(s[1], 2);
+                        else v = Formules.lireBase(s[2], 16);
+                    } catch (IllegalArgumentException e) {
+                        throw new Calculateur.ErreurSaisie(R.string.calc_base_fausse);
+                    }
+                    Map<String, String> l = new LinkedHashMap<>();
+                    l.put(c.getString(R.string.res_binaire), Formules.binaireGroupe(v));
+                    l.put(c.getString(R.string.res_decimal), Long.toString(v));
+                    l.put(c.getString(R.string.res_hexadecimal), "0x" + Long.toHexString(v).toUpperCase());
+                    l.put(c.getString(R.string.res_octal), Long.toOctalString(v));
+                    l.put(c.getString(R.string.res_bits), String.valueOf(Formules.bits(v)));
+                    return l;
+                });
+    }
 
     /** dB ↔ rapport linéaire (R3.06). Remplir un seul des deux champs. */
     private static Calculateur decibels() {

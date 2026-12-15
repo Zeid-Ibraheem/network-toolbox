@@ -6,6 +6,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Wi-Fi ou données mobiles ? (test de débit) -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Lire le Wi-Fi actuel (signal, canal) -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- Lire l'antenne utilisée : Android l'exige, et la demande à l'utilisateur -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -73,5 +75,22 @@
             android:name=".ecrans.ReglagesActivity"
             android:label="@string/reglages"
             android:parentActivityName=".ecrans.AccueilActivity" />
+        <activity
+            android:name=".ecrans.WifiActivity"
+            android:label="@string/outil_wifi"
+            android:parentActivityName=".ecrans.AccueilActivity" />
+        <activity
+            android:name=".ecrans.PingActivity"
+            android:label="@string/outil_ping"
+            android:parentActivityName=".ecrans.AccueilActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ecrans.FichesActivity"
+            android:label="@string/outil_fiches"
+            android:parentActivityName=".ecrans.AccueilActivity" />
+        <activity
+            android:name=".ecrans.FicheActivity"
+            android:label="@string/outil_fiches"
+            android:parentActivityName=".ecrans.FichesActivity" />
     </application>
 </manifest>

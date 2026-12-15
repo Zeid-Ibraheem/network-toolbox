@@ -13,6 +13,8 @@ public final class Resultat {
     public static final String OUTIL_CALCULS = "calculs";
     public static final String OUTIL_FAILLES = "failles";
     public static final String OUTIL_VITESSE = "vitesse";
+    public static final String OUTIL_WIFI = "wifi";
+    public static final String OUTIL_PING = "ping";
 
     public final String id;
     public final String outil;

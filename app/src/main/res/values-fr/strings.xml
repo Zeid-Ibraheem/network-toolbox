@@ -8,7 +8,7 @@
     <string name="historique">Historique</string>
     <string name="resultat">Résultat</string>
     <string name="reglages">Réglages</string>
-    <string name="aide_ip">Adresse avec un /préfixe ou un masque, ex. 10.0.0.1 255.0.0.0</string>
+    <string name="aide_ip">Adresse avec un /préfixe ou un masque, ex. 10.0.0.1 255.0.0.0, ou en IPv6, ex. 2001:db8::1/64</string>
     <string name="mon_ip">Mon IP</string>
     <string name="proprietaire">Propriétaire</string>
     <string name="enregistrer">Enregistrer</string>
@@ -47,7 +47,6 @@
     <string name="decoupage_machines">Au moins 1 machine</string>
     <string name="decoupage_pas_la_place">Ça ne rentre pas : trop de sous-réseaux ou de machines pour ce réseau</string>
     <string name="resume_ip">%1$s · %2$s machines</string>
-    <string name="ipv6_pas_gere">Ton adresse publique est en IPv6 (%s). Le calculateur ne gère que l\'IPv4 pour l\'instant.</string>
     <string name="erreur_connexion">Pas de connexion.</string>
     <string name="erreur_lent">Le service a mis trop de temps à répondre.</string>
     <string name="erreur_serveur">Le service a répondu par une erreur.</string>
@@ -144,7 +143,7 @@
     <string name="res_frequence">Fréquence</string>
     <string name="res_longueur_onde">Longueur d\'onde</string>
     <string name="res_periode">Période</string>
-    <string name="res_bits">Taille en bits</string>
+    <string name="res_bits">Bits nécessaires</string>
     <string name="res_vitesse_utile">Débit utile</string>
     <string name="res_temps">Temps</string>
     <string name="res_snr_lineaire">SNR (linéaire)</string>
@@ -254,7 +253,7 @@
     <string name="vit_aucune">Aucune</string>
 
     <!-- Accueil : description sous chaque outil -->
-    <string name="desc_ip">Réseau, masque, machines, découpage</string>
+    <string name="desc_ip">IPv4 et IPv6, masque, machines, découpage</string>
     <string name="desc_domaine">DNS, mail, DNSSEC, certificat</string>
     <string name="desc_antennes">Signal et position de l\'antenne</string>
     <string name="desc_failles">Dernières CVE d\'un équipement</string>
@@ -272,4 +271,161 @@
     <string name="langue_appli">Langue de l\'appli</string>
     <string name="aide_langue">L\'appli suit la langue du téléphone. Choisis Français ici pour l\'avoir toujours en français.</string>
     <string name="langue_indisponible">Réglage de langue indisponible sur ce téléphone.</string>
+
+    <!-- Wi-Fi, ping et ports, fiches, bases, IPv6 -->
+    <string name="outil_wifi">Wi-Fi</string>
+    <string name="outil_ping">Ping et ports</string>
+    <string name="outil_fiches">Fiches</string>
+    <string name="desc_wifi">Signal, canal, IP, passerelle</string>
+    <string name="desc_ping">Temps de réponse, ports ouverts</string>
+    <string name="desc_fiches">Ports, masques, OSI, codes HTTP, bandes 4G/5G, Wi-Fi : hors ligne</string>
+    <string name="aide_wifi">Lit le Wi-Fi auquel ton téléphone est connecté. Pas besoin d\'Internet. Android demande la localisation pour donner le nom du réseau.</string>
+    <string name="wifi_pas_connecte">Le téléphone n\'est pas connecté à un Wi-Fi.</string>
+    <string name="wifi_signal">Signal</string>
+    <string name="wifi_reseau">Réseau (SSID)</string>
+    <string name="wifi_nom_cache">caché (permission de localisation nécessaire)</string>
+    <string name="wifi_borne">Borne (BSSID)</string>
+    <string name="wifi_bande">Bande et canal</string>
+    <string name="wifi_bande_valeur">%1$s GHz · canal %2$s (%3$d MHz)</string>
+    <string name="wifi_norme">Norme</string>
+    <string name="wifi_vitesse_lien">Débit du lien</string>
+    <string name="wifi_ipv4">Adresse IPv4</string>
+    <string name="wifi_ipv6">Adresses IPv6</string>
+    <string name="wifi_passerelle">Passerelle</string>
+    <string name="wifi_dns">Serveurs DNS</string>
+    <string name="inconnu">inconnue</string>
+    <string name="aide_ping">Chronomètre une connexion TCP vers une machine (le vrai ping demande des droits qu\'une appli n\'a pas) et vérifie quels ports répondent. Teste seulement tes machines ou avec accord.</string>
+    <string name="ping_hote">Machine</string>
+    <string name="indice_hote">exemple.fr ou 192.0.2.10</string>
+    <string name="ping_port">Port pour le ping</string>
+    <string name="indice_port">443</string>
+    <string name="lancer_ping">Ping (5 essais)</string>
+    <string name="ports_a_tester">Ports à tester (ex. 22, 80, 8000-8010)</string>
+    <string name="indice_ports">22, 80, 443</string>
+    <string name="tester_ports">Tester les ports</string>
+    <string name="ping_hote_vide">Tape un nom ou une adresse de machine.</string>
+    <string name="ping_port_faux">Port entre 1 et 65535.</string>
+    <string name="ping_inconnu">%1$s : nom introuvable (DNS).</string>
+    <string name="ping_aucune_reponse">%1$s ne répond pas sur le port %2$d (fermé, filtré ou éteint).</string>
+    <string name="ping_moyenne">Temps moyen</string>
+    <string name="ping_adresse">Adresse</string>
+    <string name="ping_min">Meilleur</string>
+    <string name="ping_max">Pire</string>
+    <string name="ping_gigue">Gigue</string>
+    <string name="ping_perte">Perte</string>
+    <string name="ping_dns">Résolution DNS</string>
+    <string name="ports_liste_fausse">Ports entre 1 et 65535, séparés par des virgules, %1$d au maximum.</string>
+    <string name="ports_ouverts">Ports ouverts</string>
+    <string name="ports_total">%1$d / %2$d</string>
+    <string name="port_ouvert">ouvert</string>
+    <string name="port_ferme">fermé</string>
+    <string name="port_filtre">filtré (pas de réponse)</string>
+    <string name="aide_fiches">Fiches de révision, disponibles sans Internet.</string>
+    <string name="fiche_ports">Ports courants</string>
+    <string name="fiche_masques">Masques /8 à /32</string>
+    <string name="fiche_osi">Modèle OSI</string>
+    <string name="fiche_http">Codes HTTP</string>
+    <string name="fiche_bandes">Bandes 4G/5G en France</string>
+    <string name="fiche_wifi">Normes et bandes Wi-Fi</string>
+    <string name="fiche_machines">%1$d machines</string>
+    <string name="calc_bases">Décimal, binaire, hexa</string>
+    <string name="desc_bases">Remplir un seul champ. Espaces, 0b et 0x acceptés.</string>
+    <string name="ch_decimal">Décimal</string>
+    <string name="ch_binaire">Binaire</string>
+    <string name="ch_hexadecimal">Hexadécimal</string>
+    <string name="calc_base_fausse">Chiffre faux pour cette base, ou nombre trop grand.</string>
+    <string name="res_binaire">Binaire</string>
+    <string name="res_decimal">Décimal</string>
+    <string name="res_hexadecimal">Hexadécimal</string>
+    <string name="res_octal">Octal</string>
+    <string name="ligne_premiere_adresse">Première adresse</string>
+    <string name="ligne_derniere_adresse">Dernière adresse</string>
+    <string name="ligne_nb_adresses">Adresses</string>
+    <string name="ligne_reseaux_64">Réseaux /64 dedans</string>
+    <string name="ligne_forme_complete">Forme complète</string>
+    <string name="type6_globale">Globale (publique)</string>
+    <string name="type6_locale_unique">Locale unique (privée)</string>
+    <string name="type6_non_specifiee">Non spécifiée</string>
+    <string name="type6_documentation">Documentation (exemples)</string>
+    <string name="type6_ipv4_mappee">IPv4 dans de l\'IPv6</string>
+    <string name="decoupage_ipv4_seulement">Le découpage est pour l\'IPv4. En IPv6, un réseau local est un /64.</string>
+    <string-array name="fiche_ports">
+        <item>20, 21/tcp|FTP — transfert de fichiers (non chiffré)</item>
+        <item>22/tcp|SSH, SFTP — accès à distance chiffré</item>
+        <item>23/tcp|Telnet — accès à distance (non chiffré)</item>
+        <item>25/tcp|SMTP — courrier entre serveurs</item>
+        <item>53/udp, tcp|DNS — noms vers adresses</item>
+        <item>67, 68/udp|DHCP — adressage automatique</item>
+        <item>69/udp|TFTP — transfert simple (configs de switch, routeur)</item>
+        <item>80/tcp|HTTP — web</item>
+        <item>110/tcp|POP3 — relève du courrier</item>
+        <item>123/udp|NTP — heure</item>
+        <item>143/tcp|IMAP — courrier</item>
+        <item>161, 162/udp|SNMP — supervision</item>
+        <item>389/tcp|LDAP — annuaire</item>
+        <item>443/tcp|HTTPS — web chiffré</item>
+        <item>445/tcp|SMB — partage de fichiers Windows</item>
+        <item>465, 587/tcp|SMTP — envoi de courrier</item>
+        <item>514/udp|Syslog — journaux</item>
+        <item>636/tcp|LDAPS — annuaire chiffré</item>
+        <item>993/tcp|IMAPS — courrier chiffré</item>
+        <item>1194/udp|OpenVPN</item>
+        <item>1812, 1813/udp|RADIUS — authentification (Wi-Fi, VPN)</item>
+        <item>3306/tcp|MySQL / MariaDB</item>
+        <item>3389/tcp|RDP — bureau à distance Windows</item>
+        <item>5060, 5061|SIP — signalisation VoIP</item>
+        <item>5432/tcp|PostgreSQL</item>
+        <item>8080/tcp|HTTP bis (proxy, tests)</item>
+        <item>51820/udp|WireGuard — VPN</item>
+    </string-array>
+    <string-array name="fiche_osi">
+        <item>7 · Application|HTTP, DNS, SMTP, SSH — données</item>
+        <item>6 · Présentation|encodage, compression, chiffrement (TLS)</item>
+        <item>5 · Session|ouverture et fermeture des échanges</item>
+        <item>4 · Transport|TCP, UDP — segment / datagramme, ports</item>
+        <item>3 · Réseau|IP, ICMP — paquet, adresse IP, routeur</item>
+        <item>2 · Liaison|Ethernet, Wi-Fi, ARP — trame, adresse MAC, switch</item>
+        <item>1 · Physique|bits sur câble, fibre, radio — hub, répéteur</item>
+        <item>Modèle TCP/IP|Application (7-6-5) · Transport (4) · Internet (3) · Accès (2-1)</item>
+    </string-array>
+    <string-array name="fiche_http">
+        <item>200 OK|requête réussie</item>
+        <item>201 Created|ressource créée</item>
+        <item>204 No Content|réussi, rien à renvoyer</item>
+        <item>301 Moved Permanently|redirection définitive</item>
+        <item>302 Found|redirection temporaire</item>
+        <item>304 Not Modified|utiliser la copie en cache</item>
+        <item>400 Bad Request|requête mal formée</item>
+        <item>401 Unauthorized|connexion nécessaire</item>
+        <item>403 Forbidden|connecté ou pas, accès refusé</item>
+        <item>404 Not Found|rien à cette adresse</item>
+        <item>405 Method Not Allowed|mauvaise méthode (GET, POST…)</item>
+        <item>408 Request Timeout|client trop lent</item>
+        <item>429 Too Many Requests|limite de requêtes atteinte</item>
+        <item>500 Internal Server Error|bug sur le serveur</item>
+        <item>502 Bad Gateway|le proxy a reçu une mauvaise réponse du serveur derrière</item>
+        <item>503 Service Unavailable|surchargé ou en maintenance</item>
+        <item>504 Gateway Timeout|serveur derrière le proxy trop lent</item>
+    </string-array>
+    <string-array name="fiche_bandes">
+        <item>B28 · 700 MHz|4G — couverture : longue portée, intérieur, campagne</item>
+        <item>B20 · 800 MHz|4G — couverture</item>
+        <item>B8 · 900 MHz|2G, 3G, 4G — couverture</item>
+        <item>B3 · 1800 MHz|4G — bande principale, bon équilibre portée/capacité</item>
+        <item>B1 · 2100 MHz|3G, 4G, 5G (partagée avec la 4G)</item>
+        <item>B7 · 2600 MHz|4G — capacité en ville, portée courte</item>
+        <item>n28 · 700 MHz|5G en basse fréquence : couverture, débit proche de la 4G</item>
+        <item>n78 · 3,4–3,8 GHz|« vraie » 5G : gros débit, portée courte, les quatre opérateurs</item>
+        <item>Règle simple|plus la fréquence est basse, plus ça porte loin et passe les murs ; plus elle est haute, plus il y a de débit</item>
+    </string-array>
+    <string-array name="fiche_wifi">
+        <item>Wi-Fi 4 · 802.11n|2,4 et 5 GHz — jusqu\'à 600 Mbit/s</item>
+        <item>Wi-Fi 5 · 802.11ac|5 GHz — jusqu\'à ~3,5 Gbit/s</item>
+        <item>Wi-Fi 6 · 802.11ax|2,4 et 5 GHz — plus d\'appareils en même temps (OFDMA)</item>
+        <item>Wi-Fi 6E|Wi-Fi 6 + la bande 6 GHz (5945–6425 MHz en Europe)</item>
+        <item>Wi-Fi 7 · 802.11be|2,4, 5, 6 GHz — canaux de 320 MHz, plusieurs bandes à la fois (MLO)</item>
+        <item>2,4 GHz|canaux 1 à 13 en Europe ; 1, 5, 9, 13 ou 1, 6, 11 ne se chevauchent pas ; porte plus loin, plus d\'interférences</item>
+        <item>5 GHz|canaux 36–64 et 100–140 (détection radar, DFS) ; plus rapide, porte moins loin</item>
+        <item>Signal (RSSI)|−50 dBm excellent · −60 bon · −70 moyen · en dessous faible</item>
+    </string-array>
 </resources>
