@@ -88,7 +88,7 @@
                 app:layout_constraintStart_toEndOf="@id/bouton_proprietaire"
                 app:layout_constraintTop_toTopOf="@id/bouton_mon_ip" />
 
-            <TextView
+            <io.github.zeid_ibraheem.networktoolbox.ecrans.BlocTexte
                 android:id="@+id/resultats_ip"
                 style="@style/TexteResultat"
                 android:layout_width="0dp"
@@ -98,7 +98,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/bouton_mon_ip" />
 
-            <TextView
+            <io.github.zeid_ibraheem.networktoolbox.ecrans.BlocTexte
                 android:id="@+id/resultats_proprietaire"
                 style="@style/TexteResultat"
                 android:layout_width="0dp"
@@ -147,6 +147,7 @@
 
             <Button
                 android:id="@+id/bouton_decouper"
+                style="@style/BoutonPrincipal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:text="@string/decouper"
@@ -155,7 +156,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/nombre_sous_reseaux" />
 
-            <TextView
+            <io.github.zeid_ibraheem.networktoolbox.ecrans.BlocTexte
                 android:id="@+id/resultats_decoupage"
                 style="@style/TexteResultat"
                 android:layout_width="0dp"

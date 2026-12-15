@@ -59,7 +59,7 @@ Le code est sur GitHub : <https://github.com/Zeid-Ibraheem/network-toolbox>.
 | Résultat | Un résultat en détail, à partager ou supprimer |
 | Réglages | Clé OpenCelliD, effacer l'historique |
 
-On a gardé un style sombre et simple. La couleur sert seulement à dire si un résultat est bon (vert), à vérifier (orange) ou mauvais (rouge).
+Le fond est noir, et chaque outil a sa couleur sur l'accueil. Notre première version était toute grise et peu lisible, alors on a mis les résultats dans des blocs : l'info la plus importante (le réseau, la note du domaine, le signal, le débit) est écrite en gros et en couleur, les autres valeurs en gras dessous. Le vert veut dire bon, l'orange à vérifier et le rouge problème. Toute cette mise en forme est dans une seule classe, `Bloc`, avec des « spans » (des morceaux de texte avec un style).
 
 ## Calculateur IP
 
@@ -221,7 +221,7 @@ Pour la rotation de l'écran (cours p. 15 et 22), l'activité est détruite puis
 
 # Multilingue
 
-Tous les textes sont dans `res/values/strings.xml` (anglais, par défaut) et `res/values-fr/strings.xml` (français), comme dans le cours (p. 24-25). C'est Android qui choisit selon la langue du téléphone. Dans le Java on n'écrit aucun texte en dur, on passe toujours par `getString(R.string...)` (p. 19). Pour les phrases avec des valeurs on utilise des paramètres (`%1$s`, `%2$d`), parce que l'ordre des mots n'est pas le même en anglais et en français.
+Tous les textes sont dans `res/values/strings.xml` (anglais, par défaut) et `res/values-fr/strings.xml` (français), comme dans le cours (p. 24-25). C'est Android qui choisit selon la langue du téléphone. Depuis Android 13, on peut aussi choisir la langue d'une seule appli dans les réglages du téléphone : on a déclaré nos deux langues (`generateLocaleConfig` dans Gradle) et ajouté un bouton dans nos Réglages qui ouvre cette page. Dans le Java on n'écrit aucun texte en dur, on passe toujours par `getString(R.string...)` (p. 19). Pour les phrases avec des valeurs on utilise des paramètres (`%1$s`, `%2$d`), parce que l'ordre des mots n'est pas le même en anglais et en français.
 
 # Tests
 

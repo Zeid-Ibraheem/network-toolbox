@@ -269,6 +269,7 @@
 
             <Button
                 android:id="@+id/bouton_calculer"
+                style="@style/BoutonPrincipal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -291,7 +292,7 @@
                 app:layout_constraintStart_toEndOf="@id/bouton_calculer"
                 app:layout_constraintTop_toTopOf="@id/bouton_calculer" />
 
-            <TextView
+            <io.github.zeid_ibraheem.networktoolbox.ecrans.BlocTexte
                 android:id="@+id/resultat_calcul"
                 style="@style/TexteResultat"
                 android:layout_width="0dp"

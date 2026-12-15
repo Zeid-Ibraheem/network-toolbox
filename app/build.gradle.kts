@@ -46,6 +46,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Langues de l'appli (anglais, français) déclarées à Android : depuis Android 13, on peut choisir
+    // la langue de l'appli dans les réglages du téléphone, sans changer celle du téléphone.
+    androidResources {
+        generateLocaleConfig = true
+    }
+
     buildFeatures {
         buildConfig = true   // BuildConfig.VERSION_NAME, envoyé aux API
     }

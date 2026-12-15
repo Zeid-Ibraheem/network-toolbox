@@ -34,6 +34,13 @@
         <item name="android:stateListAnimator">@null</item>
     </style>
 
+    <!-- Bouton principal de chaque outil : plein, en couleur, texte en gras -->
+    <style name="BoutonPrincipal" parent="BoutonAction">
+        <item name="android:background">@drawable/fond_bouton_principal</item>
+        <item name="android:textColor">@color/texte_bouton_principal</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <!-- Carte de l'accueil -->
     <style name="Carte">
         <item name="android:layout_width">0dp</item>
@@ -47,7 +54,12 @@
     <style name="CarteEtiquette">
         <item name="android:fontFamily">monospace</item>
         <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/texte_secondaire</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/fond_pastille</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
     </style>
     <style name="CarteTitre">
         <item name="android:textSize">16sp</item>
@@ -63,14 +75,17 @@
     <!-- Titre de partie -->
     <style name="TitrePartie">
         <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/texte_secondaire</item>
         <item name="android:textAllCaps">true</item>
     </style>
 
-    <!-- Résultats : police à chasse fixe, valeurs alignées, texte copiable -->
+    <!-- Résultat : un bloc arrondi ; la mise en forme (gros, gras, couleurs) est faite par Bloc.java -->
     <style name="TexteResultat">
-        <item name="android:fontFamily">monospace</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:background">@drawable/fond_bloc</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingMultiplier">1.1</item>
         <item name="android:textColor">@color/texte</item>
         <item name="android:textIsSelectable">true</item>
     </style>

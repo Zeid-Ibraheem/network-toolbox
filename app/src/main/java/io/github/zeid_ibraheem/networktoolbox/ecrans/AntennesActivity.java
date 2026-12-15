@@ -37,6 +37,7 @@ import io.github.zeid_ibraheem.networktoolbox.stockage.Resultat;
  */
 public class AntennesActivity extends AppCompatActivity {
 
+    private int couleurSignal = R.color.accent;   // couleur du signal mis en avant
     private static final int CODE_PERMISSION = 1;
     private static final String ETAT_RESULTAT = "resultat";
 
@@ -60,13 +61,13 @@ public class AntennesActivity extends AppCompatActivity {
         findViewById(R.id.bouton_mesurer).setOnClickListener(v -> mesurer());
         boutonCarte.setOnClickListener(v -> ouvrirCarte());
         boutonEnregistrer.setOnClickListener(v -> enregistrer());
-        if (savedInstanceState != null) resultat.setText(savedInstanceState.getString(ETAT_RESULTAT, ""));
+        if (savedInstanceState != null) resultat.setText(savedInstanceState.getCharSequence(ETAT_RESULTAT, ""));
     }
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putString(ETAT_RESULTAT, resultat.getText().toString());
+        outState.putCharSequence(ETAT_RESULTAT, resultat.getText());
     }
 
     @Override
@@ -120,6 +121,7 @@ public class AntennesActivity extends AppCompatActivity {
         if (c.id != Long.MAX_VALUE) lignes.put(getString(R.string.ant_cellule), String.valueOf(c.id));
         if (QualiteSignal.valide(c.canal)) lignes.put(getString(R.string.ant_canal), String.valueOf(c.canal));
         resume = lignes.get(getString(R.string.ant_reseau));
+        couleurSignal = QualiteSignal.valide(c.rsrp) ? couleurNiveau(QualiteSignal.depuisRsrp(c.rsrp)) : R.color.accent;
         afficher();
         boutonEnregistrer.setEnabled(true);
     }
@@ -184,20 +186,35 @@ public class AntennesActivity extends AppCompatActivity {
         Toast.makeText(this, R.string.enregistre, Toast.LENGTH_SHORT).show();
     }
 
+    /** Le signal (RSRP) en gros, coloré selon son niveau ; sinon la 1re ligne. */
     private void afficher() {
-        StringBuilder t = new StringBuilder();
-        for (Map.Entry<String, String> l : lignes.entrySet()) {
-            t.append(l.getKey()).append(" : ").append(l.getValue()).append('\n');
+        String cleSignal = getString(R.string.ant_rsrp);
+        if (lignes.containsKey(cleSignal)) {
+            Map<String, String> reste = new LinkedHashMap<>(lignes);
+            String signal = reste.remove(cleSignal);
+            resultat.setText(Bloc.resultat(this, cleSignal, signal, couleurSignal, reste));
+        } else {
+            resultat.setText(Bloc.resultat(this, lignes));
         }
-        resultat.setTextColor(ContextCompat.getColor(this, R.color.texte));
-        resultat.setText(t.toString().trim());
+    }
+
+    /** Excellent / bon → vert, moyen → orange, faible → rouge. */
+    private static int couleurNiveau(QualiteSignal.Niveau n) {
+        switch (n) {
+            case EXCELLENT:
+            case BON:
+                return R.color.bon;
+            case MOYEN:
+                return R.color.attention;
+            default:
+                return R.color.probleme;
+        }
     }
 
     private void erreur(String texte) {
         boutonEnregistrer.setEnabled(false);
         boutonCarte.setEnabled(false);
-        resultat.setTextColor(ContextCompat.getColor(this, R.color.probleme));
-        resultat.setText(texte);
+        resultat.setText(Bloc.erreur(this, texte));
     }
 
     private static int texteNiveau(QualiteSignal.Niveau n) {

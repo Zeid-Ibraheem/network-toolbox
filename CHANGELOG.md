@@ -4,6 +4,16 @@ Tous les changements notables sont listés ici. Numéros de version : [Semantic 
 
 ## [Pas encore publié]
 
+### Modifié
+
+- Résultats dans des blocs : l'info principale en gros et en couleur (réseau, note du domaine, signal, débit, nombre de failles), les valeurs en gras, ✓ ! ✗ en vert, orange, rouge.
+- Failles : numéro de chaque CVE coloré selon sa gravité.
+- Boutons principaux (Calculer, Vérifier, Mesurer…) pleins et en couleur ; une couleur par outil sur l'accueil.
+
+### Ajouté
+
+- Choix de la langue de l'appli (français ou anglais) dans les réglages d'Android, avec un bouton dans Réglages (Android 13 et plus).
+
 ## [0.0.3] - 2026-12-15
 
 ### Modifié

@@ -16,6 +16,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import io.github.zeid_ibraheem.networktoolbox.R;
+import io.github.zeid_ibraheem.networktoolbox.ecrans.Bloc;
 import io.github.zeid_ibraheem.networktoolbox.ecrans.Ecran;
 import io.github.zeid_ibraheem.networktoolbox.stockage.Historique;
 import io.github.zeid_ibraheem.networktoolbox.stockage.Resultat;
@@ -77,13 +78,13 @@ public class CalculActivity extends AppCompatActivity {
         findViewById(R.id.bouton_calculer).setOnClickListener(v -> calculer());
         boutonEnregistrer.setOnClickListener(v -> enregistrer());
 
-        if (savedInstanceState != null) resultat.setText(savedInstanceState.getString(ETAT_RESULTAT, ""));
+        if (savedInstanceState != null) resultat.setText(savedInstanceState.getCharSequence(ETAT_RESULTAT, ""));
     }
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        if (resultat != null) outState.putString(ETAT_RESULTAT, resultat.getText().toString());
+        if (resultat != null) outState.putCharSequence(ETAT_RESULTAT, resultat.getText());
     }
 
     private void calculer() {
@@ -100,15 +101,13 @@ public class CalculActivity extends AppCompatActivity {
             erreur(getString(R.string.calc_hors_domaine));   // ex. distance nulle, log d'un négatif
             return;
         }
-        resultat.setTextColor(ContextCompat.getColor(this, R.color.texte));
-        resultat.setText(tableau(lignes));
+        resultat.setText(Bloc.resultat(this, lignes));   // 1er résultat en gros
         boutonEnregistrer.setEnabled(true);
     }
 
     private void erreur(String texte) {
         lignes = new LinkedHashMap<>();
-        resultat.setTextColor(ContextCompat.getColor(this, R.color.probleme));
-        resultat.setText(texte);
+        resultat.setText(Bloc.erreur(this, texte));
     }
 
     /** Saisie + résultats dans l'historique (cours p. 47). */
@@ -123,18 +122,5 @@ public class CalculActivity extends AppCompatActivity {
         String resume = getString(calculateur.titre) + " : " + premiere;
         new Historique(this).ajouter(Resultat.nouveau(Resultat.OUTIL_CALCULS, saisie.toString(), resume, lignes));
         Toast.makeText(this, R.string.enregistre, Toast.LENGTH_SHORT).show();
-    }
-
-    /** "nom    valeur" aligné (police à chasse fixe). */
-    private static String tableau(Map<String, String> lignes) {
-        int largeur = 0;
-        for (String nom : lignes.keySet()) largeur = Math.max(largeur, nom.length());
-        StringBuilder t = new StringBuilder();
-        for (Map.Entry<String, String> l : lignes.entrySet()) {
-            StringBuilder nom = new StringBuilder(l.getKey());
-            while (nom.length() < largeur) nom.append(' ');
-            t.append(nom).append("  ").append(l.getValue()).append('\n');
-        }
-        return t.toString().trim();
     }
 }

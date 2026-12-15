@@ -62,6 +62,8 @@
                 <TextView
                     android:id="@+id/etiquette_ip"
                     style="@style/CarteEtiquette"
+                    android:backgroundTint="@color/outil_ip_fond"
+                    android:textColor="@color/outil_ip"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="/24"
@@ -102,6 +104,8 @@
                 <TextView
                     android:id="@+id/etiquette_domaine"
                     style="@style/CarteEtiquette"
+                    android:backgroundTint="@color/outil_domaine_fond"
+                    android:textColor="@color/outil_domaine"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="DNS"
@@ -142,6 +146,8 @@
                 <TextView
                     android:id="@+id/etiquette_antennes"
                     style="@style/CarteEtiquette"
+                    android:backgroundTint="@color/outil_antennes_fond"
+                    android:textColor="@color/outil_antennes"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="4G·5G"
@@ -182,6 +188,8 @@
                 <TextView
                     android:id="@+id/etiquette_failles"
                     style="@style/CarteEtiquette"
+                    android:backgroundTint="@color/outil_failles_fond"
+                    android:textColor="@color/outil_failles"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="CVE"
@@ -222,6 +230,8 @@
                 <TextView
                     android:id="@+id/etiquette_vitesse"
                     style="@style/CarteEtiquette"
+                    android:backgroundTint="@color/outil_vitesse_fond"
+                    android:textColor="@color/outil_vitesse"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Mb/s"
@@ -262,6 +272,8 @@
                 <TextView
                     android:id="@+id/etiquette_calculs"
                     style="@style/CarteEtiquette"
+                    android:backgroundTint="@color/outil_calculs_fond"
+                    android:textColor="@color/outil_calculs"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="dB"

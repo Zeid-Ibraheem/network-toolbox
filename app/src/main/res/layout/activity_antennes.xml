@@ -40,6 +40,7 @@
 
             <Button
                 android:id="@+id/bouton_mesurer"
+                style="@style/BoutonPrincipal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -49,7 +50,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/aide_antennes" />
 
-            <TextView
+            <io.github.zeid_ibraheem.networktoolbox.ecrans.BlocTexte
                 android:id="@+id/resultat_antennes"
                 style="@style/TexteResultat"
                 android:layout_width="0dp"

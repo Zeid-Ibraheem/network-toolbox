@@ -1,6 +1,12 @@
 package io.github.zeid_ibraheem.networktoolbox.ecrans;
 
+import android.graphics.Typeface;
 import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
+import android.text.style.TypefaceSpan;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -49,13 +55,13 @@ public class FaillesActivity extends AppCompatActivity {
         boutonEnregistrer = findViewById(R.id.bouton_enregistrer_failles);
         boutonChercher.setOnClickListener(v -> chercher());
         boutonEnregistrer.setOnClickListener(v -> enregistrer());
-        if (savedInstanceState != null) resultat.setText(savedInstanceState.getString(ETAT_RESULTAT, ""));
+        if (savedInstanceState != null) resultat.setText(savedInstanceState.getCharSequence(ETAT_RESULTAT, ""));
     }
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putString(ETAT_RESULTAT, resultat.getText().toString());
+        outState.putCharSequence(ETAT_RESULTAT, resultat.getText());
     }
 
     @Override
@@ -72,8 +78,7 @@ public class FaillesActivity extends AppCompatActivity {
         }
         boutonChercher.setEnabled(false);
         boutonEnregistrer.setEnabled(false);
-        resultat.setTextColor(ContextCompat.getColor(this, R.color.texte_secondaire));
-        resultat.setText(R.string.en_cours);
+        resultat.setText(Bloc.attente(this, getString(R.string.en_cours)));
 
         executor.execute(() -> {
             try {
@@ -101,28 +106,51 @@ public class FaillesActivity extends AppCompatActivity {
         recherche = motCle;
         total = n;
         lignes = new LinkedHashMap<>();
-        StringBuilder t = new StringBuilder(getString(R.string.failles_entete, n, failles.size())).append("\n\n");
+        // en gros : le nombre de failles ; puis chaque faille, son numéro coloré selon la gravité
+        SpannableStringBuilder t = new SpannableStringBuilder();
+        Bloc.enAvant(this, t, getString(R.string.failles_titre, motCle), getString(R.string.failles_total, n, failles.size()),
+                n == 0 ? R.color.bon : R.color.attention);
         for (Nvd.Faille f : failles) {
             String note = f.score < 0 ? "?" : String.format(Locale.getDefault(), "%.1f", f.score);
-            String entete = f.id + " · " + note + " " + getString(texteGravite(Nvd.gravite(f.score))) + " · " + f.date;
+            String gravite = note + " " + getString(texteGravite(Nvd.gravite(f.score))) + " · " + f.date;
             String description = f.description.length() > 160 ? f.description.substring(0, 160) + "…" : f.description;
-            t.append(entete).append('\n').append(description).append("\n\n");
-            lignes.put(f.id, note + " " + getString(texteGravite(Nvd.gravite(f.score))) + " · " + f.date);
+            int couleur = ContextCompat.getColor(this, couleurGravite(Nvd.gravite(f.score)));
+            Bloc.ajouter(t, f.id, new ForegroundColorSpan(couleur), new StyleSpan(Typeface.BOLD), new TypefaceSpan("monospace"));
+            t.append("  ");
+            Bloc.ajouter(t, gravite, new ForegroundColorSpan(couleur));
+            t.append('\n');
+            Bloc.ajouter(t, description, new ForegroundColorSpan(ContextCompat.getColor(this, R.color.texte_secondaire)), new RelativeSizeSpan(0.9f));
+            t.append("\n\n");
+            lignes.put(f.id, gravite);
         }
-        resultat.setTextColor(ContextCompat.getColor(this, R.color.texte));
-        resultat.setText(t.toString().trim());
+        resultat.setText(t);
         boutonEnregistrer.setEnabled(true);
     }
 
     private void erreur(String texte) {
-        resultat.setTextColor(ContextCompat.getColor(this, R.color.probleme));
-        resultat.setText(texte);
+        resultat.setText(Bloc.erreur(this, texte));
     }
 
     private void enregistrer() {
         String resume = getString(R.string.resume_failles, recherche, total);
         new Historique(this).ajouter(Resultat.nouveau(Resultat.OUTIL_FAILLES, recherche, resume, lignes));
         Toast.makeText(this, R.string.enregistre, Toast.LENGTH_SHORT).show();
+    }
+
+    /** Haute / critique → rouge, moyenne → orange, faible → vert. */
+    private static int couleurGravite(Nvd.Gravite g) {
+        switch (g) {
+            case HAUTE:
+            case CRITIQUE:
+                return R.color.probleme;
+            case MOYENNE:
+                return R.color.attention;
+            case FAIBLE:
+            case AUCUNE:
+                return R.color.bon;
+            default:
+                return R.color.texte_secondaire;
+        }
     }
 
     private static int texteGravite(Nvd.Gravite g) {

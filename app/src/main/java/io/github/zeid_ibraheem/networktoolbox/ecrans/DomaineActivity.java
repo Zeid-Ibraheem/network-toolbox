@@ -54,13 +54,13 @@ public class DomaineActivity extends AppCompatActivity {
         boutonEnregistrer = findViewById(R.id.bouton_enregistrer_domaine);
         boutonVerifier.setOnClickListener(v -> verifier());
         boutonEnregistrer.setOnClickListener(v -> enregistrer());
-        if (savedInstanceState != null) resultat.setText(savedInstanceState.getString(ETAT_RESULTAT, ""));
+        if (savedInstanceState != null) resultat.setText(savedInstanceState.getCharSequence(ETAT_RESULTAT, ""));
     }
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putString(ETAT_RESULTAT, resultat.getText().toString());
+        outState.putCharSequence(ETAT_RESULTAT, resultat.getText());
     }
 
     @Override
@@ -77,8 +77,7 @@ public class DomaineActivity extends AppCompatActivity {
         }
         boutonVerifier.setEnabled(false);
         boutonEnregistrer.setEnabled(false);
-        resultat.setTextColor(ContextCompat.getColor(this, R.color.texte_secondaire));
-        resultat.setText(R.string.en_cours);
+        resultat.setText(Bloc.attente(this, getString(R.string.en_cours)));
 
         executor.execute(() -> {
             try {
@@ -170,12 +169,9 @@ public class DomaineActivity extends AppCompatActivity {
         }
 
         domaine = nom;
-        StringBuilder texte = new StringBuilder(getString(R.string.verif_note, nom, note)).append("\n\n");
-        for (Map.Entry<String, String> l : lignes.entrySet()) {
-            texte.append(l.getKey()).append('\n').append("   ").append(l.getValue()).append("\n\n");
-        }
-        resultat.setTextColor(ContextCompat.getColor(this, R.color.texte));
-        resultat.setText(texte.toString().trim());
+        // note en gros : 6/6 vert, 4-5 orange, moins rouge
+        int couleur = note == 6 ? R.color.bon : note >= 4 ? R.color.attention : R.color.probleme;
+        resultat.setText(Bloc.resultat(this, nom, getString(R.string.note_sur_6, note), couleur, lignes));
         boutonEnregistrer.setEnabled(true);
     }
 
@@ -186,8 +182,7 @@ public class DomaineActivity extends AppCompatActivity {
     }
 
     private void afficherErreur(String texte) {
-        resultat.setTextColor(ContextCompat.getColor(this, R.color.probleme));
-        resultat.setText(texte);
+        resultat.setText(Bloc.erreur(this, texte));
     }
 
     private void enregistrer() {

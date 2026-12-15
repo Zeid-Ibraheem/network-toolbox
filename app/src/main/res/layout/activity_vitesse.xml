@@ -66,6 +66,7 @@
 
             <Button
                 android:id="@+id/bouton_lancer"
+                style="@style/BoutonPrincipal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -75,7 +76,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/taille_test" />
 
-            <TextView
+            <io.github.zeid_ibraheem.networktoolbox.ecrans.BlocTexte
                 android:id="@+id/resultat_vitesse"
                 style="@style/TexteResultat"
                 android:layout_width="0dp"

@@ -7,7 +7,23 @@
     <color name="bordure">#2A2A2A</color>
     <color name="texte">#EDEDED</color>
     <color name="texte_secondaire">#9E9E9E</color>
+    <!-- couleur principale : infos mises en avant, boutons d'action -->
+    <color name="accent">#4FC3F7</color>
+    <color name="sur_accent">#0A0A0A</color>
     <color name="bon">#66BB6A</color>
     <color name="attention">#FFA726</color>
     <color name="probleme">#EF5350</color>
+    <!-- une couleur par outil (étiquette des cartes de l'accueil) ; _fond = même couleur, transparente -->
+    <color name="outil_ip">#4FC3F7</color>
+    <color name="outil_ip_fond">#264FC3F7</color>
+    <color name="outil_domaine">#B39DDB</color>
+    <color name="outil_domaine_fond">#26B39DDB</color>
+    <color name="outil_antennes">#81C784</color>
+    <color name="outil_antennes_fond">#2681C784</color>
+    <color name="outil_failles">#EF5350</color>
+    <color name="outil_failles_fond">#26EF5350</color>
+    <color name="outil_vitesse">#FFB74D</color>
+    <color name="outil_vitesse_fond">#26FFB74D</color>
+    <color name="outil_calculs">#4DD0E1</color>
+    <color name="outil_calculs_fond">#264DD0E1</color>
 </resources>

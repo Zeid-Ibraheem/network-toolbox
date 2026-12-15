@@ -1,6 +1,7 @@
 package io.github.zeid_ibraheem.networktoolbox.ecrans;
 
 import android.os.Bundle;
+import android.text.SpannableStringBuilder;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.widget.Button;
@@ -98,14 +99,14 @@ public class CalculIpActivity extends AppCompatActivity {
         calculer();
         // après une rotation : on remet ce qui n'est pas recalculé tout seul
         if (savedInstanceState != null) {
-            resultatsDecoupage.setText(savedInstanceState.getString(ETAT_DECOUPAGE, ""));
+            resultatsDecoupage.setText(savedInstanceState.getCharSequence(ETAT_DECOUPAGE, ""));
         }
     }
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putString(ETAT_DECOUPAGE, resultatsDecoupage.getText().toString());
+        outState.putCharSequence(ETAT_DECOUPAGE, resultatsDecoupage.getText());
     }
 
     @Override
@@ -135,7 +136,10 @@ public class CalculIpActivity extends AppCompatActivity {
             return;
         }
         lignes = lignesDe(adresse);
-        resultats.setText(tableau(lignes));
+        // le réseau en gros, le reste dessous
+        Map<String, String> reste = new LinkedHashMap<>(lignes);
+        String reseau = reste.remove(getString(R.string.ligne_reseau));
+        resultats.setText(Bloc.resultat(this, getString(R.string.ligne_reseau), reseau, R.color.accent, reste));
         afficherAide(getString(R.string.aide_ip));
         boutonEnregistrer.setEnabled(true);
         // propriétaire : seulement pour une adresse publique
@@ -157,18 +161,6 @@ public class CalculIpActivity extends AppCompatActivity {
         return l;
     }
 
-    /** "nom    valeur" sur une ligne, valeurs alignées (police à chasse fixe). */
-    private static String tableau(Map<String, String> lignes) {
-        int largeur = 0;
-        for (String nom : lignes.keySet()) largeur = Math.max(largeur, nom.length());
-        StringBuilder t = new StringBuilder();
-        for (Map.Entry<String, String> l : lignes.entrySet()) {
-            StringBuilder nom = new StringBuilder(l.getKey());
-            while (nom.length() < largeur) nom.append(' ');
-            t.append(nom).append("  ").append(l.getValue()).append('\n');
-        }
-        return t.toString().trim();
-    }
 
     // ---------- Réseau : thread d'arrière-plan + runOnUiThread (cours p. 45) ----------
 
@@ -216,8 +208,7 @@ public class CalculIpActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     if (isDestroyed()) return;
                     boutonProprietaire.setEnabled(adresse != null && adresse.type() == AdresseIpv4.Type.PUBLIQUE);
-                    resultatsProprietaire.setTextColor(ContextCompat.getColor(this, R.color.probleme));
-                    resultatsProprietaire.setText(getString(Textes.erreur(e)));
+                    resultatsProprietaire.setText(Bloc.erreur(this, getString(Textes.erreur(e))));
                 });
             }
         });
@@ -232,8 +223,7 @@ public class CalculIpActivity extends AppCompatActivity {
         siPasVide(l, R.string.ligne_attribution, p.attribution);
         lignesProprietaire = l;
         proprietaireDe = ip;
-        resultatsProprietaire.setTextColor(ContextCompat.getColor(this, R.color.texte));
-        resultatsProprietaire.setText(tableau(l));
+        resultatsProprietaire.setText(Bloc.resultat(this, l));
     }
 
     private void siPasVide(Map<String, String> l, int nom, String valeur) {
@@ -260,7 +250,6 @@ public class CalculIpActivity extends AppCompatActivity {
     // ---------- Découpage ----------
 
     private void decouper() {
-        resultatsDecoupage.setTextColor(ContextCompat.getColor(this, R.color.texte));
         if (adresse == null) {
             erreurDecoupage(getString(R.string.aide_ip));
             return;
@@ -270,15 +259,16 @@ public class CalculIpActivity extends AppCompatActivity {
                     (int) Math.min(lireNombre(nombreSousReseaux), Integer.MAX_VALUE),
                     lireNombre(machinesParSousReseau));
             AdresseIpv4 premier = sousReseaux.get(0);
-            StringBuilder t = new StringBuilder(getString(R.string.entete_decoupage,
-                    sousReseaux.size(), premier.prefixe(), nombre(premier.nbMachines())));
-            t.append('\n');
+            // en-tête en gros, puis une ligne par sous-réseau (réseau en gras, plage de machines dessous)
+            SpannableStringBuilder t = new SpannableStringBuilder();
+            Bloc.enAvant(this, t, getString(R.string.decoupage),
+                    getString(R.string.decoupage_valeur, sousReseaux.size(), premier.prefixe()), R.color.accent);
+            Bloc.ligne(this, t, getString(R.string.machines_par_sous_reseau), nombre(premier.nbMachines()));
             for (AdresseIpv4 sr : sousReseaux) {
-                t.append('\n').append(sr.seulementReseau())
-                        .append("  ").append(AdresseIpv4.texte(sr.premiereMachine()))
-                        .append(" – ").append(AdresseIpv4.texte(sr.derniereMachine()));
+                Bloc.ligne(this, t, AdresseIpv4.texte(sr.premiereMachine()) + " – " + AdresseIpv4.texte(sr.derniereMachine()),
+                        sr.seulementReseau().toString());
             }
-            resultatsDecoupage.setText(t.toString());
+            resultatsDecoupage.setText(t);
         } catch (AdresseIpv4.DecoupageException e) {
             switch (e.erreur) {
                 case NOMBRE:
@@ -295,8 +285,7 @@ public class CalculIpActivity extends AppCompatActivity {
     }
 
     private void erreurDecoupage(String texte) {
-        resultatsDecoupage.setTextColor(ContextCompat.getColor(this, R.color.probleme));
-        resultatsDecoupage.setText(texte);
+        resultatsDecoupage.setText(Bloc.erreur(this, texte));
     }
 
     // ---------- Petits outils ----------
@@ -307,8 +296,7 @@ public class CalculIpActivity extends AppCompatActivity {
     }
 
     private void afficherErreur(String texte) {
-        message.setTextColor(ContextCompat.getColor(this, R.color.probleme));
-        message.setText(texte);
+        message.setText(Bloc.erreur(this, texte));
     }
 
     /** Nombre tapé dans un champ, ou 0 si vide / pas un nombre. */

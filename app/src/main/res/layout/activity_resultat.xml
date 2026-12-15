@@ -45,7 +45,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/titre_detail" />
 
-            <TextView
+            <io.github.zeid_ibraheem.networktoolbox.ecrans.BlocTexte
                 android:id="@+id/corps_detail"
                 style="@style/TexteResultat"
                 android:layout_width="0dp"

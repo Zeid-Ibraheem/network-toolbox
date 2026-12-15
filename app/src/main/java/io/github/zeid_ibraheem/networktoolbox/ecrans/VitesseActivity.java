@@ -55,13 +55,13 @@ public class VitesseActivity extends AppCompatActivity {
         boutonEnregistrer = findViewById(R.id.bouton_enregistrer_vitesse);
         boutonLancer.setOnClickListener(v -> lancer());
         boutonEnregistrer.setOnClickListener(v -> enregistrer());
-        if (savedInstanceState != null) resultat.setText(savedInstanceState.getString(ETAT_RESULTAT, ""));
+        if (savedInstanceState != null) resultat.setText(savedInstanceState.getCharSequence(ETAT_RESULTAT, ""));
     }
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putString(ETAT_RESULTAT, resultat.getText().toString());
+        outState.putCharSequence(ETAT_RESULTAT, resultat.getText());
     }
 
     @Override
@@ -85,8 +85,7 @@ public class VitesseActivity extends AppCompatActivity {
         String connexion = typeConnexion();
         boutonLancer.setEnabled(false);
         boutonEnregistrer.setEnabled(false);
-        resultat.setTextColor(ContextCompat.getColor(this, R.color.texte_secondaire));
-        resultat.setText(R.string.en_cours);
+        resultat.setText(Bloc.attente(this, getString(R.string.en_cours)));
 
         executor.execute(() -> {
             try {
@@ -126,10 +125,11 @@ public class VitesseActivity extends AppCompatActivity {
         lignes.put(getString(R.string.vit_descendant), String.format(Locale.getDefault(), "%.1f Mbit/s", vitesse));
         lignes.put(getString(R.string.vit_donnees), String.format(Locale.getDefault(), "%.1f Mo", recus / 1e6));
         resume = connexion + " · " + lignes.get(getString(R.string.vit_descendant));
-        StringBuilder t = new StringBuilder();
-        for (Map.Entry<String, String> l : lignes.entrySet()) t.append(l.getKey()).append(" : ").append(l.getValue()).append('\n');
-        resultat.setTextColor(ContextCompat.getColor(this, R.color.texte));
-        resultat.setText(t.toString().trim());
+        // le débit en gros, le reste dessous
+        Map<String, String> reste = new LinkedHashMap<>(lignes);
+        String cle = getString(R.string.vit_descendant);
+        String vitesseTexte = reste.remove(cle);
+        resultat.setText(Bloc.resultat(this, cle, vitesseTexte, R.color.accent, reste));
         boutonEnregistrer.setEnabled(true);
     }
 
@@ -149,8 +149,7 @@ public class VitesseActivity extends AppCompatActivity {
     }
 
     private void erreur(String texte) {
-        resultat.setTextColor(ContextCompat.getColor(this, R.color.probleme));
-        resultat.setText(texte);
+        resultat.setText(Bloc.erreur(this, texte));
     }
 
     private void enregistrer() {

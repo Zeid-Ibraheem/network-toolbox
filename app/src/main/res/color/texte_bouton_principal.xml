@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texte du bouton principal : foncé sur la couleur, gris si désactivé. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="#5A5A5A" android:state_enabled="false" />
+    <item android:color="@color/sur_accent" />
+</selector>

@@ -46,7 +46,6 @@
     <string name="decoupage_nombre">Entre 1 et %d sous-réseaux</string>
     <string name="decoupage_machines">Au moins 1 machine</string>
     <string name="decoupage_pas_la_place">Ça ne rentre pas : trop de sous-réseaux ou de machines pour ce réseau</string>
-    <string name="entete_decoupage">%1$d sous-réseaux en /%2$d, %3$s machines utilisables chacun</string>
     <string name="resume_ip">%1$s · %2$s machines</string>
     <string name="ipv6_pas_gere">Ton adresse publique est en IPv6 (%s). Le calculateur ne gère que l\'IPv4 pour l\'instant.</string>
     <string name="erreur_connexion">Pas de connexion.</string>
@@ -191,7 +190,6 @@
     <string name="verifier">Vérifier</string>
     <string name="domaine_invalide">Ce n\'est pas un nom de domaine (exemple : univ-lorraine.fr).</string>
     <string name="domaine_inexistant">Le domaine %s n\'existe pas.</string>
-    <string name="verif_note">%1$s : note %2$d/6</string>
     <string name="verif_adresses">Adresses (A, AAAA)</string>
     <string name="verif_aucune_adresse">Aucune adresse : pas de site sur ce nom.</string>
     <string name="verif_mx">Serveurs mail (MX)</string>
@@ -234,7 +232,6 @@
     <string name="chercher">Chercher</string>
     <string name="failles_trop_court">Tape au moins 3 caractères.</string>
     <string name="failles_aucune">Aucune faille connue pour %s.</string>
-    <string name="failles_entete">%1$d failles connues, les %2$d plus récentes :</string>
     <string name="resume_failles">%1$s · %2$d failles</string>
     <string name="gravite_inconnue">inconnue</string>
     <string name="gravite_aucune">aucune</string>
@@ -264,4 +261,15 @@
     <string name="desc_vitesse">Temps de réponse, gigue, débit</string>
     <string name="desc_calculs">12 formules de télécoms</string>
     <string name="version_appli">Version %1$s</string>
+
+    <!-- Mise en forme des résultats, langue -->
+    <string name="note_sur_6">%1$d/6</string>
+    <string name="failles_titre">Failles : %1$s</string>
+    <string name="failles_total">%1$d connues · %2$d affichées</string>
+    <string name="decoupage">Découpage</string>
+    <string name="decoupage_valeur">%1$d × /%2$d</string>
+    <string name="machines_par_sous_reseau">Machines utilisables par sous-réseau</string>
+    <string name="langue_appli">Langue de l\'appli</string>
+    <string name="aide_langue">L\'appli suit la langue du téléphone. Choisis Français ici pour l\'avoir toujours en français.</string>
+    <string name="langue_indisponible">Réglage de langue indisponible sur ce téléphone.</string>
 </resources>

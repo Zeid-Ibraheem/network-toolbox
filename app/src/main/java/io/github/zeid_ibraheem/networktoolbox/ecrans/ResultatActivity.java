@@ -2,6 +2,7 @@ package io.github.zeid_ibraheem.networktoolbox.ecrans;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.SpannableStringBuilder;
 import android.text.format.DateUtils;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -45,11 +46,19 @@ public class ResultatActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.titre_detail)).setText(getString(Textes.nomOutil(resultat.outil)));
         ((TextView) findViewById(R.id.date_detail)).setText(date);
 
-        StringBuilder corps = new StringBuilder(getString(R.string.ligne_saisie) + " : " + resultat.saisie + "\n\n");
+        // même présentation que dans l'outil : 1re ligne en gros, puis la saisie et le reste
+        SpannableStringBuilder corps = new SpannableStringBuilder();
+        boolean premiere = true;
         for (Map.Entry<String, String> l : resultat.lignes.entrySet()) {
-            corps.append(l.getKey()).append(" : ").append(l.getValue()).append('\n');
+            if (premiere) {
+                Bloc.enAvant(this, corps, l.getKey(), l.getValue(), R.color.accent);
+                Bloc.ligne(this, corps, getString(R.string.ligne_saisie), resultat.saisie);
+                premiere = false;
+            } else {
+                Bloc.ligne(this, corps, l.getKey(), l.getValue());
+            }
         }
-        ((TextView) findViewById(R.id.corps_detail)).setText(corps.toString().trim());
+        ((TextView) findViewById(R.id.corps_detail)).setText(corps);
 
         findViewById(R.id.bouton_partager).setOnClickListener(v -> partager(date));
         findViewById(R.id.bouton_supprimer).setOnClickListener(v -> confirmerSuppression());
