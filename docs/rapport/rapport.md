@@ -102,7 +102,7 @@ Cet outil lit l'antenne sur laquelle le téléphone est connecté avec le `Telep
 
 On affiche la génération (2G/3G, 4G ou 5G), l'opérateur, le MCC/MNC, le TAC, l'identifiant de cellule, le canal, et la qualité du signal (RSRP, RSRQ, SINR). Pour le RSRP on a mis des niveaux simples : excellent au-dessus de −80 dBm, bon jusqu'à −90, moyen jusqu'à −100, faible en dessous.
 
-Si on met une clé OpenCelliD dans les réglages, l'appli demande la position estimée de l'antenne. Le bouton « Voir sur une carte » ouvre l'appli de cartes du téléphone avec un intent implicite `geo:` (cours p. 37-38). On envoie seulement les identifiants de l'antenne, jamais la position du téléphone.
+Si on met une clé OpenCelliD dans les réglages, l'appli demande la position estimée de l'antenne. Le bouton « Voir sur une carte » ouvre Google Maps dans le navigateur avec un intent implicite (cours p. 37-38). Au début on utilisait une adresse `geo:`, qui ouvre l'appli de cartes du téléphone, mais on préférait Google Maps dans le navigateur, qui marche pareil sur tous les téléphones. On envoie seulement les identifiants de l'antenne, jamais la position du téléphone.
 
 Une limite qu'on a découverte en cherchant : en France la 5G est surtout « non autonome », elle s'appuie sur la 4G. Du coup Android remonte souvent des valeurs 4G même quand le téléphone affiche 5G.
 

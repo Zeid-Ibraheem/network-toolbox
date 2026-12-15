@@ -4,6 +4,10 @@ Tous les changements notables sont listés ici. Numéros de version : [Semantic 
 
 ## [Pas encore publié]
 
+### Modifié
+
+- Antennes mobiles : « Voir sur une carte » ouvre Google Maps dans le navigateur au lieu de l'appli de cartes du téléphone.
+
 ## [0.0.2] - 2026-12-15
 
 ### Corrigé

@@ -36,7 +36,7 @@ Tous les écrans ont la même barre du haut (titre, flèche retour). Depuis Andr
 
 - **Mesurer** : la première fois, Android demande la permission de localisation (obligatoire pour lire l'antenne).
 - Résultat : réseau (4G/5G) et opérateur, RSRP avec un niveau, RSRQ, SINR, MCC/MNC, zone, cellule, canal.
-- Avec une clé OpenCelliD : position de l'antenne et portée estimée ; **Voir sur une carte** ouvre l'appli de cartes.
+- Avec une clé OpenCelliD : position de l'antenne et portée estimée ; **Voir sur une carte** ouvre Google Maps dans le navigateur.
 - Sans clé : le signal s'affiche, la position renvoie aux réglages.
 
 ## Failles connues (CVE)

@@ -162,12 +162,18 @@ public class AntennesActivity extends AppCompatActivity {
         });
     }
 
-    /** Intent implicite "geo:" : Android ouvre l'appli de cartes installée (cours p. 37-38). */
+    /**
+     * Intent implicite (cours p. 37-38) : ouvre Google Maps dans le navigateur, sur la position de l'antenne.
+     * setSelector(navigateur) : toujours le navigateur, même si une appli de cartes est installée.
+     */
     private void ouvrirCarte() {
         if (position == null) return;
         String coord = String.format(Locale.US, "%.6f,%.6f", position.latitude, position.longitude);
+        Intent carte = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/maps/search/?api=1&query=" + coord));
+        carte.addCategory(Intent.CATEGORY_BROWSABLE);
+        carte.setSelector(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER));
         try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("geo:" + coord + "?q=" + coord)));
+            startActivity(carte);
         } catch (ActivityNotFoundException e) {
             Toast.makeText(this, R.string.antennes_pas_de_carte, Toast.LENGTH_SHORT).show();
         }

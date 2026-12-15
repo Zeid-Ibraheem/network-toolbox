@@ -214,7 +214,7 @@
     <string name="antennes_pas_de_cle">Ajoute une clé OpenCelliD dans les réglages.</string>
     <string name="antennes_inconnue">Cette antenne n\'est pas dans la base OpenCelliD.</string>
     <string name="antennes_portee">environ %1$d m (%2$d mesures)</string>
-    <string name="antennes_pas_de_carte">Aucune appli de cartes installée.</string>
+    <string name="antennes_pas_de_carte">Aucun navigateur installé.</string>
     <string name="ant_reseau">Réseau</string>
     <string name="ant_rsrp">RSRP (puissance reçue)</string>
     <string name="ant_force">Force du signal</string>

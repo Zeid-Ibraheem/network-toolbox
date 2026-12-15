@@ -219,7 +219,7 @@
     <string name="antennes_pas_de_cle">Add an OpenCelliD key in Settings.</string>
     <string name="antennes_inconnue">This antenna is not in the OpenCelliD database.</string>
     <string name="antennes_portee">about %1$d m (%2$d measurements)</string>
-    <string name="antennes_pas_de_carte">No map app installed.</string>
+    <string name="antennes_pas_de_carte">No web browser installed.</string>
     <string name="ant_reseau">Network</string>
     <string name="ant_rsrp">RSRP (received power)</string>
     <string name="ant_force">Signal strength</string>

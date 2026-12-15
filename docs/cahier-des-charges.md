@@ -40,7 +40,7 @@ Un technicien réseau ou télécom sur le terrain qui veut une réponse rapide (
 ### Antennes mobiles
 
 - Lu sur le téléphone : 2G, 3G, 4G ou 5G, opérateur, pays et opérateur (MCC/MNC), zone (TAC), identifiant de cellule, canal, RSRP (puissance reçue), RSRQ et SINR (qualité du signal), avec un niveau : excellent (≥ −80 dBm), bon, moyen, faible (< −100 dBm).
-- OpenCelliD (clé gratuite dans les réglages) : position estimée de l'antenne utilisée et sa portée ; bouton pour l'ouvrir dans l'appli de cartes (intent implicite `geo:`).
+- OpenCelliD (clé gratuite dans les réglages) : position estimée de l'antenne utilisée et sa portée ; bouton pour l'ouvrir sur Google Maps dans le navigateur (intent implicite).
 - Chaque mesure peut être enregistrée dans l'historique.
 - Limites : en France la 5G est surtout « NSA » (elle s'appuie sur la 4G), Android remonte souvent des valeurs 4G ; les positions d'OpenCelliD sont des estimations. Il faut la permission de localisation.
 - Idée de départ : les données de l'ANFR. Abandonnée : seulement un ZIP par semaine, pas d'API (voir [api.md](api.md)).
