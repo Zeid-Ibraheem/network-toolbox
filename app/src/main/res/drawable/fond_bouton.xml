@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fond des boutons : rectangle arrondi + effet d'appui (ripple). -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/surface_appuyee">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/surface" />
+            <stroke android:width="1dp" android:color="@color/bordure" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+</ripple>

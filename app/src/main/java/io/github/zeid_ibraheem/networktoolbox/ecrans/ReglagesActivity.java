@@ -21,7 +21,7 @@ public class ReglagesActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_reglages);
-        if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        Ecran.preparer(this, true);   // barre du haut + bords de l'écran
 
         reglages = new Reglages(this);
         cleOpenCellId = findViewById(R.id.cle_opencellid);

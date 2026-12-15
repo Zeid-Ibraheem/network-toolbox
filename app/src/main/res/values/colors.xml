@@ -3,6 +3,8 @@
 <resources>
     <color name="fond">#0A0A0A</color>
     <color name="surface">#161616</color>
+    <color name="surface_appuyee">#242424</color>
+    <color name="bordure">#2A2A2A</color>
     <color name="texte">#EDEDED</color>
     <color name="texte_secondaire">#9E9E9E</color>
     <color name="bon">#66BB6A</color>

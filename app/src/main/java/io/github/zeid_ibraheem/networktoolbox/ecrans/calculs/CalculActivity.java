@@ -16,6 +16,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import io.github.zeid_ibraheem.networktoolbox.R;
+import io.github.zeid_ibraheem.networktoolbox.ecrans.Ecran;
 import io.github.zeid_ibraheem.networktoolbox.stockage.Historique;
 import io.github.zeid_ibraheem.networktoolbox.stockage.Resultat;
 
@@ -44,7 +45,7 @@ public class CalculActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_calcul);
-        if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        Ecran.preparer(this, true);   // barre du haut + bords de l'écran
 
         calculateur = Calculateurs.trouver(getIntent().getStringExtra(EXTRA_CALCUL));
         if (calculateur == null) {

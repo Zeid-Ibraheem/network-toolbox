@@ -46,7 +46,7 @@ public class DomaineActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_domaine);
-        if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        Ecran.preparer(this, true);   // barre du haut + bords de l'écran
 
         saisie = findViewById(R.id.saisie_domaine);
         resultat = findViewById(R.id.resultat_domaine);

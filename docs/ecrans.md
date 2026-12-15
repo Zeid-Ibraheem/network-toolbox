@@ -6,8 +6,10 @@ Les captures d'écran remplaceront ces descriptions au fur et à mesure.
 
 ## Accueil
 
-- Nom de l'appli, puis un gros bouton par outil : **Calculateur IP**, **Audit de domaine**, **Antennes mobiles**.
-- En bas : **Historique** et **Réglages**.
+- Barre du haut avec le nom de l'appli, puis une carte par outil sur deux colonnes (petite étiquette, nom, description d'une ligne) : **Calculateur IP**, **Audit de domaine**, **Antennes mobiles**, **Failles connues**, **Test de débit**, **Conversions et calculs**.
+- En dessous : **Historique** et **Réglages**, puis le numéro de version.
+
+Tous les écrans ont la même barre du haut (titre, flèche retour). Depuis Android 15, l'appli est dessinée jusqu'aux bords de l'écran : `Ecran.preparer` décale le contenu sous l'heure, au-dessus de la barre de navigation et du clavier.
 
 ## Calculateur IP
 

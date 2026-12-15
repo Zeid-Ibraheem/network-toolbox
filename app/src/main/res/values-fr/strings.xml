@@ -255,4 +255,13 @@
     <string name="vit_mobile">Données mobiles</string>
     <string name="vit_autre">Autre</string>
     <string name="vit_aucune">Aucune</string>
+
+    <!-- Accueil : description sous chaque outil -->
+    <string name="desc_ip">Réseau, masque, machines, découpage</string>
+    <string name="desc_domaine">DNS, mail, DNSSEC, certificat</string>
+    <string name="desc_antennes">Signal et position de l\'antenne</string>
+    <string name="desc_failles">Dernières CVE d\'un équipement</string>
+    <string name="desc_vitesse">Temps de réponse, gigue, débit</string>
+    <string name="desc_calculs">12 formules de télécoms</string>
+    <string name="version_appli">Version %1$s</string>
 </resources>

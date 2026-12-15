@@ -30,7 +30,7 @@ public class ResultatActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_resultat);
-        if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        Ecran.preparer(this, true);   // barre du haut + bords de l'écran
 
         String id = getIntent().getStringExtra(EXTRA_ID);
         resultat = id == null ? null : new Historique(this).trouver(id);

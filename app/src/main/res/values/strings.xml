@@ -263,4 +263,13 @@
     <string name="vit_mobile">Mobile data</string>
     <string name="vit_autre">Other</string>
     <string name="vit_aucune">None</string>
+
+    <!-- Accueil : description sous chaque outil -->
+    <string name="desc_ip">Network, mask, hosts, subnetting</string>
+    <string name="desc_domaine">DNS, mail, DNSSEC, certificate</string>
+    <string name="desc_antennes">Signal and cell position</string>
+    <string name="desc_failles">Latest CVEs for a device</string>
+    <string name="desc_vitesse">Latency, jitter, download</string>
+    <string name="desc_calculs">12 telecom formulas</string>
+    <string name="version_appli">Version %1$s</string>
 </resources>

@@ -28,7 +28,7 @@ public class HistoriqueActivity extends AppCompatActivity implements ResultatAda
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_historique);
-        if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        Ecran.preparer(this, true);   // barre du haut + bords de l'écran
 
         historique = new Historique(this);
         vide = findViewById(R.id.historique_vide);

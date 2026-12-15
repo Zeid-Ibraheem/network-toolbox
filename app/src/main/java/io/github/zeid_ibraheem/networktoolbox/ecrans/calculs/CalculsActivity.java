@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import io.github.zeid_ibraheem.networktoolbox.R;
+import io.github.zeid_ibraheem.networktoolbox.ecrans.Ecran;
 
 /** Liste des conversions et calculateurs (RecyclerView, cours p. 31-35). */
 public class CalculsActivity extends AppCompatActivity implements CalculateurAdapter.AuClic {
@@ -16,7 +17,7 @@ public class CalculsActivity extends AppCompatActivity implements CalculateurAda
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_calculs);
-        if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        Ecran.preparer(this, true);   // barre du haut + bords de l'écran
 
         RecyclerView liste = findViewById(R.id.liste_calculateurs);
         liste.setLayoutManager(new LinearLayoutManager(this));

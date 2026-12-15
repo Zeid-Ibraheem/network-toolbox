@@ -41,7 +41,7 @@ public class FaillesActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_failles);
-        if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        Ecran.preparer(this, true);   // barre du haut + bords de l'écran
 
         saisie = findViewById(R.id.saisie_failles);
         resultat = findViewById(R.id.resultat_failles);

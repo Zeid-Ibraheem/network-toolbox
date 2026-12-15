@@ -4,6 +4,15 @@ Tous les changements notables sont listés ici. Numéros de version : [Semantic 
 
 ## [Pas encore publié]
 
+### Corrigé
+
+- Affichage sous Android 15 et plus : le contenu passait sous l'heure et sous la barre du haut. Chaque écran a maintenant sa barre (Toolbar) et le contenu est décalé de la taille des barres du système et du clavier.
+
+### Modifié
+
+- Accueil refait : une carte par outil sur deux colonnes, avec une description courte ; numéro de version en bas.
+- Boutons arrondis et grisés quand ils sont désactivés.
+
 ## [0.0.1] - 2026-12-14
 
 ### Ajouté

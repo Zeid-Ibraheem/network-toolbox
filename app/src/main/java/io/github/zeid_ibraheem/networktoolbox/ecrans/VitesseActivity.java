@@ -47,7 +47,7 @@ public class VitesseActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vitesse);
-        if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        Ecran.preparer(this, true);   // barre du haut + bords de l'écran
 
         taille = findViewById(R.id.taille_test);
         resultat = findViewById(R.id.resultat_vitesse);

@@ -52,7 +52,7 @@ public class AntennesActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_antennes);
-        if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        Ecran.preparer(this, true);   // barre du haut + bords de l'écran
 
         resultat = findViewById(R.id.resultat_antennes);
         boutonCarte = findViewById(R.id.bouton_carte);
