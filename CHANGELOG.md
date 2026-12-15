@@ -4,6 +4,8 @@ Tous les changements notables sont listés ici. Numéros de version : [Semantic 
 
 ## [Pas encore publié]
 
+## [0.0.2] - 2026-12-15
+
 ### Corrigé
 
 - Affichage sous Android 15 et plus : le contenu passait sous l'heure et sous la barre du haut. Chaque écran a maintenant sa barre (Toolbar) et le contenu est décalé de la taille des barres du système et du clavier.
