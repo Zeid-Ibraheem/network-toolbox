@@ -104,8 +104,8 @@ RE_MAC='([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}'
 RE_TS4='100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]{1,3}\.[0-9]{1,3}'
 RE_TS6='fd7a:115c:''a1e0:'
 RE_TSKEY='tskey-[a-z]+-[A-Za-z0-9_-]{8,}'
-# Valeurs fictives autorisées (documentation, modèles).
-MAC_OK=' AA:BB:CC:DD:EE:FF 00:00:00:00:00:00 FF:FF:FF:FF:FF:FF 00:11:22:33:44:55 '
+# Valeurs fictives autorisées (documentation, modèles). 02:00:00:00:00:00 = adresse factice renvoyée par Android.
+MAC_OK=' AA:BB:CC:DD:EE:FF 02:00:00:00:00:00 00:00:00:00:00:00 FF:FF:FF:FF:FF:FF 00:11:22:33:44:55 '
 TS4_OK=' 100.64.0.0 100.100.100.100 100.127.255.255 '
 
 # ── Liste noire personnelle ──────────────────────────────────────────────────
