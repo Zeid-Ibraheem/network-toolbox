@@ -18,6 +18,7 @@ public class CalculsActivity extends AppCompatActivity implements CalculateurAda
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_calculs);
         Ecran.preparer(this, true);   // barre du haut + bords de l'écran
+        Ecran.ressources(this, "R3.05", "R3.06", "R3.07");   // cours en lien, sous le titre
 
         RecyclerView liste = findViewById(R.id.liste_calculateurs);
         liste.setLayoutManager(new LinearLayoutManager(this));

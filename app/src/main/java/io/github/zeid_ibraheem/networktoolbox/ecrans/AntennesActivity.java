@@ -54,6 +54,7 @@ public class AntennesActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_antennes);
         Ecran.preparer(this, true);   // barre du haut + bords de l'écran
+        Ecran.ressources(this, "R3.06", "R3.07");   // cours en lien, sous le titre
 
         resultat = findViewById(R.id.resultat_antennes);
         boutonCarte = findViewById(R.id.bouton_carte);

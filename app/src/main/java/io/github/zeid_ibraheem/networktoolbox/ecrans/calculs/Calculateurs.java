@@ -1,6 +1,5 @@
 package io.github.zeid_ibraheem.networktoolbox.ecrans.calculs;
 
-import android.content.Context;
 
 import java.util.Arrays;
 import java.util.LinkedHashMap;

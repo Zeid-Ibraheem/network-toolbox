@@ -55,6 +55,7 @@ public class WifiActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_wifi);
         Ecran.preparer(this, true);   // barre du haut + bords de l'écran
+        Ecran.ressources(this, "R1.03", "R3.07");   // cours en lien, sous le titre
 
         resultat = findViewById(R.id.resultat_wifi);
         boutonEnregistrer = findViewById(R.id.bouton_enregistrer_wifi);
@@ -110,8 +111,11 @@ public class WifiActivity extends AppCompatActivity {
 
         String nom = CanalWifi.nomReseau(info.getSSID());
         lignes.put(getString(R.string.wifi_reseau), nom.isEmpty() ? getString(R.string.wifi_nom_cache) : nom);
+        // sans la permission de localisation, Android remplace la borne par une fausse adresse : on ne l'affiche pas
+        boolean localisation = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
         String borne = info.getBSSID();
-        if (borne != null && !borne.equals("02:00:00:00:00:00")) lignes.put(getString(R.string.wifi_borne), borne);
+        if (localisation && borne != null) lignes.put(getString(R.string.wifi_borne), borne);
 
         int mhz = info.getFrequency();
         int canal = CanalWifi.canal(mhz);

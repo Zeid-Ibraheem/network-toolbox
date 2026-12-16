@@ -11,7 +11,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 
 import java.util.LinkedHashMap;
 import java.util.Locale;
@@ -48,6 +47,7 @@ public class VitesseActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vitesse);
         Ecran.preparer(this, true);   // barre du haut + bords de l'écran
+        Ecran.ressources(this, "R3.07");   // cours en lien, sous le titre
 
         taille = findViewById(R.id.taille_test);
         resultat = findViewById(R.id.resultat_vitesse);

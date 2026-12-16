@@ -25,6 +25,7 @@ public class AccueilActivity extends AppCompatActivity {
 
         ouvrir(R.id.bouton_ip, CalculIpActivity.class);
         ouvrir(R.id.bouton_domaine, DomaineActivity.class);
+        ouvrir(R.id.bouton_site, SiteActivity.class);
         ouvrir(R.id.bouton_wifi, WifiActivity.class);
         ouvrir(R.id.bouton_antennes, AntennesActivity.class);
         ouvrir(R.id.bouton_ping, PingActivity.class);

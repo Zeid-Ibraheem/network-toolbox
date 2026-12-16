@@ -10,7 +10,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -18,6 +17,7 @@ import java.util.Map;
 import io.github.zeid_ibraheem.networktoolbox.R;
 import io.github.zeid_ibraheem.networktoolbox.ecrans.Bloc;
 import io.github.zeid_ibraheem.networktoolbox.ecrans.Ecran;
+import io.github.zeid_ibraheem.networktoolbox.ecrans.Ressources;
 import io.github.zeid_ibraheem.networktoolbox.stockage.Historique;
 import io.github.zeid_ibraheem.networktoolbox.stockage.Resultat;
 
@@ -54,6 +54,7 @@ public class CalculActivity extends AppCompatActivity {
             return;
         }
         setTitle(calculateur.titre);
+        Ecran.ressources(this, Ressources.dans(getString(calculateur.description)));   // codes écrits dans la description
         ((TextView) findViewById(R.id.description_calcul)).setText(calculateur.description);
         resultat = findViewById(R.id.resultat_calcul);
         boutonEnregistrer = findViewById(R.id.bouton_enregistrer_calcul);

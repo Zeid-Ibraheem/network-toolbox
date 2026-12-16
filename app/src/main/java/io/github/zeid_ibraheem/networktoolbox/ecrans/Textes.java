@@ -33,6 +33,8 @@ public final class Textes {
                 return R.string.outil_wifi;
             case Resultat.OUTIL_PING:
                 return R.string.outil_ping;
+            case Resultat.OUTIL_SITE:
+                return R.string.outil_site;
             default:
                 return R.string.resultat;
         }

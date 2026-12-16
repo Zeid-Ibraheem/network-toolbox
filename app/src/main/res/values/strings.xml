@@ -261,12 +261,12 @@
     <string name="vit_aucune">None</string>
 
     <!-- Accueil : description sous chaque outil -->
-    <string name="desc_ip">IPv4 and IPv6, mask, hosts, subnetting</string>
+    <string name="desc_ip">IPv4, IPv6, mask, subnets</string>
     <string name="desc_domaine">DNS, mail, DNSSEC, certificate</string>
     <string name="desc_antennes">Signal and cell position</string>
     <string name="desc_failles">Latest CVEs for a device</string>
     <string name="desc_vitesse">Latency, jitter, download</string>
-    <string name="desc_calculs">12 telecom formulas</string>
+    <string name="desc_calculs">Bases, dB, Shannon, fiber…</string>
     <string name="version_appli">Version %1$s</string>
 
     <!-- Mise en forme des résultats, langue -->
@@ -276,9 +276,6 @@
     <string name="decoupage">Subnetting</string>
     <string name="decoupage_valeur">%1$d × /%2$d</string>
     <string name="machines_par_sous_reseau">Usable hosts per subnet</string>
-    <string name="langue_appli">App language</string>
-    <string name="aide_langue">The app follows the phone language. Choose French here to always have it in French.</string>
-    <string name="langue_indisponible">Language settings are not available on this phone.</string>
 
     <!-- Wi-Fi, ping et ports, fiches, bases, IPv6 -->
     <string name="outil_wifi">Wi-Fi</string>
@@ -286,7 +283,7 @@
     <string name="outil_fiches">Cheat sheets</string>
     <string name="desc_wifi">Signal, channel, IP, gateway</string>
     <string name="desc_ping">Response time, open ports</string>
-    <string name="desc_fiches">Ports, masks, OSI, HTTP codes, 4G/5G bands, Wi-Fi: offline</string>
+    <string name="desc_fiches">Ports, masks, OSI, 4G/5G…</string>
     <string name="aide_wifi">Reads the Wi-Fi network your phone is connected to. No Internet needed. Android asks for the location permission to give the network name.</string>
     <string name="wifi_pas_connecte">The phone is not connected to a Wi-Fi network.</string>
     <string name="wifi_signal">Signal</string>
@@ -436,4 +433,41 @@
         <item>5 GHz|channels 36–64 and 100–140 (radar detection, DFS); faster, shorter range</item>
         <item>Signal (RSSI)|−50 dBm excellent · −60 good · −70 average · below, weak</item>
     </string-array>
+
+    <!-- Site web, RDAP, langue, ressources du BUT -->
+    <string name="outil_site">Website</string>
+    <string name="desc_site">HTTPS security headers</string>
+    <string name="aide_site">Checks the security headers a website sends back (HSTS, CSP…). Score out of 6.</string>
+    <string name="indice_site">example.com</string>
+    <string name="site_adresse">Final address</string>
+    <string name="site_hsts">HSTS</string>
+    <string name="site_hsts_manque">Missing or under 180 days: the browser may still try plain HTTP.</string>
+    <string name="site_csp">CSP</string>
+    <string name="site_csp_manque">No content policy: injected scripts (XSS) are not limited.</string>
+    <string name="site_nosniff">X-Content-Type-Options</string>
+    <string name="site_nosniff_manque">Missing: the browser may guess the file type.</string>
+    <string name="site_integration">Framing protection</string>
+    <string name="site_integration_manque">The page can be framed by another site (clickjacking).</string>
+    <string name="site_referrer">Referrer-Policy</string>
+    <string name="site_referrer_manque">Missing: visited addresses may be sent to other sites.</string>
+    <string name="site_permissions">Permissions-Policy</string>
+    <string name="site_permissions_manque">Missing: camera, microphone… not restricted.</string>
+    <string name="site_serveur">Server</string>
+    <string name="site_version_visible">version shown, it helps attackers</string>
+    <string name="rdap_registraire">Registrar</string>
+    <string name="rdap_creation">Registered on</string>
+    <string name="rdap_expiration">Expires on</string>
+    <string name="rdap_bientot">%1$s, in %2$d days</string>
+    <string name="changer_langue">Language: English. Tap to switch to French.</string>
+    <string name="cours_lien">Courses: %1$s</string>
+    <string name="cours_titre">Related BUT R&amp;T courses</string>
+    <!-- noms officiels des ressources (programme national), en français dans les deux langues -->
+    <string name="r101" translatable="false">Initiation aux réseaux informatiques</string>
+    <string name="r102" translatable="false">Principes et architecture des réseaux</string>
+    <string name="r103" translatable="false">Réseaux locaux et équipements actifs</string>
+    <string name="r201" translatable="false">Technologie de l\'Internet</string>
+    <string name="r203" translatable="false">Bases des services réseaux</string>
+    <string name="r305" translatable="false">Chaînes de transmissions numériques</string>
+    <string name="r306" translatable="false">Fibres optiques et propagation</string>
+    <string name="r307" translatable="false">Réseaux d\'accès</string>
 </resources>

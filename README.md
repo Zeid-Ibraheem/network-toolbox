@@ -13,9 +13,10 @@ C'est mon projet de **SAÉ 3.02 « Développer des applications communicantes »
 | Outil | On donne | On obtient |
 |---|---|---|
 | **Calculateur IP** | une adresse, ex. `192.168.10.37/26` | réseau, diffusion, plage de machines, nombre de machines, masque, découpage en sous-réseaux. Aussi en IPv6 (ex. `2001:db8::1/64`) : réseau, première et dernière adresse, formes courte et complète, type. Pour une IP publique : qui l'annonce, son numéro de réseau (AS) et son bloc. |
+| **Site web** | une adresse, ex. `example.com` | note sur 6 des en-têtes de sécurité HTTPS (HSTS, CSP, nosniff, protection contre l'intégration, Referrer-Policy, Permissions-Policy) et logiciel du serveur. |
 | **Wi-Fi** | rien, l'appli lit le téléphone | signal (dBm) avec un niveau, nom du réseau, borne, bande et canal, norme (Wi-Fi 4 à 7), débit du lien, IP, passerelle, DNS. |
 | **Ping et ports** | une machine, ex. `example.com` | temps de réponse (connexion TCP : moyen, meilleur, pire, gigue, perte) et ports ouverts, fermés ou filtrés. |
-| **Audit de domaine** | un nom, ex. `example.com` | adresses IPv4/IPv6, serveurs mail, SPF, DMARC, DNSSEC, expiration du certificat, avec une phrase simple pour chaque point manquant. |
+| **Audit de domaine** | un nom, ex. `example.com` | adresses IPv4/IPv6, serveurs mail, SPF, DMARC, DNSSEC, expiration du certificat, avec une phrase simple pour chaque point manquant. En plus : registraire, date de création et d'expiration du domaine (RDAP). |
 | **Antennes mobiles** | rien, l'appli lit le téléphone | 4G ou 5G, opérateur, RSRP, RSRQ, SINR avec un niveau (excellent à faible), identifiants de l'antenne, et sa position avec OpenCelliD (bouton pour l'ouvrir sur une carte). |
 | **Failles connues (CVE)** | un équipement, ex. `Cisco IOS XE` | les 20 failles les plus récentes avec leur note de gravité (0 à 10) et leur date. |
 | **Test de débit** | une taille de fichier (Mo) | Wi-Fi ou mobile, temps de réponse, gigue, vitesse de téléchargement. |
@@ -40,6 +41,8 @@ C'est mon projet de **SAÉ 3.02 « Développer des applications communicantes »
 **Fiches hors ligne** : ports courants, masques /8 à /32, modèle OSI, codes HTTP, bandes 4G/5G en France, normes et bandes Wi-Fi.
 
 **Pas fait exprès** : un scanner du réseau local. Depuis Android 10, une appli ne peut plus lire les adresses MAC des autres appareils, et beaucoup de réseaux (résidences, entreprises) isolent les appareils entre eux : l'outil ne marcherait presque nulle part.
+
+Un drapeau en haut à droite passe l'appli du français à l'anglais. Sous le titre de chaque outil, les ressources du BUT R&T en lien (ex. « Cours : R1.02 · R2.01 ») ; un appui sur la barre donne leurs noms.
 
 Chaque outil enregistre dans le même historique, pour comparer dans le temps ou entre deux endroits.
 

@@ -44,16 +44,12 @@
     <!-- Carte de l'accueil -->
     <style name="Carte">
         <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:minHeight">128dp</item>
+        <!-- hauteur fixe : toutes les cartes ont la même taille -->
+        <item name="android:layout_height">152dp</item>
         <item name="android:background">@drawable/fond_carte</item>
         <item name="android:padding">16dp</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
-    </style>
-    <!-- Carte sur toute la largeur (fiches) : moins haute -->
-    <style name="CarteLarge" parent="Carte">
-        <item name="android:minHeight">0dp</item>
     </style>
 
     <style name="CarteEtiquette">
@@ -70,10 +66,14 @@
         <item name="android:textSize">16sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/texte</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
     </style>
     <style name="CarteDescription">
         <item name="android:textSize">12sp</item>
         <item name="android:textColor">@color/texte_secondaire</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
     </style>
 
 

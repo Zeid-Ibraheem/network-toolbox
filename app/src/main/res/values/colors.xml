@@ -32,4 +32,6 @@
     <color name="outil_ping_fond">#26AED581</color>
     <color name="outil_fiches">#E0E0E0</color>
     <color name="outil_fiches_fond">#26E0E0E0</color>
+    <color name="outil_site">#FFF176</color>
+    <color name="outil_site_fond">#26FFF176</color>
 </resources>

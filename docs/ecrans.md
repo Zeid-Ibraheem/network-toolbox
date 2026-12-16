@@ -9,7 +9,7 @@ Les captures d'écran remplaceront ces descriptions au fur et à mesure.
 - Barre du haut avec le nom de l'appli, puis une carte par outil sur deux colonnes (petite étiquette, nom, description d'une ligne) : **Calculateur IP**, **Audit de domaine**, **Antennes mobiles**, **Failles connues**, **Test de débit**, **Conversions et calculs**.
 - En dessous : **Historique** et **Réglages**, puis le numéro de version.
 
-Tous les écrans ont la même barre du haut (titre, flèche retour). Depuis Android 15, l'appli est dessinée jusqu'aux bords de l'écran : `Ecran.preparer` décale le contenu sous l'heure, au-dessus de la barre de navigation et du clavier.
+Tous les écrans ont la même barre du haut (titre, flèche retour, drapeau de la langue, ressources du BUT en lien sous le titre). Depuis Android 15, l'appli est dessinée jusqu'aux bords de l'écran : `Ecran.preparer` décale le contenu sous l'heure, au-dessus de la barre de navigation et du clavier.
 
 ## Calculateur IP
 
@@ -56,6 +56,11 @@ Tous les écrans ont la même barre du haut (titre, flèche retour). Depuis Andr
 - Champs pré-remplis avec des valeurs d'exemple ; virgule ou point acceptés.
 - **Calculer** : résultats alignés, ou un message clair (champ vide, pas un nombre, valeur impossible).
 - **Enregistrer** : saisie et résultats dans l'historique.
+
+## Site web
+
+- Champ (nom ou adresse du site), bouton **Vérifier**.
+- Note sur 6 en gros, puis adresse finale et code HTTP, les 6 en-têtes ✓ ou ✗, le serveur. **Enregistrer**.
 
 ## Wi-Fi
 

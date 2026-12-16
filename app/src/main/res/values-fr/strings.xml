@@ -253,12 +253,12 @@
     <string name="vit_aucune">Aucune</string>
 
     <!-- Accueil : description sous chaque outil -->
-    <string name="desc_ip">IPv4 et IPv6, masque, machines, découpage</string>
+    <string name="desc_ip">IPv4, IPv6, masque, sous-réseaux</string>
     <string name="desc_domaine">DNS, mail, DNSSEC, certificat</string>
     <string name="desc_antennes">Signal et position de l\'antenne</string>
     <string name="desc_failles">Dernières CVE d\'un équipement</string>
     <string name="desc_vitesse">Temps de réponse, gigue, débit</string>
-    <string name="desc_calculs">12 formules de télécoms</string>
+    <string name="desc_calculs">Bases, dB, Shannon, fibre…</string>
     <string name="version_appli">Version %1$s</string>
 
     <!-- Mise en forme des résultats, langue -->
@@ -268,9 +268,6 @@
     <string name="decoupage">Découpage</string>
     <string name="decoupage_valeur">%1$d × /%2$d</string>
     <string name="machines_par_sous_reseau">Machines utilisables par sous-réseau</string>
-    <string name="langue_appli">Langue de l\'appli</string>
-    <string name="aide_langue">L\'appli suit la langue du téléphone. Choisis Français ici pour l\'avoir toujours en français.</string>
-    <string name="langue_indisponible">Réglage de langue indisponible sur ce téléphone.</string>
 
     <!-- Wi-Fi, ping et ports, fiches, bases, IPv6 -->
     <string name="outil_wifi">Wi-Fi</string>
@@ -278,7 +275,7 @@
     <string name="outil_fiches">Fiches</string>
     <string name="desc_wifi">Signal, canal, IP, passerelle</string>
     <string name="desc_ping">Temps de réponse, ports ouverts</string>
-    <string name="desc_fiches">Ports, masques, OSI, codes HTTP, bandes 4G/5G, Wi-Fi : hors ligne</string>
+    <string name="desc_fiches">Ports, masques, OSI, 4G/5G…</string>
     <string name="aide_wifi">Lit le Wi-Fi auquel ton téléphone est connecté. Pas besoin d\'Internet. Android demande la localisation pour donner le nom du réseau.</string>
     <string name="wifi_pas_connecte">Le téléphone n\'est pas connecté à un Wi-Fi.</string>
     <string name="wifi_signal">Signal</string>
@@ -428,4 +425,32 @@
         <item>5 GHz|canaux 36–64 et 100–140 (détection radar, DFS) ; plus rapide, porte moins loin</item>
         <item>Signal (RSSI)|−50 dBm excellent · −60 bon · −70 moyen · en dessous faible</item>
     </string-array>
+
+    <!-- Site web, RDAP, langue, ressources du BUT -->
+    <string name="outil_site">Site web</string>
+    <string name="desc_site">En-têtes de sécurité HTTPS</string>
+    <string name="aide_site">Vérifie les en-têtes de sécurité que renvoie un site (HSTS, CSP…). Note sur 6.</string>
+    <string name="indice_site">exemple.fr</string>
+    <string name="site_adresse">Adresse finale</string>
+    <string name="site_hsts">HSTS</string>
+    <string name="site_hsts_manque">Absent ou moins de 180 jours : le navigateur peut encore essayer le HTTP en clair.</string>
+    <string name="site_csp">CSP</string>
+    <string name="site_csp_manque">Pas de politique de contenu : un script injecté (XSS) n\'est pas limité.</string>
+    <string name="site_nosniff">X-Content-Type-Options</string>
+    <string name="site_nosniff_manque">Absent : le navigateur peut deviner le type des fichiers.</string>
+    <string name="site_integration">Protection contre l\'intégration</string>
+    <string name="site_integration_manque">La page peut être intégrée dans un autre site (clickjacking).</string>
+    <string name="site_referrer">Referrer-Policy</string>
+    <string name="site_referrer_manque">Absent : les adresses visitées peuvent partir vers d\'autres sites.</string>
+    <string name="site_permissions">Permissions-Policy</string>
+    <string name="site_permissions_manque">Absent : caméra, micro… pas restreints.</string>
+    <string name="site_serveur">Serveur</string>
+    <string name="site_version_visible">version affichée, ça aide un attaquant</string>
+    <string name="rdap_registraire">Registraire</string>
+    <string name="rdap_creation">Créé le</string>
+    <string name="rdap_expiration">Expire le</string>
+    <string name="rdap_bientot">%1$s, dans %2$d jours</string>
+    <string name="changer_langue">Langue : français. Toucher pour passer en anglais.</string>
+    <string name="cours_lien">Cours : %1$s</string>
+    <string name="cours_titre">Ressources du BUT R&amp;T en lien</string>
 </resources>

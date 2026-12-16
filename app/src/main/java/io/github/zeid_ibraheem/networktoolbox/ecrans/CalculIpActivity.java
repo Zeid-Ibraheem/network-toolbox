@@ -66,6 +66,7 @@ public class CalculIpActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_calcul_ip);
         Ecran.preparer(this, true);   // barre du haut + bords de l'écran
+        Ecran.ressources(this, "R1.02", "R2.01");   // cours en lien, sous le titre
 
         saisie = findViewById(R.id.saisie_ip);
         message = findViewById(R.id.message_ip);

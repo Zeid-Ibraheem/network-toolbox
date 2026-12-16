@@ -59,6 +59,22 @@ public class FicheActivity extends AppCompatActivity {
                 break;
         }
         ((TextView) findViewById(R.id.contenu_fiche)).setText(t);
+        Ecran.ressources(this, coursDe(fiche));
+    }
+
+    /** Ressources du BUT en lien avec chaque fiche. */
+    private static String[] coursDe(String fiche) {
+        switch (fiche) {
+            case MASQUES:
+            case OSI:
+                return new String[]{"R1.02"};
+            case BANDES:
+                return new String[]{"R3.06", "R3.07"};
+            case WIFI:
+                return new String[]{"R1.03", "R3.07"};
+            default:
+                return new String[]{"R2.03"};   // ports, HTTP
+        }
     }
 
     /** Chaque ligne "valeur|explication" → valeur en gras, explication en petit gris au-dessus. */

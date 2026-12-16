@@ -76,6 +76,11 @@
             android:label="@string/reglages"
             android:parentActivityName=".ecrans.AccueilActivity" />
         <activity
+            android:name=".ecrans.SiteActivity"
+            android:label="@string/outil_site"
+            android:parentActivityName=".ecrans.AccueilActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".ecrans.WifiActivity"
             android:label="@string/outil_wifi"
             android:parentActivityName=".ecrans.AccueilActivity" />
@@ -92,5 +97,15 @@
             android:name=".ecrans.FicheActivity"
             android:label="@string/outil_fiches"
             android:parentActivityName=".ecrans.FichesActivity" />
+
+        <!-- Langue choisie dans l'appli (drapeau) : gardée par AppCompat avant Android 13 -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
     </application>
 </manifest>

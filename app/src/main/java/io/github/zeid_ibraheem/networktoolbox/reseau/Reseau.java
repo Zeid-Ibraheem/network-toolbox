@@ -1,5 +1,7 @@
 package io.github.zeid_ibraheem.networktoolbox.reseau;
 
+import android.text.TextUtils;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -9,6 +11,9 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.security.cert.Certificate;
 import java.security.cert.X509Certificate;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 import javax.net.ssl.HttpsURLConnection;
 
@@ -77,6 +82,33 @@ public final class Reseau {
             Certificate[] chaine = c.getServerCertificates();   // [0] = certificat du site
             if (chaine.length == 0 || !(chaine[0] instanceof X509Certificate)) throw new IOException("pas de certificat");
             return ((X509Certificate) chaine[0]).getNotAfter().getTime();
+        } finally {
+            c.disconnect();
+        }
+    }
+
+    /** Réponse d'un site : code HTTP, adresse finale (après redirections) et en-têtes. */
+    public static final class Reponse {
+        public int code;
+        public String adresse;
+        public final Map<String, String> entetes = new LinkedHashMap<>();
+    }
+
+    /** GET d'une page web, mais on ne lit que les en-têtes (outil « Site web »). Redirections suivies. */
+    public static Reponse entetes(String adresse) throws IOException {
+        if (!adresse.startsWith("https://")) throw new IOException("HTTPS obligatoire");
+        HttpURLConnection c = (HttpURLConnection) new URL(adresse).openConnection();
+        c.setConnectTimeout(DELAI_MS);
+        c.setReadTimeout(DELAI_MS);
+        c.setRequestProperty("User-Agent", "network-toolbox/" + BuildConfig.VERSION_NAME);
+        try {
+            Reponse r = new Reponse();
+            r.code = c.getResponseCode();
+            r.adresse = c.getURL().toString();
+            for (Map.Entry<String, List<String>> e : c.getHeaderFields().entrySet()) {
+                if (e.getKey() != null) r.entetes.put(e.getKey(), TextUtils.join(", ", e.getValue()));
+            }
+            return r;
         } finally {
             c.disconnect();
         }

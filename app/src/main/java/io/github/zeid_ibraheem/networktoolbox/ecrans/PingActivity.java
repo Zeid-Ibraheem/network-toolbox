@@ -53,6 +53,7 @@ public class PingActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ping);
         Ecran.preparer(this, true);   // barre du haut + bords de l'écran
+        Ecran.ressources(this, "R2.01", "R2.03");   // cours en lien, sous le titre
 
         hote = findViewById(R.id.saisie_hote);
         portPing = findViewById(R.id.saisie_port_ping);

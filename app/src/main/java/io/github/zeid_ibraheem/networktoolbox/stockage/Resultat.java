@@ -15,6 +15,7 @@ public final class Resultat {
     public static final String OUTIL_VITESSE = "vitesse";
     public static final String OUTIL_WIFI = "wifi";
     public static final String OUTIL_PING = "ping";
+    public static final String OUTIL_SITE = "site";
 
     public final String id;
     public final String outil;

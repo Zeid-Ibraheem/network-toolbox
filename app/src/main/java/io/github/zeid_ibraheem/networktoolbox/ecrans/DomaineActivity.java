@@ -9,9 +9,10 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 
 import java.io.IOException;
+import java.text.DateFormat;
+import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -21,6 +22,7 @@ import io.github.zeid_ibraheem.networktoolbox.R;
 import io.github.zeid_ibraheem.networktoolbox.outils.domaine.AnalyseDns;
 import io.github.zeid_ibraheem.networktoolbox.outils.domaine.AnalyseDns.Etat;
 import io.github.zeid_ibraheem.networktoolbox.outils.domaine.DnsHttps;
+import io.github.zeid_ibraheem.networktoolbox.outils.domaine.Rdap;
 import io.github.zeid_ibraheem.networktoolbox.reseau.Reseau;
 import io.github.zeid_ibraheem.networktoolbox.stockage.Historique;
 import io.github.zeid_ibraheem.networktoolbox.stockage.Resultat;
@@ -47,6 +49,7 @@ public class DomaineActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_domaine);
         Ecran.preparer(this, true);   // barre du haut + bords de l'écran
+        Ecran.ressources(this, "R2.03");   // cours en lien, sous le titre
 
         saisie = findViewById(R.id.saisie_domaine);
         resultat = findViewById(R.id.resultat_domaine);
@@ -103,10 +106,18 @@ public class DomaineActivity extends AppCompatActivity {
                     // certificat refusé par Android, ou pas de site HTTPS
                 }
                 long fin = finCertificat;
+                // RDAP (registraire, dates) : en plus, une erreur ici n'arrête pas l'audit non plus
+                Rdap.Infos infos = null;
+                try {
+                    infos = Rdap.lire(Reseau.telecharger(Rdap.url(nom)));
+                } catch (Exception e) {
+                    // registre sans RDAP, ou sous-domaine (www.exemple.fr n'est pas enregistré seul)
+                }
+                Rdap.Infos rdap = infos;
                 runOnUiThread(() -> {
                     if (isDestroyed()) return;
                     boutonVerifier.setEnabled(true);
-                    afficher(nom, a, aaaa, mx, txt, dmarc, fin);
+                    afficher(nom, a, aaaa, mx, txt, dmarc, fin, rdap);
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
@@ -120,7 +131,7 @@ public class DomaineActivity extends AppCompatActivity {
 
     /** Construit les 6 lignes : symbole ✓ ! ✗ + explication simple. */
     private void afficher(String nom, DnsHttps.Reponse a, DnsHttps.Reponse aaaa, DnsHttps.Reponse mx,
-                          DnsHttps.Reponse txt, DnsHttps.Reponse dmarc, long finCertificat) {
+                          DnsHttps.Reponse txt, DnsHttps.Reponse dmarc, long finCertificat, Rdap.Infos rdap) {
         lignes = new LinkedHashMap<>();
         note = 0;
 
@@ -166,6 +177,19 @@ public class DomaineActivity extends AppCompatActivity {
         } else {
             long jours = AnalyseDns.joursRestants(finCertificat, System.currentTimeMillis());
             ajouter(R.string.verif_certificat, AnalyseDns.etatCertificat(jours), getString(R.string.verif_certificat_jours, jours));
+        }
+
+        // enregistrement du domaine (RDAP) : pas compté dans la note
+        if (rdap != null) {
+            DateFormat format = DateFormat.getDateInstance(DateFormat.LONG);
+            if (!rdap.registraire.isEmpty()) lignes.put(getString(R.string.rdap_registraire), rdap.registraire);
+            if (rdap.creation > 0) lignes.put(getString(R.string.rdap_creation), format.format(new Date(rdap.creation)));
+            if (rdap.expiration > 0) {
+                long jours = AnalyseDns.joursRestants(rdap.expiration, System.currentTimeMillis());
+                String date = format.format(new Date(rdap.expiration));
+                lignes.put(getString(R.string.rdap_expiration), jours < 30
+                        ? "! " + getString(R.string.rdap_bientot, date, jours) : date);
+            }
         }
 
         domaine = nom;

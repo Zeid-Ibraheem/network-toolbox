@@ -6,6 +6,19 @@ Tous les changements notables sont listés ici. Numéros de version : [Semantic 
 
 ### Ajouté
 
+- Site web : note sur 6 des en-têtes de sécurité HTTPS, logiciel du serveur (orange si la version est affichée).
+- Audit de domaine : registraire, date de création et d'expiration du domaine (RDAP).
+- Drapeau en haut à droite pour passer du français à l'anglais (remplace le bouton des Réglages).
+- Ressources du BUT R&T en lien sous le titre de chaque outil, noms complets en appuyant sur la barre.
+
+### Modifié
+
+- Accueil : dix cartes, toutes de la même taille.
+- Wi-Fi : la borne n'est affichée qu'avec la permission de localisation.
+- Rapport réécrit.
+
+### Ajouté
+
 - Wi-Fi : signal avec un niveau, nom du réseau, borne, bande et canal, norme (Wi-Fi 4 à 7), débit du lien, IP, passerelle, DNS.
 - Ping et ports : temps de réponse par connexion TCP (moyen, meilleur, pire, gigue, perte) et test de ports (ouvert, fermé, filtré), 50 ports au maximum.
 - Calculateur IP en IPv6 : réseau, première et dernière adresse, nombre d'adresses, réseaux /64, formes courte et complète, type ; « Mon IP » accepte l'IPv6.

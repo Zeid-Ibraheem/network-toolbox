@@ -62,39 +62,6 @@
 
 
             <TextView
-                android:id="@+id/titre_langue_reglages"
-                style="@style/TitrePartie"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="@string/langue_appli"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/aide_cle_opencellid" />
-
-            <TextView
-                android:id="@+id/aide_langue_reglages"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="@string/aide_langue"
-                android:textColor="@color/texte_secondaire"
-                android:textSize="13sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/titre_langue_reglages" />
-
-            <!-- ouvre la page « Langue de l'appli » d'Android (Android 13+), caché avant -->
-            <Button
-                android:id="@+id/bouton_langue"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/langue_appli"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/aide_langue_reglages" />
-
-            <TextView
                 android:id="@+id/titre_donnees_reglages"
                 style="@style/TitrePartie"
                 android:layout_width="0dp"
@@ -103,7 +70,7 @@
                 android:text="@string/titre_donnees"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/bouton_langue" />
+                app:layout_constraintTop_toBottomOf="@id/aide_cle_opencellid" />
 
             <Button
                 android:id="@+id/bouton_vider"
