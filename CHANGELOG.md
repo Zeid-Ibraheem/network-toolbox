@@ -4,6 +4,8 @@ Tous les changements notables sont listés ici. Numéros de version : [Semantic 
 
 ## [Pas encore publié]
 
+## [0.0.5] - 2026-12-16
+
 ### Ajouté
 
 - Site web : note sur 6 des en-têtes de sécurité HTTPS, logiciel du serveur (orange si la version est affichée).
