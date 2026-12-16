@@ -62,4 +62,5 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.recyclerview)   // liste de l'historique (cours p. 32-35)
     testImplementation(libs.junit)
+    testImplementation(libs.json)   // tests qui lisent du JSON (RDAP)
 }
